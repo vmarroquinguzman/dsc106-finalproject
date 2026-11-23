@@ -1621,6 +1621,27 @@ async function safelyUpdateZipSummary() {
 
 
 // ======================================
+// RESET MAP CAMERA TO SAN DIEGO COUNTY
+// ======================================
+
+const mapResetViewButton =
+  document.querySelector('#map-reset-view');
+
+mapResetViewButton.addEventListener('click', () => {
+
+  // Return to the original county view
+  // Mapbox Compare synchronizes the two maps
+  beforeMap.flyTo({
+    center: [-116.85, 33.02],
+    zoom: 8.5,
+    bearing: 0,
+    pitch: 0,
+    duration: 1000
+  });
+
+});
+
+// ======================================
 // 15. INITIALIZE EVERYTHING
 // ======================================
 

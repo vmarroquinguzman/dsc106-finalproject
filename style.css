@@ -2119,3 +2119,87 @@ main {
     padding: 18px;
   }
 }
+
+/* =====================================
+   MAP LABELS — BOTTOM CORNERS
+===================================== */
+
+#comparison-container .before-label {
+  position: absolute;
+  top: auto;
+  bottom: 45px;
+  left: 22px;
+  right: auto;
+  z-index: 5;
+}
+
+#comparison-container .after-label {
+  position: absolute;
+  top: auto;
+  bottom: 45px;
+  right: 22px;
+  left: auto;
+  z-index: 5;
+}
+
+/* Keep labels from interfering with map controls */
+#comparison-container .map-label {
+  pointer-events: none;
+}
+
+/* Reset view button */
+#map-reset-view {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+
+  background: #1c3040;
+  color: #ffffff;
+  border: 1px solid #496173;
+  border-radius: 8px;
+
+  padding: 11px 17px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  transition: background 0.2s ease;
+}
+
+#map-reset-view:hover {
+  background: #304c61;
+}
+
+#map-reset-view:focus-visible {
+  outline: 2px solid #ff8c42;
+  outline-offset: 3px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 700px) {
+  #comparison-container .before-label {
+    bottom: 35px;
+    left: 10px;
+  }
+
+  #comparison-container .after-label {
+    bottom: 35px;
+    right: 10px;
+  }
+
+  #comparison-container .map-label {
+    padding: 8px 10px;
+  }
+
+  #comparison-container .map-label span {
+    font-size: 18px;
+  }
+
+  #map-reset-view {
+    top: 12px;
+    left: 12px;
+    padding: 9px 12px;
+  }
+}
