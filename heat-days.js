@@ -9,12 +9,12 @@ const interval = document.querySelector('#heat-interval');
 const scenarios = [
   {
     key: 'MAX_F_SSP245',
-    name: 'SSP2-4.5',
+    name: 'Medium Emissions (SSP2-4.5)',
     color: '#f1c27d'
   },
   {
     key: 'MAX_F_SSP370',
-    name: 'SSP3-7.0',
+    name: 'High Emissions (SSP3-7.0)',
     color: '#ff8055'
   }
 ];
