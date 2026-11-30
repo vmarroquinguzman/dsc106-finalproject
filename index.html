@@ -33,8 +33,6 @@
   <script type="module" src="main.js"></script>
   <script type="module" src="globe.js"></script>
   <script type="module" src="transition.js"></script>
-  <script type="module" src="local-story.js"></script>
-  <script type="module" src="heat-days.js"></script>
 
 </head>
 
@@ -140,126 +138,132 @@
   </section>
 
 
-  <!-- CHAPTER 2: CLOSER TO HOME -->
+  
+<!-- CHAPTER 2: CLOSER TO HOME -->
 
-  <section id="san-diego-story" class="story-section">
+<section id="san-diego-story" class="story-section">
 
-    <div class="local-intro">
+  <div class="regional-intro">
+    <p class="story-label">02 / CLOSER TO HOME</p>
 
-      <p class="story-label"></p>
+    <h2>Heat looks different across San Diego County.</h2>
 
-      <h2>
-        But warming doesn't affect everyone equally.
-      </h2>
+    <p>
+      San Diego is already experiencing more hot days.
+      But the temperatures we experience can vary
+      dramatically depending on where we live.
+    </p>
+  </div>
+
+  <!-- HISTORICAL HEAT STATISTIC -->
+
+  <div class="regional-heat-stat">
+    <strong>+10</strong>
+
+    <div>
+      <h3>more days above 80°F per year</h3>
 
       <p>
-        Even within San Diego County, our experience
-        of heat can vary dramatically depending on
-        where we live.
+        In the City of San Diego, compared with 1970.
       </p>
 
+      <a
+        href="https://www.sandiego.gov/sites/default/files/2026-06/heat-data-summary_final_06-2026.pdf"
+        target="_blank"
+        rel="noopener noreferrer">
+        Source: City of San Diego, Heat Data Summary (2026), p. 4
+      </a>
     </div>
+  </div>
 
-    <div class="local-scrolly">
+  <!-- REGIONAL COMPARISON -->
 
-      <!-- Sticky Photograph -->
+  <h3 class="regional-subheading">
+    Just a few miles can make a difference.
+  </h3>
 
-      <div class="local-visual">
+  <div class="regional-grid">
 
-        <img
-          id="local-image"
-          src="images/san-diego.jpg"
-          alt="San Diego County landscape"
-        >
+    <article class="regional-card">
+      <img
+        src="images/coast.jpg"
+        alt="Pacific coastline in San Diego County"
+      >
 
-        <div id="local-image-caption">
-          San Diego County
-        </div>
+      <div class="regional-card-copy">
+        <h4>Along the coast</h4>
 
+        <p>
+          The Pacific Ocean helps moderate summer
+          temperatures, keeping coastal communities
+          generally cooler.
+        </p>
       </div>
+    </article>
 
+    <article class="regional-card">
+      <img
+        src="images/inland.jpg"
+        alt="Inland valleys of San Diego County"
+      >
 
-      <!-- Scrollama Steps -->
+      <div class="regional-card-copy">
+        <h4>Further inland</h4>
 
-      <div class="local-steps">
-
-        <div class="local-step" data-stage="0">
-
-          <h3>
-            San Diego is already feeling the heat.
-          </h3>
-
-          <div class="local-stat">+10</div>
-
-          <p>
-            More days above 80°F per year compared
-            with 1970 in the City of San Diego.
-          </p>
-
-          <p class="heat-source">
-
-            Source:
-
-            <a
-              href="https://www.sandiego.gov/sites/default/files/2026-06/heat-data-summary_final_06-2026.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              City of San Diego, Heat Data Summary (2026), p. 4
-            </a>
-
-          </p>
-
-        </div>
-
-
-        <div class="local-step" data-stage="1">
-
-          <h3>Along the coast.</h3>
-
-          <p>
-            Communities near the Pacific Ocean benefit
-            from the cooling influence of the water,
-            which helps moderate summer temperatures.
-          </p>
-
-        </div>
-
-
-        <div class="local-step" data-stage="2">
-
-          <h3>Just a few miles inland.</h3>
-
-          <p>
-            Away from the ocean, inland valleys can
-            experience much hotter summer days.
-          </p>
-
-        </div>
-
-
-        <div class="local-step" data-stage="3">
-
-          <h3>Further east.</h3>
-
-          <p>
-            San Diego County's desert communities
-            experience a very different climate
-            from those along the coast.
-          </p>
-
-          <p>
-            As the planet warms, how might these
-            differences change?
-          </p>
-
-        </div>
-
+        <p>
+          Away from the ocean's cooling influence,
+          inland valleys generally experience
+          hotter summer days.
+        </p>
       </div>
+    </article>
 
-    </div>
+    <article class="regional-card">
+      <img
+        src="images/desert.jpg"
+        alt="Anza-Borrego Desert in eastern San Diego County"
+      >
 
-  </section>
+      <div class="regional-card-copy">
+        <h4>In the desert</h4>
+
+        <p>
+          Eastern San Diego County has an arid
+          desert climate, with much more intense
+          summer heat.
+        </p>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="regional-source">
+    Sources:
+    <a href="https://climateassessment.ca.gov/2803/"
+      target="_blank" rel="noopener noreferrer">
+      California Fifth Climate Change Assessment,
+      San Diego Regional Report
+    </a>
+    and
+    <a href="https://www.weather.gov/sgx/san-san"
+      target="_blank" rel="noopener noreferrer">
+      National Weather Service, San Diego Climate
+    </a>.
+  </p>
+
+  <div class="regional-transition">
+    <h3>
+      What could these differences mean for your future?
+    </h3>
+
+    <p>
+      Explore how projected summer temperatures could
+      change in your own San Diego County community.
+    </p>
+  </div>
+
+</section>
+
 
 
   <!-- CHAPTER 3: ZIP CODE SEARCH -->
@@ -308,6 +312,18 @@
       </div>
 
       <p id="zip-message" aria-live="polite"></p>
+
+      <div class="zip-examples">
+        <p>Or, try one of these communities:</p>
+
+        <div class="zip-example-buttons">
+          <button type="button" data-zip="92101">Downtown</button>
+          <button type="button" data-zip="91910">Chula Vista</button>
+          <button type="button" data-zip="92024">Encinitas</button>
+          <button type="button" data-zip="92037">La Jolla</button>
+          <button type="button" data-zip="92054">Oceanside</button>
+        </div>
+      </div>
 
     </div>
 
@@ -408,66 +424,6 @@
     </div>
 
 
-    <!-- PERSONALIZED TEMPERATURE SUMMARY -->
-
-    <div id="zip-summary" hidden>
-
-      <p class="summary-eyebrow">
-        YOUR COMMUNITY, YOUR FUTURE
-      </p>
-
-      <h3 id="summary-location">
-        Your ZIP Code
-      </h3>
-
-      <p id="summary-context"></p>
-
-      <div class="summary-grid">
-
-        <div class="summary-card">
-
-          <span id="summary-before-year">2020</span>
-
-          <strong id="summary-before-temp">—</strong>
-
-          <p>Projected daily high</p>
-
-        </div>
-
-
-        <div class="summary-card">
-
-          <span id="summary-after-year">2090</span>
-
-          <strong id="summary-after-temp">—</strong>
-
-          <p>Projected daily high</p>
-
-        </div>
-
-
-        <div class="summary-card">
-
-          <span>Temperature Difference</span>
-
-          <strong id="summary-difference">—</strong>
-
-          <p id="summary-change-text">
-            Compared projections
-          </p>
-
-        </div>
-
-      </div>
-
-      <p id="summary-note">
-        Estimated monthly average daily maximum
-        temperatures using LOCA2 climate projections.
-      </p>
-
-    </div>
-
-
     <!-- ORIGINAL MAPBOX COMPARISON -->
 
     <div id="comparison-container">
@@ -500,6 +456,87 @@
         </small>
 
       </div>
+
+    </div>
+
+    <div class="map-scroll-cue" id="map-scroll-cue" hidden>
+      <span>Scroll to see how much temperatures change</span>
+      <span class="map-scroll-arrow" aria-hidden="true">↓</span>
+    </div>
+
+    <!-- PERSONALIZED TEMPERATURE SUMMARY -->
+
+    <div id="zip-summary" hidden>
+
+      <p class="summary-eyebrow">
+        YOUR COMMUNITY, YOUR FUTURE
+      </p>
+
+      <h3 id="summary-location">
+        Your ZIP Code
+      </h3>
+
+      <p id="summary-context"></p>
+
+      
+<!-- TWO-BAR TEMPERATURE COMPARISON -->
+
+<div class="zip-temperature-comparison">
+
+  <h4>Compare Your Projected Temperatures</h4>
+
+  <div class="temperature-takeaway" aria-live="polite">
+    <strong id="summary-difference">—</strong>
+    <p id="temperature-annotation"></p>
+  </div>
+
+  <!-- Earlier projection -->
+  <div class="temperature-compare-row">
+
+    <div class="temperature-compare-header">
+      <span id="summary-before-year">2020 · SSP3-7.0</span>
+      <strong id="summary-before-temp">—</strong>
+    </div>
+
+    <div class="temperature-compare-track">
+      <div
+        id="summary-before-bar"
+        class="temperature-compare-bar before-bar">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Later projection -->
+  <div class="temperature-compare-row">
+
+    <div class="temperature-compare-header">
+      <span id="summary-after-year">2090 · SSP3-7.0</span>
+      <strong id="summary-after-temp">—</strong>
+    </div>
+
+    <div class="temperature-compare-track">
+      <div
+        id="summary-after-bar"
+        class="temperature-compare-bar after-bar">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Fixed temperature scale -->
+  <div class="temperature-compare-scale">
+    <span>60°F</span>
+    <span>95°F</span>
+    <span>130°F</span>
+  </div>
+
+</div>
+
+      <p id="summary-note">
+        Estimated monthly average daily maximum
+        temperatures using LOCA2 climate projections.
+      </p>
 
     </div>
 
@@ -629,128 +666,100 @@
   </section>
 
 
-  <!-- CHAPTER 4: NEW EXTREME HEAT LINE GRAPH -->
+<!-- CHAPTER 4: FUTURE CLIMATE TRAJECTORIES -->
 
-  <section id="heat-days-story">
+<section id="future-trajectories">
 
-    <p class="heat-eyebrow">
-      EXTREME HEAT
-    </p>
+  <p class="story-label">04 / OUR POSSIBLE FUTURES</p>
 
-    <h2>
-      How much hotter could San Diego's summers get?
-    </h2>
+  <h2>Our future isn't predetermined.</h2>
+
+  <p>
+    How much temperatures rise depends on the
+    emissions pathway society follows.
+    Different futures could produce very different
+    levels of warming by the end of the century.
+  </p>
+
+  <div class="trajectory-chart-panel">
+
+    <h3>How much could temperatures rise?</h3>
 
     <p>
-      Explore how projected average summer daily high
-      temperatures could change between 2020 and 2100
-      under two different emissions scenarios.
+      Compare projected summer warming in the
+      San Diego region under low, intermediate,
+      and high emissions scenarios.
     </p>
 
-    <div class="heat-chart-panel">
+    <div id="trajectory-chart"></div>
+    <p id="trajectory-annotation"></p>
 
-      <!-- YEAR INTERVAL SELECTOR -->
-      <div class="heat-interval-selector">
-        <label for="heat-interval">
-        Year Interval
-        </label>
-        <select id="heat-interval">
-        <option value="10">Every 10 Years</option>
-        <option value="20" selected>Every 20 Years</option>
-        </select>
-      </div>
+  </div>
 
-      <!-- REMOVED DUPLICATE YEAR INTERVAL SELECTOR -->
+  <p class="trajectory-source">
+    Source: CMIP6 climate model projections.
+    Data processing and model details to be added.
+  </p>
 
-      <p id="heat-chart-status" role="status">
-        Loading daily temperature projections...
+</section>
+
+
+<!-- CHAPTER 5: CONCLUSION -->
+
+<section id="climate-conclusion">
+
+  <p class="story-label">05 / WHAT COMES NEXT?</p>
+
+  <h2>The future depends on what we do next.</h2>
+
+  <p>
+    San Diego's communities already experience
+    different levels of heat, and climate projections
+    show that future warming could make these
+    differences more consequential.
+  </p>
+
+  <p>
+    While no single action can solve climate change,
+    reducing greenhouse gas emissions can limit
+    the amount of future warming.
+  </p>
+
+  <h3>What can you do?</h3>
+
+  <div class="action-grid">
+
+    <div class="action-card">
+      <h4>As an individual</h4>
+      <p>
+        Reduce household energy use, choose
+        lower-emissions transportation when possible,
+        reduce waste, and consider more plant-based meals.
       </p>
 
-      <div id="heat-line-chart"></div>
-
-      <div id="heat-chart-detail" aria-live="polite">
-        Hover over a bar to explore projected extreme heat.
-        Click an emissions scenario in the legend to
-        hide or reveal its bars.
-      </div>
-
+      <a href="https://scied.ucar.edu/learning-zone/climate-solutions/reduce-greenhouse-gases"
+        target="_blank" rel="noopener noreferrer">
+        Explore climate solutions from UCAR
+      </a>
     </div>
-    <p class="heat-chart-source">
-        Source: LOCA2-CMIP6 downscaled climate projections
-        via Cal-Adapt Analytics Engine, ACCESS-CM2 climate
-        model. Values represent the average of monthly mean
-        daily maximum temperatures across the available
-        San Diego County climate grid cells for June through
-        September. These are projections, not forecasts.
-    </p>
 
-  </section>
+    <div class="action-card">
+      <h4>As an organization</h4>
+      <p>
+        Measure greenhouse gas emissions, improve
+        energy efficiency, reduce operational emissions,
+        and establish measurable reduction goals.
+      </p>
 
+      <a href="https://www.epa.gov/climateleadership/ghg-reduction-programs-strategies"
+        target="_blank" rel="noopener noreferrer">
+        Explore EPA reduction strategies
+      </a>
+    </div>
 
-  <!-- PROTOTYPE WRITEUP -->
+  </div>
 
-  <section class="prototype-writeup">
-
-    <h2>Prototype Writeup</h2>
-
-    <p>
-
-      So far, we have created a rough outline of our
-      webpage with several sections and added initial
-      drafts of our main visualizations.
-
-      We created an interactive globe that rotates
-      as the user scrolls using CMIP6 data to show
-      global warming over time.
-
-      We also created our first version of the
-      San Diego temperature map using downscaled
-      LOCA2-CMIP6 data, which allows users to compare
-      projected summer temperatures from 2015 to
-      2100 under different emissions scenarios.
-
-      We added a draggable comparison slider,
-      temperature tooltips, and a ZIP-code search
-      that highlights the user's selected area.
-
-      We have also started integrating these
-      visualizations into a larger narrative
-      about climate change and its potential
-      future impacts.
-
-      We expect the most challenging part of our
-      project to be adding animations and creating
-      a cohesive, interactive, and engaging story
-      throughout the webpage.
-
-      We plan to guide users through the following
-      sequence: introduce global climate change
-      using historical warming data, transition
-      into San Diego County and its recent heatwaves,
-      prompt users to enter their ZIP code, and
-      explore potential future temperatures under
-      different emissions scenarios.
-
-      We may also add a comparison of warming in
-      coastal versus inland regions to help users
-      understand how the impacts of warming may
-      vary across the county.
-
-      One challenge will be making the transitions
-      between sections feel clean and smooth since
-      don't have much experience with this type of
-      animation yet, but we are looking forward to
-      experimenting with this and making our webpage
-      look really cool.
-
-      We also want to balance providing enough
-      context and scientific background to explain
-      the data with keeping the webpage engaging
-      and easy to navigate.
-
-    </p>
-
-  </section>
+</section>
 
 </main>
 
@@ -768,6 +777,8 @@
   <p>DSC 106 | UC San Diego | Fall 2026</p>
 
 </footer>
+
+<script type="module" src="trajectory-chart.js"></script>
 
 </body>
 

@@ -1148,6 +1148,16 @@ zipSearchButton.addEventListener(
 );
 
 
+// Example ZIP-code buttons
+document.querySelectorAll('.zip-example-buttons button')
+  .forEach(button => {
+    button.addEventListener('click', () => {
+      zipInput.value = button.dataset.zip;
+      searchZipCode();
+    });
+  });
+
+
 // Enter key
 
 zipInput.addEventListener(
@@ -1493,16 +1503,39 @@ function updateZipSummary() {
       : `${afterTemp.toFixed(1)}°F`;
 
 
-  // TEMPERATURE DIFFERENCE
+    // UPDATE TWO-BAR TEMPERATURE COMPARISON
+
+    // Use the same fixed temperature scale for both bars.
+    const BAR_MIN = 60;
+    const BAR_MAX = 130;
+
+    function getBarWidth(temperature) {
+      if (!Number.isFinite(temperature)) {
+        return 0;
+      }
+
+      const percentage =
+        ((temperature - BAR_MIN) / (BAR_MAX - BAR_MIN)) * 100;
+
+      return Math.max(0, Math.min(100, percentage));
+    }
+
+    document.querySelector('#summary-before-bar')
+      .style.width = `${getBarWidth(beforeTemp)}%`;
+
+    document.querySelector('#summary-after-bar')
+      .style.width = `${getBarWidth(afterTemp)}%`;
+
+    // TEMPERATURE DIFFERENCE
 
   const differenceElement =
-
     document.querySelector('#summary-difference');
 
-
-  const changeText =
-
-    document.querySelector('#summary-change-text');
+  const changeText = {
+  set textContent(value) {
+    // The annotation now provides the explanation.
+  }
+};
 
 
   differenceElement.classList.remove(
@@ -1556,6 +1589,49 @@ function updateZipSummary() {
 
   }
 
+// DYNAMIC TEMPERATURE ANNOTATION
+
+
+    // DYNAMIC TEMPERATURE ANNOTATION
+
+    const annotation =
+      document.querySelector('#temperature-annotation');
+
+    if (annotation) {
+      const locationName = community || `ZIP ${selectedZip}`;
+
+      const beforeScenarioName =
+        beforeScenario === 'ssp370'
+          ? 'high-emissions'
+          : 'intermediate-emissions';
+
+      const afterScenarioName =
+        afterScenario === 'ssp370'
+          ? 'high-emissions'
+          : 'intermediate-emissions';
+
+      if (difference === null) {
+        annotation.textContent =
+          `Insufficient data to compare projected temperatures ` +
+          `for ${locationName}.`;
+      } else {
+        const changeDescription =
+          difference > 0 ? 'increase'
+          : difference < 0 ? 'decrease'
+          : 'change';
+
+        const scenarioDescription =
+          beforeScenario === afterScenario
+            ? `Under the ${beforeScenarioName} scenario, `
+            : `Comparing the ${beforeScenarioName} scenario ` +
+              `with the ${afterScenarioName} scenario, `;
+
+        annotation.textContent =
+          `${scenarioDescription}${locationName}'s projected ` +
+          `monthly average daily high temperature shows a ` +
+          `${changeDescription} between ${beforeYear} and ${afterYear}.`;
+      }
+    }
 
   // Geographic coverage
 
@@ -1584,6 +1660,11 @@ function updateZipSummary() {
 
       `neighborhood forecasts.`;
 
+  const scrollCue = document.querySelector('#map-scroll-cue');
+
+  if (scrollCue) {
+    scrollCue.hidden = false;
+  }
 
   summary.hidden = false;
 
