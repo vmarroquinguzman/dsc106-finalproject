@@ -92,8 +92,12 @@ for (let year = 2015; year <= 2100; year++) {
 
 // Default comparison
 
+// Default comparison: same scenario, different years
 beforeYearSelect.value = '2020';
-afterYearSelect.value = '2050';
+afterYearSelect.value = '2090';
+
+beforeScenarioSelect.value = 'ssp370';
+afterScenarioSelect.value = 'ssp370';
 
 
 // ======================================

@@ -315,20 +315,15 @@
 
 
   <!-- INTERACTIVE CLIMATE EXPLORER -->
+  <section id="climate-explorer" class="explorer"></section>
+    <h2>How much warmer could your community become?</h2>
 
-  <section id="climate-explorer" class="explorer">
+<p>
+  Drag the divider to compare projected temperatures
+  across different years. Then change the emissions
+  scenario to explore another possible future.
+</p>
 
-    <h2>Explore San Diego's Future Climate</h2>
-
-    <p>
-      Select two years and an emissions scenario
-      for each map, choose a month, and drag
-      the slider across the map to explore
-      projected temperature differences.
-    </p>
-
-
-    <!-- MAP CONTROLS -->
 
     <div class="controls">
 
@@ -353,15 +348,13 @@
           </label>
 
           <select id="before-scenario">
-
-            <option value="ssp245" selected>
-              Medium Emissions (SSP2-4.5)
+            <option value="ssp245">
+              Intermediate Emissions (SSP2-4.5)
             </option>
 
-            <option value="ssp370">
+            <option value="ssp370" selected>
               High Emissions (SSP3-7.0)
             </option>
-
           </select>
 
         </div>
@@ -386,19 +379,16 @@
           </label>
 
           <select id="after-scenario">
-
             <option value="ssp245">
-              Medium Emissions (SSP2-4.5)
+              Intermediate Emissions (SSP2-4.5)
             </option>
 
             <option value="ssp370" selected>
               High Emissions (SSP3-7.0)
             </option>
-
           </select>
 
         </div>
-
       </div>
 
 
@@ -447,7 +437,7 @@
 
         <div class="summary-card">
 
-          <span id="summary-after-year">2050</span>
+          <span id="summary-after-year">2090</span>
 
           <strong id="summary-after-temp">—</strong>
 
@@ -496,14 +486,14 @@
         <span id="before-year-label">2020</span>
 
         <small id="before-scenario-label">
-          SSP2-4.5
+          SSP3-7.0
         </small>
 
       </div>
 
       <div class="map-label after-label">
 
-        <span id="future-year">2050</span>
+        <span id="future-year">2090</span>
 
         <small id="after-scenario-label">
           SSP3-7.0
@@ -550,6 +540,77 @@
 
     </p>
 
+    <div class="scenario-explanation">
+
+  <h3>Understanding Emissions Scenarios</h3>
+
+  <p>
+    Shared Socioeconomic Pathways (SSPs) describe
+    different ways society could develop throughout
+    the 21st century, including differences in global
+    cooperation, economic development, and emissions.
+  </p>
+
+  <div class="scenario-grid">
+
+    <div class="scenario-card">
+      <span class="scenario-type">INTERMEDIATE EMISSIONS</span>
+
+      <h4>SSP2-4.5: Middle of the Road</h4>
+
+      <p>
+        Global population, economic growth, and technology
+        broadly follow historical trends without major
+        shifts toward sustainability or instability.
+        CO₂ emissions remain relatively steady until
+        mid-century before gradually declining.
+      </p>
+
+      <p>
+        Associated with approximately 2.7°C of global
+        warming by 2081–2100, relative to 1850–1900.
+      </p>
+    </div>
+
+    <div class="scenario-card">
+      <span class="scenario-type">HIGH EMISSIONS</span>
+
+      <h4>SSP3-7.0: Regional Rivalry</h4>
+
+      <p>
+        Also called "A Rocky Road," this scenario describes
+        a fragmented world with growing nationalism,
+        weak international cooperation, slower development,
+        and limited climate action.
+        Greenhouse gas emissions continue increasing.
+      </p>
+
+      <p>
+        Associated with approximately 3.6°C of global
+        warming by 2081–2100, relative to 1850–1900.
+      </p>
+    </div>
+
+  </div>
+
+  <p class="scenario-note">
+    The warming estimates refer to global average
+    temperatures in 2081–2100 compared with 1850–1900.
+    The numbers 4.5 and 7.0 represent radiative forcing
+    in watts per square meter (W/m²), not degrees of warming.
+    These scenarios describe possible futures, not predictions
+    of what will definitely happen.
+  </p>
+
+  <p class="scenario-source">
+    Source:
+    <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-1/"
+      target="_blank" rel="noopener noreferrer">
+      IPCC Sixth Assessment Report
+    </a>
+  </p>
+
+</div>
 
     <!-- DATA SOURCE -->
 
