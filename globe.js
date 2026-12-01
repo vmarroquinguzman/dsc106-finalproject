@@ -47,7 +47,6 @@ let cells = [];
 const heading = document.querySelector('#globe-heading');
 const narrative = document.querySelector('#globe-narrative');
 const globeCopy = document.querySelector('.globe-copy');
-const scrollIndicator = document.querySelector('.scroll-indicator');
 
 let storyProgress = 0;
 let currentStage = -1;
@@ -90,12 +89,6 @@ function updateNarrative(year) {
       stageIndex = index;
     }
   });
-
-  // Hide the scroll indicator once scrolling begins
-  scrollIndicator?.classList.toggle(
-    'is-hidden',
-    storyProgress > 0.05
-  );
 
   // Avoid updating the text on every animation frame
   if (stageIndex === currentStage) return;

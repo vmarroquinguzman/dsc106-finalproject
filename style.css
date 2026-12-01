@@ -1060,8 +1060,9 @@ html {
   align-items: flex-start;
   gap: 8px;
   margin-top: 35px;
-  opacity: 0.75;
-  font-size: 13px;
+  opacity: 1;
+  font-size: 18px;
+  font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -1168,16 +1169,6 @@ body {
 .globe-copy.is-changing #globe-narrative {
   opacity: 0;
   transform: translateY(10px);
-}
-
-/* Scroll indicator transition */
-.scroll-indicator {
-  transition: opacity 0.5s ease;
-}
-
-.scroll-indicator.is-hidden {
-  opacity: 0;
-  pointer-events: none;
 }
 
 /* Respect reduced-motion preferences */
