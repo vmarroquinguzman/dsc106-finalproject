@@ -3342,3 +3342,106 @@ main {
     font-size: 15px;
   }
 }
+
+
+/* REGIONAL TEMPERATURE ANIMATION */
+
+#regional-comparison {
+  max-width: 1100px;
+  margin: 100px auto;
+  padding: 40px 20px;
+  color: #f1f5f9;
+}
+
+#regional-comparison h2 {
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.1;
+  margin: 18px 0;
+}
+
+.regional-chart-intro {
+  color: #b8c7d5;
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 750px;
+}
+
+.regional-chart-container {
+  margin-top: 35px;
+  padding: 35px;
+  background: #162838;
+  border: 1px solid #30485b;
+  border-radius: 16px;
+}
+
+#regional-chart {
+  width: 100%;
+}
+
+#regional-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.regional-chart-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.regional-year-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #91a5b7;
+}
+
+#regional-chart-year {
+  display: block;
+  font-size: 46px;
+  color: #f1f5f9;
+}
+
+#regional-replay {
+  background: #ff8c42;
+  color: #0d1d2c;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#regional-replay:hover {
+  background: #ffab73;
+}
+
+.regional-chart-source {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #91a5b7;
+}
+
+@media (max-width: 700px) {
+  .regional-chart-container {
+    padding: 18px;
+  }
+
+  #regional-chart-year {
+    font-size: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #regional-chart svg * {
+    transition: none;
+  }
+}
+
+.regional-scale-note {
+    font-size: 12px;
+    color: #91a5b7;
+    margin: 8px 0;
+}

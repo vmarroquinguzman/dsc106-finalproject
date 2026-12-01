@@ -739,6 +739,49 @@
   </section>
 
 
+<!-- REGIONAL TEMPERATURE COMPARISON -->
+
+<section id="regional-comparison">
+
+  <p class="story-label">SAN DIEGO'S REGIONS</p>
+
+  <h2>Same county. Three climates. Different futures.</h2>
+
+  <p class="regional-chart-intro">
+    Watch how projected summer temperatures change
+    across San Diego's coastal, inland, and desert regions.
+  </p>
+
+  <div class="regional-chart-container">
+
+    <div id="regional-chart"></div>
+    <p class="regional-scale-note">
+        The bars represent Average daily summer high temperature (°F).
+        Temperature axis begins at 65°F to emphasize changes over time.
+        Bar lengths should not be interpreted as proportional to zero.
+    </p>
+
+    <div class="regional-chart-footer">
+      <div>
+        <span class="regional-year-label">PROJECTED YEAR</span>
+        <strong id="regional-chart-year">2026</strong>
+      </div>
+
+      <button id="regional-replay" type="button">
+        ↻ Replay
+      </button>
+    </div>
+
+  </div>
+
+  <p class="regional-chart-source">
+    Source: LOCA2-CMIP6, ACCESS-CM2, SSP3-7.0.
+    Ten-year averages. Approximate geographic regions
+    defined by longitude.
+  </p>
+
+</section>
+
 <!-- CHAPTER 5: CONCLUSION -->
 
 <section id="climate-conclusion">
@@ -816,6 +859,7 @@
 </footer>
 
 <script type="module" src="trajectory-chart.js"></script>
+<script type="module" src="regional-chart.js"></script>
 
 </body>
 
