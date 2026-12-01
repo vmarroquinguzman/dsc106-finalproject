@@ -2772,6 +2772,14 @@ main {
   margin: 0 0 15px;
 }
 
+.action-card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
 .action-card p {
   color: #b8c7d5;
   line-height: 1.7;
