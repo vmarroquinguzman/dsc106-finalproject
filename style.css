@@ -3445,3 +3445,21 @@ main {
     color: #91a5b7;
     margin: 8px 0;
 }
+
+
+.regional-scenario-label {
+    display: inline-block;
+    margin-left: 18px;
+    color: #ffb477;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+@media (max-width: 700px) {
+    .regional-scenario-label {
+        display: block;
+        margin-left: 0;
+        margin-top: 8px;
+    }
+}

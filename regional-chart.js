@@ -24,6 +24,7 @@ let temperatureLabels;
 let differenceLabels;
 let animationFrame;
 let hasPlayed = false;
+let warmingHeading;
 
 async function loadRegionalData() {
     try {
@@ -188,13 +189,15 @@ async function loadRegionalData() {
 
     
     // Label the projected temperature increase
-    svg.append("text")
+    warmingHeading = svg.append("text")
         .attr("x", width - margin.right + 10)
         .attr("y", margin.top - 15)
         .attr("fill", "#ffb477")
         .attr("font-size", 12)
         .attr("font-weight", 700)
+        .attr("opacity", 0)
         .text("TEMP INCREASE, 2026–2100");
+
 
     differenceLabels = svg.selectAll(".region-difference")
         .data(regions)
@@ -260,6 +263,7 @@ async function loadRegionalData() {
         return `${change >= 0 ? "+" : ""}${change.toFixed(1)}°F`;
         })
         .attr("opacity", year >= endYear ? 1 : 0);
+        warmingHeading.attr("opacity", year >= endYear ? 1 : 0);
     }
 
     function playAnimation() {
