@@ -121,7 +121,9 @@ const beforeMap = new mapboxgl.Map({
 
   container: 'before',
 
-  ...mapSettings
+  ...mapSettings,
+
+  minZoom: 7
 
 });
 
@@ -132,7 +134,9 @@ const afterMap = new mapboxgl.Map({
 
   container: 'after',
 
-  ...mapSettings
+  ...mapSettings,
+
+  minZoom: 7
 
 });
 
