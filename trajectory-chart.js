@@ -298,6 +298,7 @@ const pathways = [
         // Trajectory line
         g.append('path')
         .datum(series)
+        .attr('class', 'trajectory-line')
         .attr('fill', 'none')
         .attr('stroke', pathway.color)
         .attr('stroke-width', 3)
@@ -309,6 +310,7 @@ const pathways = [
         const end = series[series.length - 1];
 
         g.append('circle')
+        .attr('class', 'trajectory-endpoint')
         .attr('cx', x(end.year))
         .attr('cy', y(end[pathway.key]))
         .attr('r', 4.5)
@@ -318,6 +320,7 @@ const pathways = [
         if (!compact) {
 
         g.append('text')
+            .attr('class', 'trajectory-endpoint')
             .attr('x', x(end.year) + 12)
             .attr('y', y(end[pathway.key]) + 4)
             .attr('fill', pathway.color)
@@ -426,3 +429,103 @@ const pathways = [
             'Check the data file and browser console.';
         });
     }
+
+
+// =====================================
+// SCROLL-DRIVEN TRAJECTORY REVEAL
+// =====================================
+
+function updateTrajectoryScroll() {
+
+    const section = document.querySelector(
+        '#future-trajectories'
+    );
+
+    if (!section || !chartRoot) return;
+
+    const scrollDistance =
+        section.offsetHeight - window.innerHeight;
+
+    if (scrollDistance <= 0) return;
+
+    const progress = Math.max(
+        0,
+        Math.min(
+        1,
+        -section.getBoundingClientRect().top /
+        scrollDistance
+        )
+    );
+
+    // The lines draw as the visitor scrolls.
+    // Complete the drawing before the section ends.
+    const reveal = Math.min(1, progress / 0.85);
+
+    const lines = chartRoot.querySelectorAll(
+        '.trajectory-line'
+    );
+
+    lines.forEach(line => {
+
+        const length = line.getTotalLength();
+
+        line.style.strokeDasharray = `${length} ${length}`;
+
+        line.style.strokeDashoffset =
+        `${length * (1 - reveal)}`;
+    });
+
+    // Reveal endpoint labels after the lines finish.
+    chartRoot.querySelectorAll(
+        '.trajectory-endpoint'
+    ).forEach(element => {
+
+        element.style.opacity = reveal >= 0.99 ? '1' : '0';
+    });
+
+    // Reveal the conclusion after the completed chart.
+    if (annotationRoot) {
+        annotationRoot.style.opacity =
+        progress >= 0.88 ? '1' : '0';
+    }
+    }
+
+
+    // Limit scroll updates to one per animation frame.
+    let trajectoryFramePending = false;
+
+    function scheduleTrajectoryUpdate() {
+
+    if (trajectoryFramePending) return;
+
+    trajectoryFramePending = true;
+
+    requestAnimationFrame(() => {
+        trajectoryFramePending = false;
+        updateTrajectoryScroll();
+    });
+    }
+
+    window.addEventListener(
+    'scroll',
+    scheduleTrajectoryUpdate,
+    { passive: true }
+    );
+
+    window.addEventListener(
+    'resize',
+    scheduleTrajectoryUpdate
+    );
+
+    // The chart loads asynchronously, so initialize
+    // the reveal after the SVG has been created.
+    const trajectoryObserver = new MutationObserver(() => {
+    scheduleTrajectoryUpdate();
+    });
+
+    if (chartRoot) {
+    trajectoryObserver.observe(chartRoot, {
+        childList: true
+    });
+    }
+

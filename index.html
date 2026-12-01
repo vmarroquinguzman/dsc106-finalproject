@@ -32,7 +32,6 @@
   <!-- JavaScript Files -->
   <script type="module" src="main.js"></script>
   <script type="module" src="globe.js"></script>
-  <script type="module" src="transition.js"></script>
 
 </head>
 
@@ -40,105 +39,179 @@
 
 <main>
 
-  <!-- CHAPTER 1: GLOBAL CLIMATE -->
-
-  <section id="globe-story">
-
-    <div class="globe-sticky">
-
-      <div class="globe-copy">
-
-        <p class="story-label"></p>
-
-        <h1 id="globe-heading">
-          Our planet is getting warmer.
-        </h1>
-
-        <p id="globe-narrative">
-          As greenhouse gas concentrations rise, so do
-          global temperatures. Scroll to explore how Earth's
-          climate has changed and how it could continue
-          changing through 2100.
-        </p>
-
-        <p id="globe-era">
-          Historical CMIP6 simulation
-        </p>
-
-        <p id="globe-status">
-          Loading climate data...
-        </p>
-
-        <div class="scroll-indicator">
-          <span>Keep scrolling to explore</span>
-          <span class="scroll-arrow">↓</span>
-        </div>
-
-      </div>
-
-      <div class="globe-visual">
-
-        <canvas id="globe-canvas"></canvas>
-
-        <div class="globe-year">
-          <span>YEAR</span>
-          <strong id="globe-year">1950</strong>
-        </div>
-
-        <div class="globe-legend">
-
-          <p>
-            Temperature anomaly relative to
-            1951–1980 (°C)
-          </p>
-
-          <div class="globe-gradient"></div>
-
-          <div class="globe-legend-labels">
-            <span>-2°</span>
-            <span>0°</span>
-            <span>+2°</span>
-            <span>+4°</span>
-            <span>+6°</span>
-            <span>+8°</span>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <div class="globe-scroll-track" aria-hidden="true"></div>
-
-  </section>
-
-
-  <!-- FIRE TRANSITION -->
-
-  <section id="fire-transition">
-
-    <div class="fire-sticky">
-
-      <div class="fire-background"></div>
-      <div class="fire-glow"></div>
-
-      <div id="embers" aria-hidden="true"></div>
-
-      <div class="flame flame-1"></div>
-      <div class="flame flame-2"></div>
-      <div class="flame flame-3"></div>
-      <div class="flame flame-4"></div>
-      <div class="flame flame-5"></div>
-
-    </div>
-
-    <div class="fire-scroll-track" aria-hidden="true"></div>
-
-  </section>
-
+  <!-- CHAPTER 1: TITLE -->
 
   
+<section id="title-screen">
+
+  <!-- Subtle sunlight and floating particles -->
+  <div class="title-visuals" aria-hidden="true">
+    <div class="sun-glow"></div>
+
+    <span class="spark"></span>
+    <span class="spark"></span>
+    <span class="spark"></span>
+    <span class="spark"></span>
+    <span class="spark"></span>
+    <span class="spark"></span>
+    <span class="spark"></span>
+    <span class="spark"></span>
+  </div>
+
+  <div class="title-content">
+      <p class="story-label">A SAN DIEGO CLIMATE STORY</p>
+
+      <h1>Sunny San&nbsp;Diego<br>How Hot Will It Get?</h1>
+
+      <p class="title-subtitle">
+        Our planet is warming as greenhouse gas emissions
+        continue to change Earth's climate. But what does
+        the future hold for San Diego, a city known for its
+        sunshine and an average of 263 sunny or partly sunny 
+        days per year?
+      </p>
+
+      <p class="title-source">
+        Source:
+        <a href="https://www.currentresults.com/Weather/California/annual-days-of-sunshine.php"
+          target="_blank" rel="noopener noreferrer">
+          Current Results, Annual Days of Sunshine in California
+        </a>
+      </p>
+
+      <p class="title-byline">
+        By Kate Oberhauser, Vanessa Marroquin Guzman, and Casee Hong
+      </p>
+
+      <a class="title-scroll-link" href="#globe-story">
+        <span>Scroll to explore</span>
+        <span class="title-scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+    </div>
+
+    <div class="title-bottom-line">
+      SAN DIEGO COUNTY · 1950–2100
+    </div>
+
+  </section>
+
+
+<!-- CHAPTER 2: A WARMING PLANET -->
+
+<section id="globe-story">
+
+  <div class="globe-sticky">
+
+    <div class="globe-copy">
+      <p class="story-label">02 / A WARMING PLANET</p>
+
+      <h2 id="globe-heading">
+        Our planet is getting warmer.
+      </h2>
+
+      <p id="globe-narrative">
+        As greenhouse gas concentrations rise,
+        so do global temperatures. Scroll to see
+        how Earth's climate has changed and
+        how it could continue changing through 2100.
+      </p>
+
+      <p id="globe-era">
+        Historical CMIP6 simulation
+      </p>
+
+      <p id="globe-status">
+        Loading climate data...
+      </p>
+
+      <div class="scroll-indicator">
+        <span>Scroll to explore</span>
+        <span class="scroll-arrow">↓</span>
+      </div>
+    </div>
+
+    <div class="globe-visual">
+      <canvas id="globe-canvas"></canvas>
+
+      <div class="globe-year">
+        <span>YEAR</span>
+        <strong id="globe-year">1950</strong>
+      </div>
+
+      <div class="globe-legend">
+        <p>
+          Temperature anomaly relative to
+          1951–1980 (°C)
+        </p>
+
+        <div class="globe-gradient"></div>
+
+        <div class="globe-legend-labels">
+          <span>-2°</span>
+          <span>0°</span>
+          <span>+2°</span>
+          <span>+4°</span>
+          <span>+6°</span>
+          <span>+8°</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="globe-scroll-track"
+       aria-hidden="true"></div>
+
+</section>
+
+
+<!-- CHAPTER 3: THREE POSSIBLE FUTURES -->
+
+<section id="future-trajectories">
+
+  <div class="trajectory-sticky">
+
+    <p class="story-label">
+      03 / THREE POSSIBLE FUTURES
+    </p>
+
+    <h2>The future isn't fixed.</h2>
+
+    <p class="trajectory-intro">
+      The globe shows one possible high-emissions
+      future. But what if greenhouse gas emissions
+      follow a different path?
+    </p>
+
+    <div class="trajectory-chart-panel">
+
+      <h3>
+        Three possible futures for San Diego's summers
+      </h3>
+
+      <p>
+        Scroll to reveal projected June–September
+        average daily high temperatures under low,
+        intermediate, and high emissions scenarios.
+      </p>
+
+      <div id="trajectory-chart"></div>
+
+      <p id="trajectory-annotation"></p>
+
+    </div>
+
+    <p class="trajectory-source">
+      Source: NASA NEX-GDDP-CMIP6, GFDL-ESM4 model.
+      Ten-year rolling averages across 16 sampled
+      San Diego-region locations. The globe uses
+      a different model and temperature measurement.
+    </p>
+
+  </div>
+
+</section>
+
 <!-- CHAPTER 2: CLOSER TO HOME -->
 
 <section id="san-diego-story" class="story-section">
@@ -331,7 +404,7 @@
 
 
   <!-- INTERACTIVE CLIMATE EXPLORER -->
-  <section id="climate-explorer" class="explorer"></section>
+  <section id="climate-explorer" class="explorer">
     <h2>How much warmer could your community become?</h2>
 
 <p>
@@ -664,44 +737,6 @@
     </p>
 
   </section>
-
-
-<!-- CHAPTER 4: FUTURE CLIMATE TRAJECTORIES -->
-
-<section id="future-trajectories">
-
-  <p class="story-label">04 / OUR POSSIBLE FUTURES</p>
-
-  <h2>Our future isn't predetermined.</h2>
-
-  <p>
-    How much temperatures rise depends on the
-    emissions pathway society follows.
-    Different futures could produce very different
-    levels of warming by the end of the century.
-  </p>
-
-  <div class="trajectory-chart-panel">
-
-    <h3>How much could temperatures rise?</h3>
-
-    <p>
-      Compare projected summer warming in the
-      San Diego region under low, intermediate,
-      and high emissions scenarios.
-    </p>
-
-    <div id="trajectory-chart"></div>
-    <p id="trajectory-annotation"></p>
-
-  </div>
-
-  <p class="trajectory-source">
-    Source: CMIP6 climate model projections.
-    Data processing and model details to be added.
-  </p>
-
-</section>
 
 
 <!-- CHAPTER 5: CONCLUSION -->
