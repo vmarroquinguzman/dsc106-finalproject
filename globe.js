@@ -55,26 +55,26 @@ let textTransition;
 const storyStages = [
   {
     startYear: 1950,
-    heading: "Our planet is getting warmer.",
-    text: "As greenhouse gas concentrations rise, so do global temperatures. Scroll to explore how Earth's climate has changed and how it could continue changing through 2100."
+    heading: "Our planet is warming.",
+    text: "As greenhouse gas emissions rise, so do global temperatures."
   },
 
   {
     startYear: 2000,
-    heading: "A changing climate.",
-    text: "The effects of decades of greenhouse gas emissions are reflected in our changing climate. Notice how the temperature anomalies vary across the planet."
+    heading: "And the heat is building.",
+    text: "But warming is not the same everywhere."
   },
 
   {
     startYear: 2015,
-    heading: "The future is not set in stone.",
-    text: "Under the high-emissions SSP3-7.0 scenario, global temperatures could continue to rise throughout the century. Other emissions pathways could produce different outcomes."
+    heading: "How much warmer could it get?",
+    text: "Under high emissions, temperatures could continue rising."
   },
 
   {
     startYear: 2080,
-    heading: "What does this mean for San Diego?",
-    text: "Global warming does not affect every region equally. From coastal communities to inland valleys, how could rising temperatures affect the place you call home?"
+    heading: "Let's bring it closer to home.",
+    text: "What does a warmer world mean for your neighborhood?"
   }
 ];
 

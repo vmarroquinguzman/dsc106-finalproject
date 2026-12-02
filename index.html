@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,7 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>How Hot Will San Diego's Summers Get?</title>
+  <title>Sunny San Diego | How Hot Will Your Neighborhood Get?</title>
+  
+  <!-- Website Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap"
+      rel="stylesheet">
 
   <!-- Website CSS -->
   <link rel="stylesheet" href="style.css">
@@ -59,35 +66,28 @@
   </div>
 
   <div class="title-content">
-      <p class="story-label">A SAN DIEGO CLIMATE STORY</p>
+    <p class="story-label">A SAN DIEGO CLIMATE STORY</p>
+    <h1>Sunny San Diego</h1>
+    <h2 class="title-question">
+      How hot will <em>your</em> neighborhood get?
+    </h2>
 
-      <h1>Sunny San&nbsp;Diego<br>How Hot Will It Get?</h1>
+    <p class="title-subtitle">
+      One county. Many different climate futures.
+    </p>
 
-      <p class="title-subtitle">
-        Our planet is warming as greenhouse gas emissions
-        continue to change Earth's climate. But what does
-        the future hold for San Diego, a city known for its
-        sunshine and an average of 263 sunny or partly sunny 
-        days per year?
-      </p>
+    <p class="title-byline">
+        By: Kate Oberhauser, Vanessa Marroquin Guzman, and Casee Hong
+    </p>
 
-      <p class="title-source">
-        Source:
-        <a href="https://www.currentresults.com/Weather/California/annual-days-of-sunshine.php"
-          target="_blank" rel="noopener noreferrer">
-          Current Results, Annual Days of Sunshine in California
-        </a>
-      </p>
-
-      <p class="title-byline">
-        By Kate Oberhauser, Vanessa Marroquin Guzman, and Casee Hong
-      </p>
-
-      <a class="title-scroll-link" href="#globe-story">
-        <span>Scroll to explore</span>
-        <span class="title-scroll-arrow" aria-hidden="true">↓</span>
-      </a>
+    <a class="title-scroll-link" href="#globe-story">
+      <span>Scroll to explore</span>
+      <span class="title-scroll-arrow" aria-hidden="true">↓</span>
+    </a>
     </div>
+
+      
+
 
     <div class="title-bottom-line">
       SAN DIEGO COUNTY · 1950–2100
@@ -103,17 +103,14 @@
   <div class="globe-sticky">
 
     <div class="globe-copy">
-      <p class="story-label">02 / A WARMING PLANET</p>
+      <p class="story-label">A WARMING PLANET</p>
 
       <h2 id="globe-heading">
-        Our planet is getting warmer.
+        Our planet is warming.
       </h2>
 
       <p id="globe-narrative">
-        As greenhouse gas concentrations rise,
-        so do global temperatures. Scroll to see
-        how Earth's climate has changed and
-        how it could continue changing through 2100.
+        As greenhouse gas emissions rise, so do global temperatures.
       </p>
 
       <p id="globe-era">
@@ -172,27 +169,23 @@
   <div class="trajectory-sticky">
 
     <p class="story-label">
-      03 / THREE POSSIBLE FUTURES
+      THREE POSSIBLE FUTURES
     </p>
 
-    <h2>The future isn't fixed.</h2>
+    <h2>But the future isn't fixed.</h2>
 
     <p class="trajectory-intro">
-      The globe shows one possible high-emissions
-      future. But what if greenhouse gas emissions
-      follow a different path?
+      Different emissions pathways lead to different futures.
     </p>
 
     <div class="trajectory-chart-panel">
 
       <h3>
-        Three possible futures for San Diego's summers
+        San Diego's possible summers
       </h3>
 
       <p>
-        Scroll to reveal projected June–September
-        average daily high temperatures under low,
-        intermediate, and high emissions scenarios.
+        Scroll to compare projected summer daily highs under three emissions scenarios.
       </p>
 
       <div id="trajectory-chart"></div>
@@ -201,30 +194,24 @@
 
     </div>
 
-    <p class="trajectory-source">
-      Source: NASA NEX-GDDP-CMIP6, GFDL-ESM4 model.
-      Ten-year rolling averages across 16 sampled
-      San Diego-region locations. The globe uses
-      a different model and temperature measurement.
-    </p>
-
   </div>
 
 </section>
+
+<div class="global-local-transition"
+     aria-hidden="true"></div>
 
 <!-- CHAPTER 2: CLOSER TO HOME -->
 
 <section id="san-diego-story" class="story-section">
 
   <div class="regional-intro">
-    <p class="story-label">02 / CLOSER TO HOME</p>
+    <p class="story-label">CLOSER TO HOME</p>
 
-    <h2>Heat looks different across San Diego County.</h2>
+    <h2>Same county. Diffferent summers.</h2>
 
     <p>
-      San Diego is already experiencing more hot days.
-      But the temperatures we experience can vary
-      dramatically depending on where we live.
+      Here in San Diego, where you live matters, too.
     </p>
   </div>
 
@@ -240,12 +227,6 @@
         In the City of San Diego, compared with 1970.
       </p>
 
-      <a
-        href="https://www.sandiego.gov/sites/default/files/2026-06/heat-data-summary_final_06-2026.pdf"
-        target="_blank"
-        rel="noopener noreferrer">
-        Source: City of San Diego, Heat Data Summary (2026), p. 4
-      </a>
     </div>
   </div>
 
@@ -267,9 +248,7 @@
         <h4>Along the coast</h4>
 
         <p>
-          The Pacific Ocean helps moderate summer
-          temperatures, keeping coastal communities
-          generally cooler.
+          Cooled by the Pacific Ocean.
         </p>
       </div>
     </article>
@@ -284,9 +263,7 @@
         <h4>Further inland</h4>
 
         <p>
-          Away from the ocean's cooling influence,
-          inland valleys generally experience
-          hotter summer days.
+          Warmer valleys, less ocean cooling.
         </p>
       </div>
     </article>
@@ -301,9 +278,7 @@
         <h4>In the desert</h4>
 
         <p>
-          Eastern San Diego County has an arid
-          desert climate, with much more intense
-          summer heat.
+          Arid desert climate, intense heat.
         </p>
       </div>
     </article>
@@ -326,13 +301,11 @@
 
   <div class="regional-transition">
     <h3>
-      What could these differences mean for your future?
+      But what about <em>your</em> neighborhood?
     </h3>
 
-    <p>
-      Explore how projected summer temperatures could
-      change in your own San Diego County community.
-    </p>
+    <span class="regional-transition-arrow"
+        aria-hidden="true">↓</span>
   </div>
 
 </section>
@@ -850,13 +823,47 @@
 
 <footer class="project-footer">
 
-  <h3>How Hot Will San Diego's Summers Get?</h3>
+  <h3>Sunny San Diego</h3>
 
   <p>
     Kate Oberhauser · Vanessa Marroquin Guzman · Casee Hong
   </p>
 
   <p>DSC 106 | UC San Diego | Fall 2026</p>
+
+  <div class="footer-sources">
+
+    <h4>Data Sources & References</h4>
+
+    <p>
+      Global temperatures: CMIP6, ACCESS-CM2 model.
+      Temperature anomalies using a 5-year running mean.
+    </p>
+
+    <p>
+      Future temperature projections: NASA NEX-GDDP-CMIP6,
+      GFDL-ESM4 model. Ten-year rolling averages across
+      16 sampled San Diego-region locations.
+    </p>
+
+    <p>
+      Historical heat:
+      <a href="https://www.sandiego.gov/sites/default/files/2026-06/heat-data-summary_final_06-2026.pdf"
+         target="_blank"
+         rel="noopener noreferrer">
+        City of San Diego, Heat Data Summary (2026), p. 4
+      </a>
+    </p>
+
+    <p>
+      <a href="https://github.com/vmarroquinguzman/dsc106-finalproject"
+         target="_blank"
+         rel="noopener noreferrer">
+        GitHub Repository
+      </a>
+    </p>
+
+  </div>
 
 </footer>
 
