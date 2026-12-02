@@ -3395,15 +3395,23 @@ html {
   }
 }
 
-.closing-statement {
-  font-family: var(--font-heading);
-  font-size: clamp(1.8rem, 4vw, 3rem);
-  font-weight: 600;
-  color: var(--sand);
-  text-align: center;
-  max-width: 900px;
-  margin: 70px auto 30px;
-  line-height: 1.3;
+#climate-conclusion .closing-statement {
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 3vw, 42px);
+    font-weight: 600;
+    color: #fff9ef;
+    text-align: center;
+    line-height: 1.2;
+    max-width: 100%;
+    margin: 100px auto 70px;
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    #climate-conclusion .closing-statement {
+        font-size: clamp(18px, 3.5vw, 28px);
+        white-space: normal;
+    }
 }
 
 /* Globe progress bar */
@@ -4225,4 +4233,52 @@ html {
 
 #co2-guess::placeholder {
     font-size: 16px;
+}
+
+/* Restore white headings on dark backgrounds */
+#regional-comparison h2,
+#climate-conclusion .co2-intro h2 {
+    color: #f1f5f9;
+}
+
+/* Highlight the equivalent number of cars */
+
+/* Hide the car equivalency until the animation finishes */
+.co2-cars-stat {
+    display: block;
+    margin-top: 8px;
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #ffb477;
+
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+}
+
+.co2-cars-stat.is-revealed {
+    animation: carsStatReveal 0.8s ease-out both;
+}
+
+@keyframes carsStatReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.95);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(0) scale(1.04);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .co2-cars-stat.is-revealed {
+        animation: none;
+    }
 }

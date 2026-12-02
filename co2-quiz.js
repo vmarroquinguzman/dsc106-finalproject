@@ -9,6 +9,7 @@ const feedback = document.querySelector("#co2-feedback");
 const grid = document.querySelector("#co2-month-grid");
 const progressLabel = document.querySelector("#co2-visual-progress");
 const tryAgain = document.querySelector("#co2-try-again");
+const carsStat = document.querySelector(".co2-cars-stat");
 
 const participants = 100000;
 const milesPerMonth = 2;
@@ -78,6 +79,8 @@ const cloudSVG = `
     function resetVisual() {
     stopAnimation();
 
+    carsStat?.classList.remove("is-revealed");
+
     tiles.forEach(tile => {
         tile.classList.remove("is-cleared");
     });
@@ -112,6 +115,7 @@ const cloudSVG = `
         tiles.forEach(tile => tile.classList.add("is-cleared"));
         totalLabel.textContent = annualTons.toLocaleString();
         showFeedback(guess);
+        carsStat?.classList.add("is-revealed");
         return;
     }
 
@@ -127,6 +131,7 @@ const cloudSVG = `
 
         if (index === 11) {
             showFeedback(guess);
+            carsStat?.classList.add("is-revealed");
         }
         }, (index + 1) * 220);
 
