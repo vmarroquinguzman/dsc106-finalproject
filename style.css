@@ -99,13 +99,15 @@ section {
 .legend-gradient {
   height: 18px;
   border-radius: 5px;
-  background: linear-gradient(
+  
+background: linear-gradient(
     to right,
-    #348B71,
-    #A6D58A,
-    #F4D35E,
-    #EF8E42,
-    #C9453D
+    #256fa5 0%,
+    #69b6db 20%,
+    #f0c66d 40%,
+    #eb8454 60%,
+    #c8433e 80%,
+    #741d38 100%
   );
 }
 
@@ -4230,3 +4232,114 @@ html {
     transition: none;
   }
 }
+
+
+/* Floating month selector */
+.map-month-control {
+  position: absolute;
+  top: 16px;
+  right: 65px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #496173;
+  background: rgba(13, 29, 44, .96);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .2);
+}
+
+.map-month-control label {
+  color: #ffb477;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.map-month-control select {
+  background: #fff9ef;
+  color: #173b4a;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .map-month-control {
+    top: 72px;
+    right: 10px;
+    padding: 9px;
+  }
+}
+
+#climate-explorer .comparison-control-panel {
+  border: 2px solid #496a7e;
+  background: #1b3446;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
+}
+
+#climate-explorer .comparison-panel-label {
+  color: #ffb477;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+#climate-explorer .comparison-control-panel input,
+#climate-explorer .comparison-control-panel select {
+  width: 100%;
+  padding: 13px;
+  background: #0d1d2c;
+  color: #f1f5f9;
+  border: 1px solid #718a9c;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#climate-explorer .comparison-control-panel input:focus,
+#climate-explorer .comparison-control-panel select:focus {
+  outline: 2px solid #ffb477;
+  outline-offset: 2px;
+}
+
+.map-coverage-note {
+  color: #b8c7d5;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 12px 0 20px;
+}
+
+
+/* Tooltip for areas missing temperature coverage */
+
+.no-data-popup .mapboxgl-popup-content {
+    background: #172d3e;
+    color: #f1f5f9;
+    border: 1px solid #526b7e;
+    border-radius: 9px;
+    padding: 13px 16px;
+    max-width: 235px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+.no-data-popup .mapboxgl-popup-tip {
+    border-top-color: #172d3e;
+}
+
+.no-data-message strong {
+    display: block;
+    color: #ffb477;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.no-data-message p {
+    color: #d1dce5;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+}
+

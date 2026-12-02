@@ -79,17 +79,6 @@ let zipFeatures = [];
 let selectedZip = null;
 
 
-// Populate year dropdowns
-
-for (let year = 2015; year <= 2100; year++) {
-
-  beforeYearSelect.add(new Option(year, year));
-
-  afterYearSelect.add(new Option(year, year));
-
-}
-
-
 // Default comparison
 
 // Default comparison: same scenario, different years
@@ -105,14 +94,17 @@ afterScenarioSelect.value = 'ssp370';
 // ======================================
 
 const mapSettings = {
-
-  style: 'mapbox://styles/mapbox/light-v11',
-
-  center: [-116.85, 33.02],
-
-  zoom: 8.5
-
+    style: "mapbox://styles/mapbox/light-v11",
+    center: [-116.85, 33.02],
+    zoom: 8.5,
+    minZoom: 8.5,
+    maxZoom: 12.5,
+    maxBounds: [
+      [-117.70, 32.45],
+      [-115.70, 33.65]
+    ]
 };
+
 
 
 // Left map
@@ -186,6 +178,79 @@ const comparison = new mapboxgl.Compare(
 );
 
 
+// Briefly move the divider to demonstrate that it is draggable.
+function setupSliderDemo() {
+  const container = document.querySelector(
+    "#comparison-container"
+  );
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (!container || prefersReducedMotion) return;
+
+  let hasPlayed = false;
+  let frameId = null;
+  let userInteracted = false;
+
+  container.addEventListener("pointerdown", () => {
+    userInteracted = true;
+    if (frameId !== null) {
+      cancelAnimationFrame(frameId);
+    }
+  }, { once: true });
+
+  const observer = new IntersectionObserver(entries => {
+    if (
+      !entries[0].isIntersecting ||
+      hasPlayed ||
+      userInteracted
+    ) {
+      return;
+    }
+
+    hasPlayed = true;
+    observer.disconnect();
+
+    const duration = 1700;
+    let startTime = null;
+
+    function animate(timestamp) {
+      if (userInteracted) return;
+
+      if (startTime === null) startTime = timestamp;
+
+      const progress = Math.min(
+        1,
+        (timestamp - startTime) / duration
+      );
+
+      // Move right, then left, and return to center.
+      const offset = Math.sin(progress * Math.PI * 2);
+      const width = container.clientWidth;
+
+      comparison.setSlider(
+        width * (0.5 + offset * 0.16)
+      );
+
+      if (progress < 1) {
+        frameId = requestAnimationFrame(animate);
+      } else {
+        comparison.setSlider(width * 0.5);
+      }
+    }
+
+    frameId = requestAnimationFrame(animate);
+  }, {
+    threshold: 0.5
+  });
+
+  observer.observe(container);
+}
+
+
+
 // Log map errors
 
 beforeMap.on('error', event => {
@@ -225,35 +290,24 @@ function locationKey(lat, lon) {
 // 5. TEMPERATURE COLOR SCALE
 // ======================================
 
+
 const temperatureColor = [
-
-  'case',
-
-  ['==', ['get', 'temperature'], null],
-
-  '#AAAAAA',
-
+  "case",
+  ["==", ["get", "temperature"], null],
+  "#aaaaaa",
   [
-
-    'interpolate',
-
-    ['linear'],
-
-    ['get', 'temperature'],
-
-    65, '#348B71',
-
-    75, '#A6D58A',
-
-    85, '#F4D35E',
-
-    95, '#EF8E42',
-
-    105, '#C9453D'
-
+    "interpolate",
+    ["linear"],
+    ["get", "temperature"],
+    65, "#256fa5",
+    75, "#69b6db",
+    85, "#f0c66d",
+    95, "#eb8454",
+    105, "#c8433e",
+    115, "#741d38"
   ]
-
 ];
+
 
 
 // ======================================
@@ -261,6 +315,16 @@ const temperatureColor = [
 // ======================================
 
 function addTemperatureLayer(map, geojsonData) {
+
+
+  // Keep climate polygons below Mapbox's place labels.
+  const firstLabelLayer = map.getStyle().layers.find(
+    layer =>
+      layer.type === "symbol" &&
+      layer.layout?.["text-field"]
+  );
+
+  const labelLayerId = firstLabelLayer?.id;
 
   // Add geographic source
 
@@ -291,7 +355,7 @@ function addTemperatureLayer(map, geojsonData) {
 
     }
 
-  });
+  }, labelLayerId);
 
 
   // Geographic outlines
@@ -314,7 +378,7 @@ function addTemperatureLayer(map, geojsonData) {
 
     }
 
-  });
+  }, labelLayerId);
 
 
   // ======================================
@@ -481,7 +545,11 @@ function addZipLayers(map, geojsonData) {
 
     }
 
-  });
+  }, map.getStyle().layers.find(
+    layer =>
+      layer.type === "symbol" &&
+      layer.layout?.["text-field"]
+  )?.id);
 
 
   // Highlight selected ZIP code
@@ -517,6 +585,83 @@ function addZipLayers(map, geojsonData) {
   });
 
 }
+
+
+// Show a no-data explanation when hovering over
+// uncolored areas inside San Diego at closer zoom.
+
+function addNoDataTooltip(map) {
+    const popup = new mapboxgl.Popup({
+        closeButton: false,
+        closeOnClick: false,
+        offset: 15,
+        className: "no-data-popup"
+    });
+
+    map.on("mousemove", event => {
+        // Keep the county-wide view uncluttered.
+        if (map.getZoom() < 10 || !dataReady || !turf) {
+            popup.remove();
+            return;
+        }
+
+        // Check whether the cursor is inside a ZIP polygon.
+        const point = turf.point([
+            event.lngLat.lng,
+            event.lngLat.lat
+        ]);
+
+        const insideCountyArea = zipFeatures.some(feature =>
+            turf.booleanPointInPolygon(point, feature)
+        );
+
+        if (!insideCountyArea) {
+            popup.remove();
+            return;
+        }
+
+        // Check whether a climate grid cell covers this point.
+        const climateFeatures = map.queryRenderedFeatures(
+            event.point,
+            { layers: ["temperature-fill"] }
+        );
+
+        const hasTemperature = climateFeatures.some(feature => {
+            const value = feature.properties?.temperature;
+            return value != null &&
+                value !== "" &&
+                Number.isFinite(Number(value));
+        });
+
+        if (hasTemperature) {
+            popup.remove();
+            return;
+        }
+
+        // Show the explanation over an uncovered area.
+        popup
+            .setLngLat(event.lngLat)
+            .setHTML(`
+                <div class="no-data-message">
+                    <strong>No temperature data</strong>
+                    <p>
+                        Temperature data is unavailable
+                        for this area. Uncolored areas
+                        do not indicate zero warming.
+                    </p>
+                </div>
+            `)
+            .addTo(map);
+    });
+
+    map.on("mouseleave", () => popup.remove());
+
+    map.on("zoom", () => {
+        if (map.getZoom() < 10) popup.remove();
+    });
+}
+
+
 
 
 // ======================================
@@ -799,6 +944,10 @@ async function initializeComparison() {
 
     addZipLayers(afterMap, zipData);
 
+    addNoDataTooltip(beforeMap);
+    
+    addNoDataTooltip(afterMap);
+
 
     dataReady = true;
 
@@ -806,6 +955,8 @@ async function initializeComparison() {
     // Show default comparison
 
     updateComparison();
+
+    setupSliderDemo();
 
 
     console.log(
@@ -839,22 +990,50 @@ async function initializeComparison() {
 // 11. EVENT LISTENERS
 // ======================================
 
-beforeYearSelect.addEventListener(
 
-  'change',
+const MIN_YEAR = 2015;
+const MAX_YEAR = 2100;
 
-  updateComparison
+function validateComparisonYears(changedSide) {
+  let before = Number(beforeYearSelect.value);
+  let after = Number(afterYearSelect.value);
 
-);
+  // Restore valid values if an input is left empty.
+  if (!Number.isInteger(before)) before = 2020;
+  if (!Number.isInteger(after)) after = 2090;
 
+  before = Math.max(MIN_YEAR, Math.min(MAX_YEAR, before));
+  after = Math.max(MIN_YEAR, Math.min(MAX_YEAR, after));
 
-afterYearSelect.addEventListener(
+  // Preserve whichever year the user just changed.
+  if (before > after) {
+    if (changedSide === "before") {
+      after = before;
+    } else {
+      before = after;
+    }
+  }
 
-  'change',
+  beforeYearSelect.value = String(before);
+  afterYearSelect.value = String(after);
 
-  updateComparison
+  // Show the current allowed range.
+  beforeYearSelect.max = String(after);
+  afterYearSelect.min = String(before);
 
-);
+  updateComparison();
+}
+
+beforeYearSelect.addEventListener("change", () => {
+  validateComparisonYears("before");
+});
+
+afterYearSelect.addEventListener("change", () => {
+  validateComparisonYears("after");
+});
+
+validateComparisonYears("before");
+
 
 
 beforeScenarioSelect.addEventListener(
