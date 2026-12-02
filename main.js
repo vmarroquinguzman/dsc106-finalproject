@@ -587,36 +587,80 @@ function addZipLayers(map, geojsonData) {
 }
 
 
-// Explain known gaps in the coastal climate grid.
-function addNoDataMarkers(map) {
-  const locations = [
-    {
-      name: "North Island",
-      coordinates: [-117.213, 32.695]
-    },
-    {
-      name: "La Jolla Cove",
-      coordinates: [-117.267, 32.850]
-    }
-  ];
+// Show a no-data explanation when hovering over
+// uncolored areas inside San Diego at closer zoom.
 
-  locations.forEach(location => {
-    const marker = document.createElement("div");
-    marker.className = "map-no-data-marker";
-    marker.textContent = "No data";
-    marker.title =
-      `${location.name}: Temperature data is unavailable ` +
-      "for this climate-model grid cell. " +
-      "Uncolored areas do not indicate zero warming.";
+function addNoDataTooltip(map) {
+    const popup = new mapboxgl.Popup({
+        closeButton: false,
+        closeOnClick: false,
+        offset: 15,
+        className: "no-data-popup"
+    });
 
-    new mapboxgl.Marker({
-      element: marker,
-      anchor: "center"
-    })
-      .setLngLat(location.coordinates)
-      .addTo(map);
-  });
+    map.on("mousemove", event => {
+        // Keep the county-wide view uncluttered.
+        if (map.getZoom() < 10 || !dataReady || !turf) {
+            popup.remove();
+            return;
+        }
+
+        // Check whether the cursor is inside a ZIP polygon.
+        const point = turf.point([
+            event.lngLat.lng,
+            event.lngLat.lat
+        ]);
+
+        const insideCountyArea = zipFeatures.some(feature =>
+            turf.booleanPointInPolygon(point, feature)
+        );
+
+        if (!insideCountyArea) {
+            popup.remove();
+            return;
+        }
+
+        // Check whether a climate grid cell covers this point.
+        const climateFeatures = map.queryRenderedFeatures(
+            event.point,
+            { layers: ["temperature-fill"] }
+        );
+
+        const hasTemperature = climateFeatures.some(feature => {
+            const value = feature.properties?.temperature;
+            return value != null &&
+                value !== "" &&
+                Number.isFinite(Number(value));
+        });
+
+        if (hasTemperature) {
+            popup.remove();
+            return;
+        }
+
+        // Show the explanation over an uncovered area.
+        popup
+            .setLngLat(event.lngLat)
+            .setHTML(`
+                <div class="no-data-message">
+                    <strong>No temperature data</strong>
+                    <p>
+                        Temperature data is unavailable
+                        for this area. Uncolored areas
+                        do not indicate zero warming.
+                    </p>
+                </div>
+            `)
+            .addTo(map);
+    });
+
+    map.on("mouseleave", () => popup.remove());
+
+    map.on("zoom", () => {
+        if (map.getZoom() < 10) popup.remove();
+    });
 }
+
 
 
 
@@ -900,9 +944,9 @@ async function initializeComparison() {
 
     addZipLayers(afterMap, zipData);
 
-    addNoDataMarkers(beforeMap);
-
-    addNoDataMarkers(afterMap);
+    addNoDataTooltip(beforeMap);
+    
+    addNoDataTooltip(afterMap);
 
 
     dataReady = true;

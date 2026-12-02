@@ -4343,22 +4343,41 @@ html {
   outline-offset: 2px;
 }
 
-.map-no-data-marker {
-  padding: 5px 8px;
-  background: rgba(255, 255, 255, .94);
-  color: #334155;
-  border: 1px dashed #64748b;
-  border-radius: 6px;
-  font-family: var(--font-body);
-  font-size: 10px;
-  font-weight: 700;
-  white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
-}
-
 .map-coverage-note {
   color: #b8c7d5;
   font-size: 12px;
   line-height: 1.5;
   margin: 12px 0 20px;
 }
+
+
+/* Tooltip for areas missing temperature coverage */
+
+.no-data-popup .mapboxgl-popup-content {
+    background: #172d3e;
+    color: #f1f5f9;
+    border: 1px solid #526b7e;
+    border-radius: 9px;
+    padding: 13px 16px;
+    max-width: 235px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+.no-data-popup .mapboxgl-popup-tip {
+    border-top-color: #172d3e;
+}
+
+.no-data-message strong {
+    display: block;
+    color: #ffb477;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.no-data-message p {
+    color: #d1dce5;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+}
+
