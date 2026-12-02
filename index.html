@@ -38,8 +38,9 @@
 
   <!-- JavaScript Files -->
   <script type="module" src="main.js"></script>
+  <script type="module" src="story-transitions.js"></script>
   <script type="module" src="globe.js"></script>
-
+  
   <script defer src="prediction.js"></script>
 </head>
 
@@ -236,7 +237,6 @@
         <div class="sunrise-copy">
           <p class="story-label">FROM GLOBAL TO LOCAL</p>
           <h2>Closer to home.</h2>
-          <p>San Diego, California</p>
         </div>
 
       </section>
@@ -275,6 +275,15 @@
         <h3 class="regional-subheading">
           Just a few miles can make a difference.
         </h3>
+        <div id="regional-journey">
+
+          <div class="regional-journey-sticky">
+
+            <p class="journey-direction">
+              FROM THE PACIFIC TO THE DESERT
+            </p>
+
+            <div class="regional-journey-window">
 
         <div class="regional-grid">
 
@@ -317,6 +326,23 @@
           </article>
 
         </div>
+            </div>
+
+    <div class="journey-progress">
+      <span id="journey-progress-fill"></span>
+    </div>
+
+    <div class="journey-labels">
+      <span>Coast</span>
+      <span>Inland</span>
+      <span>Desert</span>
+    </div>
+
+  </div>
+
+</div>
+
+        
 
         <div class="regional-transition">
           <h3>
@@ -415,10 +441,31 @@
 
   <!-- CHAPTER 3: ZIP CODE SEARCH -->
 
-<section class="personal-transition" aria-label="From global to personal">
-        <h2>We've seen the planet.<br>We've seen San Diego.<br><em>Now, let's find you.</em></h2>
-        <span aria-hidden="true">↓</span>
-      </section>
+<section class="personal-transition">
+
+  <div class="personal-transition-sticky">
+
+    <h2>
+      <span class="personal-line">
+        We've seen the planet.
+      </span>
+
+      <span class="personal-line">
+        We've seen San Diego.
+      </span>
+
+      <span class="personal-line">
+        <em>Now, let's find you.</em>
+      </span>
+    </h2>
+
+    <span class="personal-arrow" aria-hidden="true">
+      ↓
+    </span>
+
+  </div>
+
+</section>
 
 <section id="prediction-story">
 
@@ -508,10 +555,37 @@
     </div>
 
   </section>
+  <!-- COASTAL WAVE TRANSITION -->
 
+<div class="coastal-transition" aria-hidden="true">
+  <svg viewBox="0 0 1440 320" preserveAspectRatio="none"
+       xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 30 C240 220 420 165 650 90 S1130 10 1440 75 V320 H0Z" fill="#b5cbd0"/>
+    <path d="M0 110 C240 245 450 205 690 125 S1160 45 1440 140 V320 H0Z" fill="#557d8a"/>
+    <path d="M0 105 C240 242 450 197 690 117 S1160 37 1440 132" fill="none" stroke="#fff9ef" stroke-width="3" opacity=".8"/>
+    <path d="M0 200 C270 310 480 270 730 190 S1190 110 1440 230 V320 H0Z" fill="#234655"/>
+    <path d="M0 250 C280 185 470 265 720 290 S1160 310 1440 245 V320 H0Z" fill="#0d1d2c"/>
+  </svg>
+</div>
 
   <!-- INTERACTIVE CLIMATE EXPLORER -->
   <section id="climate-explorer" class="explorer">
+    <div id="neighborhood-reveal" hidden>
+
+      <span class="neighborhood-pin" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.5">
+          <path d="M20 10c0 5-8 11-8 11S4 15 4 10
+                  a8 8 0 1 1 16 0Z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+      </span>
+
+      <p class="story-label">YOUR SELECTED ZIP CODE</p>
+
+      <h3 id="neighborhood-reveal-name"></h3>
+
+    </div>
     <h2>Explore your possible futures.</h2>
 
     <p class="explorer-intro">

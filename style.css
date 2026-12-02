@@ -94,21 +94,13 @@ section {
 .temperature-legend h3 {
   font-size: 14px;
   margin-bottom: 10px;
+  color: var(--sand);
 }
 
 .legend-gradient {
   height: 18px;
   border-radius: 5px;
-  
-background: linear-gradient(
-    to right,
-    #256fa5 0%,
-    #69b6db 20%,
-    #f0c66d 40%,
-    #eb8454 60%,
-    #c8433e 80%,
-    #741d38 100%
-  );
+  background: linear-gradient(to right, #256fa5 0%, #69b6db 20%, #f0c66d 40%, #eb8454 60%, #c8433e 80%, #741d38 100%);
 }
 
 .legend-labels {
@@ -116,11 +108,12 @@ background: linear-gradient(
   justify-content: space-between;
   font-size: 12px;
   margin-top: 6px;
+  color: #dce7ed;
 }
 
 .temperature-legend p {
   font-size: 12px;
-  color: #666;
+  color: #c5d3df;
 }
 
 #comparison-container {
@@ -1464,29 +1457,29 @@ main {
 }
 
 /* =====================================
-   DARK THEME — CLIMATE EXPLORER
+   LIGHT THEME — CLIMATE EXPLORER
 ===================================== */
 #zip-story, .explorer {
-  background: #0d1d2c;
-  color: #f1f5f9;
+  background: var(--sand);
+  color: var(--text-main);
 }
 
 #zip-story h2, .explorer h2, .explorer h3 {
-  color: #f1f5f9;
+  color: var(--ocean);
 }
 
 #zip-story p, .explorer p, #map-description, .data-source {
-  color: #b8c7d5;
+  color: var(--text-muted);
 }
 
 .controls label {
-  color: #f1f5f9;
+  color: #dce7ed;
 }
 
 .controls select, .controls input[type="text"], #zip-input {
-  background: #162838;
-  color: #f1f5f9;
-  border: 1px solid #405567;
+  background: var(--sand);
+  color: var(--ocean);
+  border: 1px solid #c9d0ce;
   border-radius: 8px;
   padding: 12px;
 }
@@ -1506,11 +1499,11 @@ main {
 }
 
 .temperature-legend h3 {
-  color: #f1f5f9;
+  color: var(--sand);
 }
 
 .legend-labels {
-  color: #b8c7d5;
+  color: #dce7ed;
 }
 
 #zip-message {
@@ -1525,11 +1518,12 @@ main {
    PERSONALIZED TEMPERATURE SUMMARY
 ===================================== */
 #zip-summary {
-  background: #162838;
-  border: 1px solid #30485b;
+  background: #fff;
+  border: 1px solid #ded9ce;
   border-radius: 16px;
   padding: 30px;
   margin: 25px 0 35px;
+  color: var(--text-main);
 }
 
 #zip-summary[hidden] {
@@ -1537,7 +1531,7 @@ main {
 }
 
 #zip-summary .summary-eyebrow {
-  color: #ff8c42;
+  color: var(--red);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 3px;
@@ -1546,12 +1540,12 @@ main {
 
 #summary-location {
   font-size: clamp(1.5rem, 3vw, 2.5rem);
-  color: #f1f5f9;
+  color: var(--ocean);
   margin: 10px 0;
 }
 
 #summary-context {
-  color: #b8c7d5;
+  color: var(--text-muted);
   font-size: 14px;
   margin-bottom: 25px;
 }
@@ -1563,8 +1557,8 @@ main {
 }
 
 .summary-card:last-child {
-  background: #213c4a;
-  border: 2px solid #ff8c42;
+  background: #fff2df;
+  border: 1px solid #d6aa7a;
 }
 
 .summary-card:last-child strong {
@@ -1576,8 +1570,8 @@ main {
 }
 
 .summary-card {
-  background: #0d1d2c;
-  border: 1px solid #30485b;
+  background: var(--sand);
+  border: 1px solid #ded9ce;
   border-radius: 12px;
   padding: 25px 18px;
   text-align: center;
@@ -1585,39 +1579,39 @@ main {
 
 .summary-card span {
   display: block;
-  color: #b8c7d5;
+  color: var(--text-muted);
   font-size: 14px;
   margin-bottom: 15px;
 }
 
 .summary-card strong {
   display: block;
-  color: #f1f5f9;
+  color: var(--ocean);
   font-size: clamp(2rem, 4vw, 3.5rem);
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
 
 .summary-card p {
-  color: #91a5b7;
+  color: var(--text-muted);
   font-size: 12px;
   margin: 12px 0 0;
 }
 
 #summary-after-temp {
-  color: #ffb477;
+  color: var(--red);
 }
 
 #summary-difference.warmer {
-  color: #ff8c42;
+  color: var(--red);
 }
 
 #summary-difference.cooler {
-  color: #7dc4f5;
+  color: #256fa5;
 }
 
 #summary-note {
-  color: #91a5b7;
+  color: var(--text-muted);
   font-size: 12px;
   line-height: 1.6;
   margin: 25px 0 0;
@@ -1646,38 +1640,40 @@ main {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: #162838;
-  border: 1px solid #30485b;
   border-radius: 14px;
   padding: 25px;
+  background: #193344;
+  border: 1px solid #456173;
+  box-shadow: none;
 }
 
 .comparison-control-panel .comparison-panel-label {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 3px;
-  color: #ff8c42;
   margin: 0 0 10px;
+  color: #ffb477;
 }
 
 .comparison-control-panel label {
   font-size: 14px;
-  color: #b8c7d5;
+  color: #dce7ed;
 }
 
 .comparison-control-panel select {
   width: 100%;
   padding: 12px;
-  background: #0d1d2c;
-  color: #f1f5f9;
-  border: 1px solid #405567;
   border-radius: 8px;
   font-size: 15px;
   cursor: pointer;
+  background: var(--night);
+  color: var(--sand);
+  border: 1px solid #526b7e;
+  color-scheme: dark;
 }
 
 .comparison-control-panel select:focus {
-  outline: 2px solid #ff8c42;
+  outline: 2px solid var(--sunshine);
 }
 
 .map-label {
@@ -1786,9 +1782,9 @@ main {
 }
 
 .scenario-explanation > p {
-  color: #b8c7d5;
   line-height: 1.7;
   max-width: 850px;
+  color: var(--text-muted);
 }
 
 .scenario-grid {
@@ -1835,7 +1831,7 @@ main {
 
 .zip-temperature-comparison h4 {
   font-size: 20px;
-  color: #f1f5f9;
+  color: var(--ocean);
   margin: 0 0 30px;
 }
 
@@ -1852,12 +1848,12 @@ main {
 }
 
 .temperature-compare-header span {
-  color: #b8c7d5;
+  color: var(--text-muted);
   font-size: 15px;
 }
 
 .temperature-compare-header strong {
-  color: #f1f5f9;
+  color: var(--ocean);
   font-size: 24px;
   font-variant-numeric: tabular-nums;
 }
@@ -1865,7 +1861,7 @@ main {
 .temperature-compare-track {
   width: 100%;
   height: 30px;
-  background: #0d1d2c;
+  background: #e9e4da;
   border-radius: 6px;
   overflow: hidden;
 }
@@ -1888,7 +1884,7 @@ main {
 .temperature-compare-scale {
   display: flex;
   justify-content: space-between;
-  color: #91a5b7;
+  color: var(--text-muted);
   font-size: 12px;
   margin-top: -12px;
 }
@@ -1896,32 +1892,32 @@ main {
 .temperature-compare-difference {
   margin-top: 35px;
   padding: 25px;
-  background: #213c4a;
-  border: 1px solid #ff8c42;
+  background: #fff2df;
+  border: 1px solid #d6aa7a;
   border-radius: 12px;
   text-align: center;
 }
 
 .temperature-compare-difference > span {
   display: block;
-  color: #b8c7d5;
+  color: var(--text-muted);
   font-size: 14px;
   margin-bottom: 10px;
 }
 
 .temperature-compare-difference strong {
   display: block;
-  color: #ff8c42;
+  color: var(--red);
   font-size: clamp(42px, 6vw, 68px);
   font-variant-numeric: tabular-nums;
 }
 
 .temperature-compare-difference strong.cooler {
-  color: #7dc4f5;
+  color: #256fa5;
 }
 
 .temperature-compare-difference p {
-  color: #b8c7d5;
+  color: var(--text-muted);
   font-size: 13px;
   margin: 8px 0 0;
 }
@@ -1958,16 +1954,24 @@ main {
 #zip-story {
   min-height: auto;
   padding-top: 70px;
-  padding-bottom: 40px;
+  padding-bottom: 32px;
   margin-bottom: 0;
 }
 
 #climate-explorer {
   margin-top: 0;
+  width: 100vw;
+  max-width: none;
+  margin: 0 calc(50% - 50vw);
+  box-sizing: border-box;
+  background: var(--night);
+  color: var(--text-light);
+  padding: 28px 5% 70px;
+  color-scheme: dark;
 }
 
 #temperature-annotation {
-  color: #f1f5f9;
+  color: var(--ocean);
   font-size: 16px;
   line-height: 1.7;
   margin: -10px 0 30px;
@@ -1978,8 +1982,8 @@ main {
   display: flex;
   align-items: center;
   gap: 25px;
-  background: #213c4a;
-  border: 1px solid #405567;
+  background: #fff2df;
+  border: 1px solid #e3c9a8;
   border-radius: 12px;
   padding: 20px 25px;
   margin: 20px 0 30px;
@@ -1989,17 +1993,17 @@ main {
   flex-shrink: 0;
   font-size: clamp(36px, 5vw, 58px);
   font-weight: 700;
-  color: #ff8c42;
+  color: var(--red);
   line-height: 1;
 }
 
 .temperature-takeaway #summary-difference.cooler {
-  color: #7dc4f5;
+  color: #256fa5;
 }
 
 .temperature-takeaway #temperature-annotation {
   margin: 0;
-  color: #f1f5f9;
+  color: var(--ocean);
   font-size: 15px;
   line-height: 1.6;
 }
@@ -2018,11 +2022,11 @@ main {
   align-items: center;
   gap: 6px;
   margin: 20px 0 25px;
-  color: #ffb477;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-align: center;
+  color: #ffb477;
 }
 
 .map-scroll-arrow {
@@ -2249,14 +2253,17 @@ main {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 42svh;
+  margin-inline: auto;
 }
 
 #trajectory-annotation {
   color: #ffb477;
-  font-size: 16px;
   font-weight: 600;
   line-height: 1.6;
   margin-top: 20px;
+  margin: 12px 0 0;
+  font-size: clamp(0.88rem, 1.5vw, 1rem);
 }
 
 /* =========================================
@@ -2315,14 +2322,13 @@ main {
 .trajectory-sticky {
   position: sticky;
   top: 0;
-  height: 100vh;
-  height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   max-width: 1140px;
   margin: 0 auto;
-  padding: 20px 24px;
+  min-height: 100svh;
+  padding: clamp(16px, 3vh, 30px) 24px;
+  justify-content: center;
 }
 
 .trajectory-sticky > .story-label {
@@ -2340,8 +2346,9 @@ main {
 }
 
 .trajectory-sticky .trajectory-chart-panel {
-  margin-top: 20px;
-  padding: 20px 26px;
+  margin-top: 14px;
+  padding: clamp(16px, 2.5vh, 26px);
+  flex-shrink: 0;
 }
 
 .trajectory-sticky .trajectory-chart-panel h3 {
@@ -2607,11 +2614,12 @@ button, input, select, label {
 
 #future-trajectories h2 {
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 600;
   line-height: 1.15;
   color: var(--sand);
   margin-bottom: 16px;
+  font-size: clamp(2rem, 4.5vh, 3.5rem);
+  margin: 12px 0;
 }
 
 .trajectory-intro {
@@ -2853,6 +2861,7 @@ button, input, select, label {
   color: var(--text-main);
   text-align: center;
   margin: 0;
+  padding-bottom: 32px;
 }
 
 #zip-story h2 {
@@ -2949,18 +2958,18 @@ button, input, select, label {
 #climate-explorer > h2 {
   font-family: var(--font-heading);
   font-size: clamp(2rem, 4vw, 3.5rem);
-  color: var(--sand);
   text-align: center;
   margin: 0 auto 18px;
+  color: var(--sand);
 }
 
 #climate-explorer .explorer-intro {
   font-family: var(--font-body);
   font-size: 1rem;
-  color: #b8c7d5;
   text-align: center;
   max-width: 650px;
   margin: 0 auto 35px;
+  color: #c5d3df;
 }
 
 .scenario-explanation {
@@ -3058,6 +3067,7 @@ button, input, select, label {
 
 #zip-story {
   padding: 60px 24px;
+  padding-bottom: 32px;
 }
 
 html {
@@ -3118,8 +3128,8 @@ html {
    EMISSIONS EXPLANATION — LIGHT THEME
 ========================================= */
 #emissions-story .scenario-explanation {
-  max-width: 1000px;
   margin: 0 auto;
+  max-width: 1250px;
 }
 
 #emissions-story .scenario-explanation h3 {
@@ -3248,9 +3258,12 @@ html {
    IMPROVED EMISSIONS EXPLANATION
 ========================================= */
 #emissions-story .story-label {
-  text-align: center;
   color: var(--red);
   margin-bottom: 20px;
+  text-align: left;
+  margin: 0 0 24px;
+  max-width: none;
+  width: 100%;
 }
 
 .scenario-intro {
@@ -3258,8 +3271,8 @@ html {
   font-size: 1.05rem;
   color: var(--text-muted);
   text-align: center;
-  max-width: 600px;
   margin: 0 auto 35px;
+  max-width: 750px;
 }
 
 #emissions-story .scenario-card:first-child {
@@ -3741,27 +3754,73 @@ html {
   box-sizing: border-box;
 }
 
+/* Sequential personal storytelling; static readable fallback. */
 .personal-transition {
-  padding: clamp(75px,12vh,145px) 24px 55px;
+  position: relative;
+  padding: 0;
+}
+
+.personal-transition-sticky {
+  min-height: 82svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.personal-transition.is-enhanced {
+  height: 190vh;
+}
+
+.personal-transition.is-enhanced .personal-transition-sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
 }
 
 .personal-transition h2 {
   font-family: var(--font-heading);
   color: var(--ocean);
-  font-size: clamp(2.1rem,4.7vw,4rem);
-  line-height: 1.38;
-  margin: 0 auto;
+  font-size: clamp(2rem, 4.6vw, 4.5rem);
+  line-height: 1.25;
+  margin: 0;
 }
 
-.personal-transition em {
-  color: var(--red);
-}
-
-.personal-transition > span {
+.personal-line {
   display: block;
-  margin-top: 22px;
+  margin: 0 0 24px;
+}
+
+.personal-line em {
   color: var(--red);
-  font-size: 2rem;
+  font-style: italic;
+}
+
+.personal-arrow {
+  display: block;
+  margin-top: 18px;
+  color: var(--red);
+  font-size: 2.5rem;
+}
+
+.personal-transition.is-enhanced .personal-line,
+.personal-transition.is-enhanced .personal-arrow {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+
+.personal-transition.is-enhanced .is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce), (max-height: 480px) {
+  .personal-transition.is-enhanced { height: auto; }
+  .personal-transition.is-enhanced .personal-transition-sticky { position: static; min-height: auto; }
+  .personal-transition.is-enhanced .personal-line,
+  .personal-transition.is-enhanced .personal-arrow { opacity: 1; transform: none; transition: none; }
 }
 
 #prediction-story {
@@ -3955,286 +4014,39 @@ html {
   opacity: 0.95;
 }
 
-/* =====================================
-   CONCLUSION: CO2 GUESSING VISUALIZATION
-===================================== */
-
-#climate-conclusion {
-  max-width: 1250px;
-  margin: 80px auto;
-  padding: 60px 24px;
-  color: #f1f5f9;
+/* =========================================
+   CLIMATE EXPLORER — CURRENT MAP CONTROLS
+========================================= */
+#climate-explorer .controls,
+#climate-explorer #comparison-container,
+#climate-explorer #zip-summary {
+  max-width: 1400px;
+  margin-inline: auto;
 }
 
-.co2-intro {
-  max-width: 850px;
-  margin-bottom: 40px;
-}
-
-.co2-intro .story-label {
-  color: #ffb477;
-}
-
-.co2-intro > p:last-child {
-  color: #b8c7d5;
-  font-size: 17px;
-}
-
-.co2-interactive {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border: 1px solid #405567;
-  border-radius: 16px;
-  overflow: hidden;
-  min-height: 530px;
-}
-
-.co2-question {
-  background: #253e50;
-  padding: clamp(24px, 4vw, 48px);
-}
-
-.co2-eyebrow,
-.co2-visual-label {
-  color: #ffb477;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .16em;
-}
-
-#climate-conclusion .co2-question h3 {
-  font-family: var(--font-heading);
-  font-size: clamp(34px, 4vw, 52px);
-  line-height: 1.1;
-  margin: 18px 0 25px;
-  color: #fff9ef;
-}
-
-.co2-question > p:not(.co2-eyebrow) {
-  color: #d0dee7;
-  font-size: 16px;
-  line-height: 1.65;
-}
-
-.co2-question .co2-prompt {
-  color: #fff9ef !important;
-  font-weight: 700;
-  margin: 24px 0;
-}
-
-#co2-guess-form label {
-  display: block;
-  color: #ffb477;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  margin-bottom: 12px;
-}
-
-.co2-input-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-#co2-guess {
-  width: min(210px, 60%);
-  min-width: 0;
-  padding: 13px 15px;
-  background: #fff9ef;
-  color: #173b4a;
-  border: 2px solid transparent;
+#climate-explorer .comparison-control-panel input {
+  width: 100%;
+  padding: 13px;
   border-radius: 8px;
-  font-size: 24px;
-  font-weight: 700;
+  font: inherit;
+  background: var(--night);
+  color: var(--sand);
+  border: 1px solid #526b7e;
+  color-scheme: dark;
 }
 
-#co2-guess:focus-visible {
-  outline: 3px solid #ffb477;
+#climate-explorer .comparison-control-panel input:focus {
+  outline-offset: 2px;
+  outline: 2px solid var(--sunshine);
 }
 
-.co2-input-row span {
-  color: #d0dee7;
-  font-size: 13px;
-}
-
-#co2-reveal {
-  background: #ff9957;
-  color: #112b3b;
-  border: 0;
-  border-radius: 8px;
-  padding: 14px 24px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-#co2-reveal:hover {
-  background: #ffb477;
-}
-
-#co2-result {
-  margin-top: 25px;
-  padding-top: 20px;
-  border-top: 1px solid #536b7b;
-}
-
-#co2-result[hidden] {
-  display: none;
-}
-
-.co2-result-label {
-  color: #ffb477;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .12em;
-}
-
-.co2-result-number {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-#co2-total {
-  font-size: clamp(48px, 6vw, 76px);
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.co2-result-number span {
-  font-size: 15px;
-}
-
-#co2-feedback,
-.co2-equivalent {
-  color: #d0dee7;
-  font-size: 14px;
+#climate-explorer .map-coverage-note,
+#climate-explorer #map-description {
+  font-size: 0.85rem;
   line-height: 1.6;
+  color: #c5d3df;
 }
 
-#co2-try-again {
-  padding: 10px 15px;
-  border-radius: 8px;
-  border: 1px solid #ffb477;
-  background: transparent;
-  color: #ffb477;
-  cursor: pointer;
-}
-
-/* The twelve CO2 clouds */
-.co2-visual {
-  background:
-    radial-gradient(
-      circle at 75% 75%,
-      rgba(245, 190, 73, .16),
-      transparent 65%
-    ),
-    #142b3b;
-  padding: clamp(24px, 4vw, 48px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.co2-visual-label {
-  text-align: center;
-  margin-bottom: 32px;
-}
-
-#co2-month-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.co2-month {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  min-width: 0;
-  aspect-ratio: 1.2;
-  background: #20394b;
-  border: 1px solid #405567;
-  border-radius: 10px;
-}
-
-.co2-month svg {
-  width: min(75%, 90px);
-  height: auto;
-  overflow: visible;
-  transition:
-    opacity .45s ease,
-    transform .45s ease;
-}
-
-.co2-month.is-cleared svg {
-  opacity: 0.08;
-  transform: translateY(-10px) scale(.85);
-}
-
-.co2-month span {
-  color: #a8bfcc;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .1em;
-}
-
-.co2-month.is-cleared {
-  border-color: rgba(245, 190, 73, .35);
-  background: rgba(245, 190, 73, .08);
-}
-
-.co2-month.is-cleared span {
-  color: #ffcf91;
-}
-
-.co2-visual-caption {
-  color: #b8c7d5;
-  text-align: center;
-  font-size: 13px;
-  margin: 25px 0 5px;
-}
-
-#co2-visual-progress {
-  color: #ffb477;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.co2-source {
-  margin: 18px 0 0;
-  color: #91a5b7;
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-.co2-source a {
-  color: #a8bac8;
-}
-
-@media (max-width: 800px) {
-  .co2-interactive {
-    grid-template-columns: 1fr;
-  }
-
-  .co2-month {
-    aspect-ratio: 1.5;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .co2-month svg {
-    transition: none;
-  }
-}
-
-
-/* Floating month selector */
 .map-month-control {
   position: absolute;
   top: 16px;
@@ -4245,26 +4057,27 @@ html {
   gap: 7px;
   padding: 12px 15px;
   border-radius: 10px;
-  border: 1px solid #496173;
-  background: rgba(13, 29, 44, .96);
-  box-shadow: 0 5px 18px rgba(0, 0, 0, .2);
+  border: 1px solid #ded9ce;
+  background: #fff9ef;
+  box-shadow: 0 5px 18px #0002;
 }
 
 .map-month-control label {
-  color: #ffb477;
+  color: var(--red);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .1em;
 }
 
 .map-month-control select {
-  background: #fff9ef;
-  color: #173b4a;
-  border: none;
+  background: white;
+  color: var(--ocean);
+  border: 1px solid #c9d0ce;
   border-radius: 6px;
   padding: 9px 12px;
   font-size: 14px;
   font-weight: 600;
+  color-scheme: light;
 }
 
 @media (max-width: 600px) {
@@ -4275,71 +4088,127 @@ html {
   }
 }
 
-#climate-explorer .comparison-control-panel {
-  border: 2px solid #496a7e;
-  background: #1b3446;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
-}
-
-#climate-explorer .comparison-panel-label {
-  color: #ffb477;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: .12em;
-}
-
-#climate-explorer .comparison-control-panel input,
-#climate-explorer .comparison-control-panel select {
-  width: 100%;
-  padding: 13px;
-  background: #0d1d2c;
-  color: #f1f5f9;
-  border: 1px solid #718a9c;
-  border-radius: 8px;
-  font-size: 16px;
-}
-
-#climate-explorer .comparison-control-panel input:focus,
-#climate-explorer .comparison-control-panel select:focus {
-  outline: 2px solid #ffb477;
-  outline-offset: 2px;
-}
-
-.map-coverage-note {
-  color: #b8c7d5;
-  font-size: 12px;
-  line-height: 1.5;
-  margin: 12px 0 20px;
-}
-
-
-/* Tooltip for areas missing temperature coverage */
-
 .no-data-popup .mapboxgl-popup-content {
-    background: #172d3e;
-    color: #f1f5f9;
-    border: 1px solid #526b7e;
-    border-radius: 9px;
-    padding: 13px 16px;
-    max-width: 235px;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+  background: #172d3e;
+  color: #f1f5f9;
+  border: 1px solid #526b7e;
+  border-radius: 9px;
+  padding: 13px 16px;
+  max-width: 235px;
+  box-shadow: 0 5px 18px #0003;
+}
+.no-data-popup .mapboxgl-popup-tip { border-top-color: #172d3e; }
+.no-data-message strong { display: block; color: #ffb477; font-size: 12px; margin-bottom: 6px; }
+.no-data-message p { color: #d1dce5; font-size: 12px; line-height: 1.5; margin: 0; }
+
+/* Coastal waves: a tall, full-width illustration rather than a thin strip. */
+.coastal-transition {
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  margin: 0 calc(50% - 50vw);
+  overflow: hidden;
+  line-height: 0;
+  padding: 0;
+  background: var(--sand);
+}
+.coastal-transition svg {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 26vw, 350px);
 }
 
-.no-data-popup .mapboxgl-popup-tip {
-    border-top-color: #172d3e;
+#neighborhood-reveal { text-align: center; margin: 0 auto 35px; }
+#neighborhood-reveal[hidden] { display: none; }
+.neighborhood-pin {
+ display: block; width: 40px; height: 40px; margin: 0 auto 15px;
+  color: #ffb477;
+}
+.neighborhood-pin svg { width: 100%; height: 100%; }
+#neighborhood-reveal .story-label {
+  font-size: .75rem; letter-spacing: .18em; margin: 0 0 8px;
+  color: #ffb477;
+}
+#neighborhood-reveal-name {
+ font-family: var(--font-heading); font-size: clamp(2rem,5vw,3.5rem);  margin: 0;
+  color: var(--sand);
 }
 
-.no-data-message strong {
-    display: block;
-    color: #ffb477;
-    font-size: 12px;
-    margin-bottom: 6px;
-}
+/* CO2 conclusion — preserve the published dark visualization design. */
+#climate-conclusion { max-width: 1250px; margin: 80px auto; padding: 60px 24px; color: #f1f5f9; }
+.co2-intro { max-width: 850px; margin-bottom: 40px; }
+.co2-intro .story-label { color: #ffb477; }
+.co2-intro > p:last-child { color: #b8c7d5; font-size: 17px; }
+.co2-interactive { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #405567; border-radius: 16px; overflow: hidden; min-height: 530px; }
+.co2-question { background: #253e50; padding: clamp(24px,4vw,48px); }
+.co2-eyebrow, .co2-visual-label { color: #ffb477; font-size: 12px; font-weight: 700; letter-spacing: .16em; }
+#climate-conclusion .co2-question h3 { font-family: var(--font-heading); font-size: clamp(34px,4vw,52px); line-height: 1.1; margin: 18px 0 25px; color: #fff9ef; }
+.co2-question > p:not(.co2-eyebrow) { color: #d0dee7; font-size: 16px; line-height: 1.65; }
+.co2-question .co2-prompt { color: #fff9ef !important; font-weight: 700; margin: 24px 0; }
+#co2-guess-form label { display: block; color: #ffb477; font-size: 12px; font-weight: 700; letter-spacing: .12em; margin-bottom: 12px; }
+.co2-input-row { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+#co2-guess { width: min(210px,60%); min-width: 0; padding: 13px 15px; background: #fff9ef; color: #173b4a; border: 2px solid transparent; border-radius: 8px; font-size: 24px; font-weight: 700; }
+#co2-guess:focus-visible { outline: 3px solid #ffb477; }
+.co2-input-row span { color: #d0dee7; font-size: 13px; }
+#co2-reveal { background: #ff9957; color: #112b3b; border: 0; border-radius: 8px; padding: 14px 24px; font-weight: 700; cursor: pointer; }
+#co2-reveal:hover { background: #ffb477; }
+#co2-result { margin-top: 25px; padding-top: 20px; border-top: 1px solid #536b7b; }
+#co2-result[hidden] { display: none; }
+.co2-result-label { color: #ffb477; font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+.co2-result-number { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+#co2-total { font-size: clamp(48px,6vw,76px); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.co2-result-number span { font-size: 15px; }
+#co2-feedback, .co2-equivalent { color: #d0dee7; font-size: 14px; line-height: 1.6; }
+#co2-try-again { padding: 10px 15px; border-radius: 8px; border: 1px solid #ffb477; background: transparent; color: #ffb477; cursor: pointer; }
+.co2-visual { background: radial-gradient(circle at 75% 75%,rgba(245,190,73,.16),transparent 65%),#142b3b; padding: clamp(24px,4vw,48px); display: flex; flex-direction: column; justify-content: center; }
+.co2-visual-label { text-align: center; margin-bottom: 32px; }
+#co2-month-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.co2-month { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; min-width: 0; aspect-ratio: 1.2; background: #20394b; border: 1px solid #405567; border-radius: 10px; }
+.co2-month svg { width: min(75%,90px); height: auto; overflow: visible; transition: opacity .45s ease, transform .45s ease; }
+.co2-month.is-cleared svg { opacity: .08; transform: translateY(-10px) scale(.85); }
+.co2-month span { color: #a8bfcc; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+.co2-month.is-cleared { border-color: rgba(245,190,73,.35); background: rgba(245,190,73,.08); }
+.co2-month.is-cleared span { color: #ffcf91; }
+.co2-visual-caption { color: #b8c7d5; text-align: center; font-size: 13px; margin: 25px 0 5px; }
+#co2-visual-progress { color: #ffb477; text-align: center; font-size: 14px; font-weight: 600; }
+.co2-source { margin: 18px 0 0; color: #91a5b7; font-size: 11px; line-height: 1.6; }
+.co2-source a { color: #a8bac8; }
+@media (max-width: 800px) { .co2-interactive { grid-template-columns: 1fr; } .co2-month { aspect-ratio: 1.5; } }
+@media (prefers-reduced-motion: reduce) { .co2-month svg { transition: none; } }
 
-.no-data-message p {
-    color: #d1dce5;
-    font-size: 12px;
-    line-height: 1.5;
-    margin: 0;
-}
+/* Map theme boundaries and legibility. */
+#climate-explorer .temperature-legend h3 { color: var(--sand); }
+#climate-explorer .temperature-legend p { color: #c5d3df; }
+#climate-explorer #zip-summary { color-scheme: light; }
+#climate-explorer #zip-summary #summary-location { color: var(--ocean); }
+#climate-explorer #zip-summary .summary-eyebrow { color: var(--red); }
+#climate-explorer #zip-summary p { color: var(--text-muted); }
+#climate-explorer #zip-summary #temperature-annotation { color: var(--ocean); }
+#climate-explorer .map-month-control { color-scheme: light; }
+#climate-explorer #neighborhood-reveal .story-label { color: #ffb477; }
+#emissions-story .scenario-explanation > .scenario-intro { color: var(--text-muted); }
+#emissions-story .scenario-card { display: flex; flex-direction: column; }
+#emissions-story .scenario-impact { margin-top: auto; padding-top: 20px; }
 
+/* Coast-to-desert journey, used by story-transitions.js. */
+#regional-journey { position: relative; max-width: 1250px; margin: 0 auto; }
+.journey-direction { color: var(--red); font-size: .75rem; font-weight: 700; letter-spacing: .15em; }
+.journey-progress, .journey-labels { display: none; }
+#regional-journey.is-enhanced { height: 280vh; }
+#regional-journey.is-enhanced .regional-journey-sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 24px 0; }
+#regional-journey.is-enhanced .regional-journey-window { overflow: hidden; }
+#regional-journey.is-enhanced .regional-grid { display: flex; gap: 0; max-width: none; margin: 0; }
+#san-diego-story #regional-journey.is-enhanced .regional-card { flex: 0 0 100%; min-width: 0; min-height: 0; height: 58svh; }
+#regional-journey.is-enhanced .journey-progress { display: block; height: 5px; margin-top: 24px; background: #ded9ce; border-radius: 10px; overflow: hidden; }
+#journey-progress-fill { display: block; width: 0; height: 100%; background: linear-gradient(90deg,#397eaa,#e7b450,#b83e32); }
+#regional-journey.is-enhanced .journey-labels { display: flex; justify-content: space-between; margin-top: 12px; color: var(--ocean); font-size: .85rem; }
+@media (max-width: 700px), (prefers-reduced-motion: reduce) {
+  #regional-journey.is-enhanced { height: auto; }
+  #regional-journey.is-enhanced .regional-journey-sticky { position: static; height: auto; }
+  #regional-journey.is-enhanced .regional-grid { display: grid; grid-template-columns: 1fr; gap: 20px; transform: none !important; }
+  #regional-journey.is-enhanced .journey-progress, #regional-journey.is-enhanced .journey-labels { display: none; }
+}
+@media (max-height: 600px) {
+  .trajectory-sticky { justify-content: flex-start; }
+  #trajectory-chart svg { max-height: 36svh; }
+}

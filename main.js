@@ -1237,6 +1237,41 @@ function searchZipCode() {
 
   safelyUpdateZipSummary();
 
+// Personalized neighborhood reveal
+
+const reveal = document.querySelector(
+  '#neighborhood-reveal'
+);
+
+const revealName = document.querySelector(
+  '#neighborhood-reveal-name'
+);
+
+if (reveal && revealName) {
+  revealName.textContent = selectedZip;
+  reveal.hidden = false;
+
+  if (!window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches) {
+    reveal.animate(
+      [
+        {
+          opacity: 0,
+          transform: 'translateY(20px)'
+        },
+        {
+          opacity: 1,
+          transform: 'translateY(0)'
+        }
+      ],
+      {
+        duration: 700,
+        easing: 'ease-out'
+      }
+    );
+  }
+}
 
   // Scroll to map
 
@@ -1287,6 +1322,13 @@ function resetZipSearch() {
     ''
 
   ];
+  const reveal = document.querySelector(
+  '#neighborhood-reveal'
+  );
+
+  if (reveal) {
+    reveal.hidden = true;
+}
 
 
   beforeMap.setFilter(
