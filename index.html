@@ -285,19 +285,6 @@
 
   </div>
 
-  <p class="regional-source">
-    Sources:
-    <a href="https://climateassessment.ca.gov/2803/"
-      target="_blank" rel="noopener noreferrer">
-      California Fifth Climate Change Assessment,
-      San Diego Regional Report
-    </a>
-    and
-    <a href="https://www.weather.gov/sgx/san-san"
-      target="_blank" rel="noopener noreferrer">
-      National Weather Service, San Diego Climate
-    </a>.
-  </p>
 
   <div class="regional-transition">
     <h3>
@@ -316,26 +303,20 @@
 
   <section id="zip-story" class="story-section">
 
-    <p class="story-label"></p>
+    <p class="story-label">YOUR FUTURE</p>
 
-    <h2>What about where you live?</h2>
+    <h2>Let's find <em>your</em>neighborhood.</h2>
 
-    <p>
-      Enter your San Diego County ZIP code
-      to explore projected summer temperatures
-      near your community.
+    <p class="zip-intro">
+      Enter your San Diego ZIP code to explore your future summer temperatures.
     </p>
 
     <div class="zip-search">
 
       <label for="zip-input">
-        Explore Your ZIP Code
+        Your ZIP Code
       </label>
 
-      <p>
-        Enter a San Diego County ZIP code to zoom
-        into your region.
-      </p>
 
       <div class="zip-search-row">
 
@@ -348,7 +329,7 @@
         >
 
         <button id="zip-search-button" type="button">
-          Search
+          Explore
         </button>
 
         <button id="zip-reset-button" type="button">
@@ -360,7 +341,7 @@
       <p id="zip-message" aria-live="polite"></p>
 
       <div class="zip-examples">
-        <p>Or, try one of these communities:</p>
+        <p>Not sure where to start? Explore a community.</p>
 
         <div class="zip-example-buttons">
           <button type="button" data-zip="92101">Downtown</button>
@@ -378,12 +359,10 @@
 
   <!-- INTERACTIVE CLIMATE EXPLORER -->
   <section id="climate-explorer" class="explorer">
-    <h2>How much warmer could your community become?</h2>
+    <h2>Explore your possible futures.</h2>
 
 <p>
-  Drag the divider to compare projected temperatures
-  across different years. Then change the emissions
-  scenario to explore another possible future.
+  Choose two years and emissions scenarios. Drag the slider to see the difference.
 </p>
 
 
@@ -623,91 +602,53 @@
 
     </p>
 
-    <div class="scenario-explanation">
+<div class="scenario-explanation">
 
-  <h3>Understanding Emissions Scenarios</h3>
-
-  <p>
-    Shared Socioeconomic Pathways (SSPs) describe
-    different ways society could develop throughout
-    the 21st century, including differences in global
-    cooperation, economic development, and emissions.
-  </p>
+  <h3>Two pathways. Two possible futures.</h3>
 
   <div class="scenario-grid">
 
     <div class="scenario-card">
-      <span class="scenario-type">INTERMEDIATE EMISSIONS</span>
 
-      <h4>SSP2-4.5: Middle of the Road</h4>
+      <span class="scenario-type">
+        INTERMEDIATE EMISSIONS
+      </span>
 
-      <p>
-        Global population, economic growth, and technology
-        broadly follow historical trends without major
-        shifts toward sustainability or instability.
-        CO₂ emissions remain relatively steady until
-        mid-century before gradually declining.
-      </p>
+      <h4>SSP2-4.5</h4>
 
       <p>
-        Associated with approximately 2.7°C of global
-        warming by 2081–2100, relative to 1850–1900.
+        Emissions gradually decline after mid-century.
       </p>
+
+      <strong class="scenario-stat">+2.7°C</strong>
+
     </div>
 
     <div class="scenario-card">
-      <span class="scenario-type">HIGH EMISSIONS</span>
 
-      <h4>SSP3-7.0: Regional Rivalry</h4>
+      <span class="scenario-type">
+        HIGH EMISSIONS
+      </span>
 
-      <p>
-        Also called "A Rocky Road," this scenario describes
-        a fragmented world with growing nationalism,
-        weak international cooperation, slower development,
-        and limited climate action.
-        Greenhouse gas emissions continue increasing.
-      </p>
+      <h4>SSP3-7.0</h4>
 
       <p>
-        Associated with approximately 3.6°C of global
-        warming by 2081–2100, relative to 1850–1900.
+        Emissions continue rising with limited climate action.
       </p>
+
+      <strong class="scenario-stat">+3.6°C</strong>
+
     </div>
 
   </div>
 
   <p class="scenario-note">
-    The warming estimates refer to global average
-    temperatures in 2081–2100 compared with 1850–1900.
-    The numbers 4.5 and 7.0 represent radiative forcing
-    in watts per square meter (W/m²), not degrees of warming.
-    These scenarios describe possible futures, not predictions
-    of what will definitely happen.
-  </p>
-
-  <p class="scenario-source">
-    Source:
-    <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-1/"
-      target="_blank" rel="noopener noreferrer">
-      IPCC Sixth Assessment Report
-    </a>
+    Estimated global warming in 2081–2100
+    relative to 1850–1900. These are possible
+    futures, not guaranteed outcomes.
   </p>
 
 </div>
-
-    <!-- DATA SOURCE -->
-
-    <p class="data-source">
-
-      Data Source:
-      LOCA2-CMIP6 downscaled climate projections
-      via Cal-Adapt Analytics Engine,
-      ACCESS-CM2 climate model (r1i1p1f1).
-      One model, not an ensemble.
-      Grid cells are approximately 6 km.
-      ZIP-code results are approximate.
-
-    </p>
 
   </section>
 
@@ -862,6 +803,45 @@
         GitHub Repository
       </a>
     </p>
+     <p class="regional-source">
+    Sources:
+    <a href="https://climateassessment.ca.gov/2803/"
+      target="_blank" rel="noopener noreferrer">
+      California Fifth Climate Change Assessment,
+      San Diego Regional Report
+    </a>
+    and
+    <a href="https://www.weather.gov/sgx/san-san"
+      target="_blank" rel="noopener noreferrer">
+      National Weather Service, San Diego Climate
+    </a>.
+  </p>
+  <p>
+  Regional climate:
+  <a href="https://climateassessment.ca.gov/2803/"
+     target="_blank" rel="noopener noreferrer">
+    California Fifth Climate Change Assessment
+  </a>
+  and
+  <a href="https://www.weather.gov/sgx/san-san"
+     target="_blank" rel="noopener noreferrer">
+    National Weather Service
+  </a>.
+</p>
+
+<p>
+  Emissions scenarios:
+  <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-1/"
+     target="_blank" rel="noopener noreferrer">
+    IPCC Sixth Assessment Report
+  </a>.
+</p>
+
+<p>
+  Interactive map: LOCA2-CMIP6 downscaled climate
+  projections via Cal-Adapt Analytics Engine.
+  ACCESS-CM2 model (r1i1p1f1).
+</p>
 
   </div>
 
