@@ -1,0 +1,3954 @@
+/* Sunny San Diego — consolidated stylesheet.
+   Existing cascade order and responsive/animation rules retained. */
+:root {
+  /* Typography */
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", sans-serif;
+  /* Global atmosphere */
+  --night: #0d1d2c;
+  --ocean: #173B4A;
+  /* San Diego atmosphere */
+  --sand: #FFF9EF;
+  --sunshine: #F5BE49;
+  --orange: #E78539;
+  --red: #B83E32;
+  /* Text */
+  --text-main: #25343B;
+  --text-muted: #626B70;
+  --text-light: #FFF9EF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.hero {
+  text-align: center;
+  padding: 90px 20px;
+  background: #213c4a;
+  color: white;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 50px 25px;
+}
+
+section {
+  margin-bottom: 70px;
+}
+
+.introduction {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+}
+
+.explorer h2 {
+  margin-bottom: 25px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.controls input, .controls select {
+  width: 100%;
+}
+
+#map {
+  height: 520px;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#map-description {
+  color: #555;
+  font-size: 0.9rem;
+  margin-top: 15px;
+}
+
+.temperature-legend {
+  max-width: 450px;
+  margin-top: 20px;
+}
+
+.temperature-legend h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.legend-gradient {
+  height: 18px;
+  border-radius: 5px;
+  background: linear-gradient(
+    to right,
+    #348B71,
+    #A6D58A,
+    #F4D35E,
+    #EF8E42,
+    #C9453D
+  );
+}
+
+.legend-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.temperature-legend p {
+  font-size: 12px;
+  color: #666;
+}
+
+#comparison-container {
+  position: relative;
+  width: 100%;
+  height: 550px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#before, #after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map-label {
+  position: absolute;
+  top: 15px;
+  z-index: 5;
+  font-size: 14px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.before-label {
+  left: 15px;
+}
+
+.after-label {
+  right: 15px;
+}
+
+.compare-swiper-vertical {
+  width: 3px;
+  background-color: white;
+}
+
+.mapboxgl-compare .compare-swiper {
+  background-color: #213c4a;
+}
+
+.year-control {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.year-control select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+@media (max-width: 600px) {
+  .year-comparison {
+    grid-template-columns: 1fr;
+  }
+}
+
+.zip-search {
+  margin-top: 25px;
+  margin-bottom: 25px;
+}
+
+.zip-search label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.zip-search p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.zip-search-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+#zip-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font-size: 15px;
+}
+
+.zip-search-row button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#zip-message {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .zip-search-row {
+    flex-wrap: wrap;
+  }
+  #zip-input {
+    flex-basis: 100%;
+  }
+}
+
+/* ===================================
+   TEMPERATURE HOVER TOOLTIP
+=================================== */
+.temperature-tooltip {
+  font-family: Arial, sans-serif;
+  min-width: 180px;
+  padding: 5px;
+  color: #252525;
+}
+
+.temperature-tooltip h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tooltip-temperature {
+  font-size: 26px;
+  font-weight: 700;
+  color: #d65a38;
+  margin-bottom: 12px;
+}
+
+.temperature-tooltip p {
+  font-size: 12px;
+  margin: 5px 0;
+  line-height: 1.5;
+}
+
+.temperature-tooltip .tooltip-note {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #ddd;
+  color: #666;
+  font-size: 11px;
+}
+
+.mapboxgl-popup-content {
+  border-radius: 10px;
+  padding: 12px 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================
+   SCROLL-BASED INTRODUCTION
+========================================= */
+.story-intro {
+  margin: 0 0 90px;
+}
+
+.story-step {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(28px, 6vw, 90px);
+  padding: 60px 0;
+  min-height: 480px;
+}
+
+.story-copy {
+  max-width: 590px;
+}
+
+.story-kicker {
+  color: #ac5438;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+
+.story-copy h2, .story-cta h2 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  margin: 0 0 24px;
+  color: #213c4a;
+}
+
+.story-copy > p:not(.story-kicker):not(.story-source), .story-cta > p:not(.story-kicker):not(.story-caveat) {
+  font-size: 1.04rem;
+  line-height: 1.78;
+  color: #424d52;
+  margin: 0 0 17px;
+}
+
+.story-source {
+  font-size: 0.78rem;
+  color: #5e6669;
+  margin-top: 22px;
+}
+
+.story-source a, .story-stat-copy a {
+  color: #9c432c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.story-planet {
+  aspect-ratio: 1;
+  width: min(100%, 390px);
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.planet-halo {
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 109, 59, 0.04) 49%, rgba(238, 138, 70, 0.25) 61%, transparent 78%);
+  animation: planet-pulse 5s ease-in-out infinite alternate;
+}
+
+.planet-disc {
+  position: relative;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(16, 64, 81, 0.35);
+  background: radial-gradient(circle at 30% 25%, #8cb8b6 0, #417887 44%, #234857 72%, #172d39 100%);
+  box-shadow: 12px 18px 55px rgba(27, 60, 71, 0.25), inset -18px -12px 28px rgba(9, 27, 37, 0.24);
+  animation: planet-float 6s ease-in-out infinite alternate;
+}
+
+.planet-lat, .planet-long {
+  position: absolute;
+  border: 1px solid rgba(230, 247, 237, 0.26);
+  pointer-events: none;
+}
+
+.planet-lat {
+  width: 112%;
+  height: 34%;
+  left: -6%;
+  border-radius: 50%;
+}
+
+.planet-lat-1 {
+  top: 17%;
+}
+
+.planet-lat-2 {
+  top: 50%;
+}
+
+.planet-long {
+  width: 35%;
+  height: 104%;
+  top: -2%;
+  border-radius: 50%;
+}
+
+.planet-long-1 {
+  left: 19%;
+}
+
+.planet-long-2 {
+  right: 19%;
+}
+
+.planet-caption {
+  position: absolute;
+  bottom: -5%;
+  font-size: 0.69rem;
+  color: #727b7c;
+  text-align: center;
+  max-width: 90%;
+}
+
+.story-stat {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.6fr) 1.4fr;
+  gap: 35px;
+  align-items: center;
+  padding: clamp(32px, 6vw, 60px);
+  border-radius: 14px;
+  background: #213c4a;
+  color: white;
+}
+
+.story-stat-year {
+  font-size: clamp(3.3rem, 8vw, 6.6rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-weight: 700;
+  color: #f7c38f;
+}
+
+.story-stat-copy h3 {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  margin: 0 0 12px;
+}
+
+.story-stat-copy p {
+  margin: 0 0 14px;
+  line-height: 1.65;
+  color: #edf1f1;
+}
+
+.story-stat-copy a {
+  color: #f6caa1;
+  font-size: 0.88rem;
+}
+
+.story-local {
+  grid-template-columns: 0.85fr 1.15fr;
+  padding-top: 100px;
+}
+
+.story-local-visual {
+  height: 310px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #c6d7d4, #e2d4b8 56%, #d4a078);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-local-mark {
+  color: rgba(31, 58, 70, 0.78);
+  font-size: clamp(6rem, 13vw, 10rem);
+  letter-spacing: -0.1em;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.story-local-lines {
+  position: absolute;
+  inset: auto -20% 30px;
+  height: 65px;
+}
+
+.story-local-lines span {
+  display: block;
+  height: 18px;
+  border-top: 2px solid rgba(48, 90, 98, 0.4);
+  border-radius: 50%;
+  transform: rotate(-4deg);
+}
+
+.story-local-subline {
+  position: absolute;
+  bottom: 13px;
+  left: 20px;
+  color: #334c55;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.story-cta {
+  text-align: center;
+  background: #f2e9df;
+  padding: clamp(36px, 6vw, 70px) 25px;
+  border: 1px solid #e8d8c8;
+  border-radius: 14px;
+}
+
+.story-cta > p:not(.story-kicker) {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.story-primary-button {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 6px;
+  background: #213c4a;
+  color: #fff;
+  padding: 14px 25px;
+  margin: 18px 0 14px;
+  cursor: pointer;
+}
+
+.story-primary-button:hover, .story-primary-button:focus-visible {
+  background: #355e70;
+}
+
+.story-caveat {
+  font-size: 0.76rem;
+  color: #646866;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 650ms ease, transform 650ms ease;
+}
+
+.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes planet-pulse {
+  from {
+    transform: scale(0.97);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes planet-float {
+  from {
+    transform: translateY(4px);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 720px) {
+  .story-step,
+  .story-local {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 45px 0;
+  }
+  .story-local-visual {
+    order: 2;
+  }
+  .story-planet {
+    max-width: 320px;
+  }
+  .story-stat {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .planet-halo,
+  .planet-disc {
+    animation: none;
+  }
+}
+
+#globe-story {
+  margin: 0;
+  color: white;
+}
+
+.globe-sticky {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  align-items: center;
+  padding: 50px 5%;
+  overflow: hidden;
+}
+
+.globe-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.story-label {
+  color: #c77a55;
+}
+
+.globe-copy h2 {
+  font-size: clamp(38px, 5vw, 70px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.globe-copy p {
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+#globe-status {
+  color: #b9c9d9;
+}
+
+.globe-visual {
+  position: relative;
+  height: 80vh;
+}
+
+#globe-canvas {
+  display: block;
+  width: 100%;
+  height: calc(100% - 100px);
+}
+
+.globe-year {
+  position: absolute;
+  top: 4%;
+  right: 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.globe-year span {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+}
+
+#globe-year {
+  font-size: clamp(40px, 6vw, 80px);
+}
+
+.globe-legend {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(85%, 450px);
+}
+
+.globe-legend p {
+  text-align: center;
+  font-size: 12px;
+}
+
+.globe-gradient {
+  height: 14px;
+  border-radius: 8px;
+  background: linear-gradient(
+    to right,
+    #256fa5,
+    #e6e8e1,
+    #f0c66d,
+    #eb8454,
+    #c8433e,
+    #741d38
+  );
+}
+
+.globe-legend-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.story-section {
+  min-height: 80vh;
+  padding: 15vh max(30px, calc((100% - 1000px) / 2));
+}
+
+.story-section h2 {
+  font-size: clamp(36px, 5vw, 65px);
+  line-height: 1.15;
+  max-width: 850px;
+}
+
+.story-section > p {
+  max-width: 750px;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.story-note {
+  font-size: 13px !important;
+  color: #666;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (max-width: 800px) {
+  .globe-sticky {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    padding: 25px;
+  }
+  .globe-copy h2 {
+    font-size: 32px;
+  }
+  .globe-visual {
+    height: 100%;
+    min-height: 250px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.prototype-writeup {
+  max-width: 900px;
+  margin: 100px auto 60px;
+  padding: 40px;
+  background: #f0ede7;
+  border-radius: 12px;
+}
+
+.prototype-writeup h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.prototype-writeup h3 {
+  font-size: 18px;
+  margin-top: 30px;
+  margin-bottom: 12px;
+}
+
+.prototype-writeup p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #444;
+}
+
+@media (max-width: 600px) {
+  .prototype-writeup {
+    padding: 25px;
+    margin: 60px 10px;
+  }
+}
+
+.heat-stat {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin: 45px 0;
+}
+
+.heat-stat-number {
+  font-size: clamp(90px, 13vw, 170px);
+  font-weight: 800;
+  line-height: 1;
+  color: #d65a38;
+  letter-spacing: -0.06em;
+}
+
+.heat-stat-copy h3 {
+  font-size: clamp(22px, 3vw, 36px);
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.heat-stat-copy p {
+  font-size: 15px;
+  color: #666;
+  margin: 0;
+}
+
+.heat-source {
+  font-size: 12px !important;
+  color: #666;
+  margin-top: 35px;
+}
+
+@media (max-width: 600px) {
+  .heat-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+.globe-copy h1 {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  margin: 20px 0 25px;
+  color: inherit;
+}
+
+.scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 35px;
+  opacity: 1;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-arrow {
+  animation: scrollBounce 1.8s infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrow {
+    animation: none;
+  }
+}
+
+.project-footer p {
+  font-size: 14px;
+  opacity: 0.75;
+  margin: 8px 0;
+}
+
+#globe-story {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: 0;
+  background: #0d1d2c;
+}
+
+main {
+  padding-top: 0;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+.globe-sticky {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ===================================
+   SCROLLAMA — GLOBAL CLIMATE STORY
+=================================== */
+#globe-story {
+  position: relative;
+  height: 500vh;
+}
+
+.globe-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.globe-scroll-track {
+  position: absolute;
+  top: 50vh;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 100vh);
+  pointer-events: none;
+}
+
+#globe-heading, #globe-narrative {
+  transition: opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.globe-copy.is-changing #globe-heading, .globe-copy.is-changing #globe-narrative {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #globe-heading,
+  #globe-narrative,
+  .scroll-indicator {
+    transition: none;
+  }
+}
+
+/* ========================================
+   CHAPTER TRANSITION — RISING HEAT
+======================================== */
+#globe-story {
+  margin-bottom: 0;
+}
+
+#heat-transition {
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: 0;
+  margin-bottom: 0;
+  height: 180vh;
+  background: #0d1d2c;
+  --heat-progress: 0;
+  --heat-text-opacity: 0;
+  --heat-text-offset: 30px;
+  --heat-fade: 0;
+}
+
+.heat-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0d1d2c;
+}
+
+.heat-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      ellipse at 50% 110%,
+      #ffb347 0%,
+      #ed632b 25%,
+      #9b2525 50%,
+      transparent 75%
+    ),
+    linear-gradient(
+      to bottom,
+      #0d1d2c,
+      #481c23
+    );
+  opacity: var(--heat-progress);
+  pointer-events: none;
+}
+
+.heat-sticky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #faf8f4;
+  opacity: var(--heat-fade);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.heat-transition-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 900px;
+  padding: 30px;
+  color: white;
+  text-align: center;
+  opacity: var(--heat-text-opacity);
+  transform: translateY(var(--heat-text-offset));
+}
+
+.heat-chapter {
+  font-size: 13px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 35px;
+  color: #ffd4a8;
+}
+
+.heat-transition-copy h2 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin: 5px 0;
+}
+
+.heat-subtitle {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  line-height: 1.7;
+  margin-top: 30px;
+  color: #ffe1c4;
+}
+
+#embers {
+  z-index: 2;
+}
+
+@keyframes riseEmber {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(var(--drift), -110vh);
+    opacity: 0;
+  }
+}
+
+.heat-scroll-track {
+  position: absolute;
+  top: 50vh;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 100vh);
+  pointer-events: none;
+}
+
+#heat-transition + #san-diego-story {
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ember {
+    animation: none;
+    display: none;
+  }
+  #heat-transition {
+    height: auto;
+  }
+  .heat-sticky {
+    position: relative;
+    min-height: 350px;
+    height: auto;
+    padding: 80px 20px;
+  }
+  .heat-transition-copy {
+    opacity: 1;
+    transform: none;
+  }
+  .heat-scroll-track {
+    display: none;
+  }
+  .heat-sticky::after {
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   FIRE TRANSITION
+======================================== */
+#fire-transition {
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: 0;
+  margin-bottom: 0;
+  height: 180vh;
+  background: #0d1d2c;
+  --fire-progress: 0;
+  --fire-fade: 0;
+}
+
+.fire-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #0d1d2c;
+}
+
+.fire-background {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #071421 0%, #0d1d2c 35%, #2a1317 70%, #4a1b17 100%);
+  opacity: 1;
+}
+
+.fire-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 110%, rgba(255, 191, 94, 0.95) 0%, rgba(255, 128, 40, 0.8) 25%, rgba(196, 50, 25, 0.65) 45%, rgba(0, 0, 0, 0) 75%);
+  opacity: calc(var(--fire-progress) * 1.1);
+  pointer-events: none;
+}
+
+.flame {
+  position: absolute;
+  bottom: -8vh;
+  border-radius: 50% 50% 45% 45%;
+  filter: blur(10px);
+  transform-origin: center bottom;
+  opacity: calc(0.15 + var(--fire-progress) * 0.85);
+  animation: flameFlicker 3s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+
+.flame::before {
+  content: "";
+  position: absolute;
+  inset: 18% 22%;
+  border-radius: 50%;
+  background: rgba(255, 220, 140, 0.8);
+  filter: blur(10px);
+}
+
+.flame-1 {
+  left: 6%;
+  width: 18vw;
+  height: 42vh;
+  background: radial-gradient(circle at 50% 80%, #ffd37a 0%, #ff9e42 35%, #e05524 70%, transparent 100%);
+  animation-delay: -0.5s;
+}
+
+.flame-2 {
+  left: 22%;
+  width: 20vw;
+  height: 55vh;
+  background: radial-gradient(circle at 50% 80%, #ffd37a 0%, #ff8f38 35%, #d94720 72%, transparent 100%);
+  animation-delay: -1.4s;
+}
+
+.flame-3 {
+  left: 40%;
+  width: 24vw;
+  height: 68vh;
+  background: radial-gradient(circle at 50% 80%, #ffe097 0%, #ffab48 30%, #ef6228 65%, transparent 100%);
+  animation-delay: -2.2s;
+}
+
+.flame-4 {
+  left: 62%;
+  width: 18vw;
+  height: 52vh;
+  background: radial-gradient(circle at 50% 80%, #ffd37a 0%, #ff953a 35%, #db4d20 72%, transparent 100%);
+  animation-delay: -0.8s;
+}
+
+.flame-5 {
+  left: 78%;
+  width: 16vw;
+  height: 40vh;
+  background: radial-gradient(circle at 50% 80%, #ffd37a 0%, #ff8f38 35%, #cc431d 72%, transparent 100%);
+  animation-delay: -1.8s;
+}
+
+@keyframes flameFlicker {
+  0% {
+    transform: scaleY(0.95) scaleX(0.98) translateY(0);
+  }
+  25% {
+    transform: scaleY(1.05) scaleX(1.02) translateY(-8px);
+  }
+  50% {
+    transform: scaleY(0.98) scaleX(0.97) translateY(-2px);
+  }
+  75% {
+    transform: scaleY(1.08) scaleX(1.03) translateY(-12px);
+  }
+  100% {
+    transform: scaleY(0.94) scaleX(0.99) translateY(-4px);
+  }
+}
+
+#embers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: calc(0.2 + var(--fire-progress) * 0.8);
+}
+
+.ember {
+  position: absolute;
+  bottom: -20px;
+  width: var(--size);
+  height: var(--size);
+  background: #ffcc73;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ff8c42,
+    0 0 16px #ff5722;
+  animation: emberRise var(--duration) var(--delay) linear infinite;
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(var(--drift), -110vh);
+    opacity: 0;
+  }
+}
+
+.fire-sticky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0d1d2c;
+  opacity: var(--fire-fade);
+  pointer-events: none;
+}
+
+.fire-scroll-track {
+  position: absolute;
+  top: 50vh;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 100vh);
+  pointer-events: none;
+}
+
+#fire-transition + #san-diego-story {
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #fire-transition {
+    height: 120vh;
+  }
+  .fire-sticky {
+    position: relative;
+  }
+  .flame,
+  .ember {
+    animation: none;
+  }
+}
+
+/* =====================================
+   CHAPTER 2 — CLOSER TO HOME
+===================================== */
+#san-diego-story {
+  max-width: none;
+}
+
+.local-intro {
+  max-width: 850px;
+  margin: 0 auto 80px;
+  text-align: center;
+}
+
+.local-intro h2 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin: 20px 0;
+}
+
+.local-intro > p:not(.story-label) {
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+
+.local-scrolly {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.local-visual {
+  position: sticky;
+  top: 12vh;
+  height: 76vh;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.local-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease;
+}
+
+.local-visual img.is-changing {
+  opacity: 0;
+}
+
+#local-image-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 35px 25px 25px;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.75)
+  );
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.local-step {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: opacity 0.4s ease;
+}
+
+.local-step h3 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.15;
+  margin: 0 0 25px;
+  letter-spacing: -0.03em;
+}
+
+.local-step p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.local-stat {
+  font-size: clamp(5rem, 10vw, 8rem);
+  font-weight: 700;
+  line-height: 1;
+  margin: 10px 0;
+}
+
+.local-step .heat-source {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 800px) {
+  .local-scrolly {
+    display: block;
+  }
+  .local-visual {
+    top: 0;
+    height: 42vh;
+    z-index: 2;
+    border-radius: 10px;
+  }
+  .local-step {
+    min-height: 60vh;
+    padding: 30px 10px;
+  }
+  .local-step h3 {
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .local-visual img,
+  .local-step {
+    transition: none;
+  }
+  .local-step {
+    opacity: 1;
+  }
+}
+
+/* =====================================
+   DARK THEME — CHAPTER 2
+===================================== */
+body {
+  background: #0d1d2c;
+  color: #f1f5f9;
+}
+
+main {
+  background: #0d1d2c;
+}
+
+.local-intro .story-label {
+  color: #ff8c42;
+  letter-spacing: 3px;
+}
+
+.local-intro h2 {
+  color: #f1f5f9;
+}
+
+.local-intro > p:not(.story-label) {
+  color: #b8c7d5;
+}
+
+.local-step h3 {
+  color: #f1f5f9;
+}
+
+.local-step p {
+  color: #b8c7d5;
+}
+
+.local-stat {
+  color: #ff8c42;
+}
+
+.local-visual {
+  background: #162838;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+#local-image-caption {
+  color: #f1f5f9;
+}
+
+.local-step .heat-source {
+  color: #91a5b7;
+}
+
+.heat-source a {
+  color: #ffb477;
+}
+
+.local-step {
+  opacity: 0.4;
+}
+
+.local-step.is-active {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .local-step {
+    opacity: 1;
+  }
+}
+
+/* =====================================
+   DARK THEME — CLIMATE EXPLORER
+===================================== */
+#zip-story, .explorer {
+  background: #0d1d2c;
+  color: #f1f5f9;
+}
+
+#zip-story h2, .explorer h2, .explorer h3 {
+  color: #f1f5f9;
+}
+
+#zip-story p, .explorer p, #map-description, .data-source {
+  color: #b8c7d5;
+}
+
+.controls label {
+  color: #f1f5f9;
+}
+
+.controls select, .controls input[type="text"], #zip-input {
+  background: #162838;
+  color: #f1f5f9;
+  border: 1px solid #405567;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+#zip-input::placeholder {
+  color: #91a5b7;
+}
+
+.zip-search-row button {
+  background: #ff8c42;
+  color: #0d1d2c;
+  font-weight: 600;
+}
+
+.zip-search-row button:hover {
+  background: #ffab73;
+}
+
+.temperature-legend h3 {
+  color: #f1f5f9;
+}
+
+.legend-labels {
+  color: #b8c7d5;
+}
+
+#zip-message {
+  color: #ffb477;
+}
+
+.project-footer {
+  border-top: 1px solid #263b4d;
+}
+
+/* =====================================
+   PERSONALIZED TEMPERATURE SUMMARY
+===================================== */
+#zip-summary {
+  background: #162838;
+  border: 1px solid #30485b;
+  border-radius: 16px;
+  padding: 30px;
+  margin: 25px 0 35px;
+}
+
+#zip-summary[hidden] {
+  display: none;
+}
+
+#zip-summary .summary-eyebrow {
+  color: #ff8c42;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+#summary-location {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  color: #f1f5f9;
+  margin: 10px 0;
+}
+
+#summary-context {
+  color: #b8c7d5;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: 20px;
+}
+
+.summary-card:last-child {
+  background: #213c4a;
+  border: 2px solid #ff8c42;
+}
+
+.summary-card:last-child strong {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.summary-card:last-child p {
+  font-weight: 600;
+}
+
+.summary-card {
+  background: #0d1d2c;
+  border: 1px solid #30485b;
+  border-radius: 12px;
+  padding: 25px 18px;
+  text-align: center;
+}
+
+.summary-card span {
+  display: block;
+  color: #b8c7d5;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.summary-card strong {
+  display: block;
+  color: #f1f5f9;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-card p {
+  color: #91a5b7;
+  font-size: 12px;
+  margin: 12px 0 0;
+}
+
+#summary-after-temp {
+  color: #ffb477;
+}
+
+#summary-difference.warmer {
+  color: #ff8c42;
+}
+
+#summary-difference.cooler {
+  color: #7dc4f5;
+}
+
+#summary-note {
+  color: #91a5b7;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 25px 0 0;
+}
+
+@media (max-width: 700px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+  #zip-summary {
+    padding: 20px;
+  }
+}
+
+/* =====================================
+   INDEPENDENT COMPARISON CONTROLS
+===================================== */
+.year-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+.comparison-control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #162838;
+  border: 1px solid #30485b;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.comparison-control-panel .comparison-panel-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #ff8c42;
+  margin: 0 0 10px;
+}
+
+.comparison-control-panel label {
+  font-size: 14px;
+  color: #b8c7d5;
+}
+
+.comparison-control-panel select {
+  width: 100%;
+  padding: 12px;
+  background: #0d1d2c;
+  color: #f1f5f9;
+  border: 1px solid #405567;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.comparison-control-panel select:focus {
+  outline: 2px solid #ff8c42;
+}
+
+.map-label {
+  background: rgba(13, 29, 44, 0.92);
+  color: #f1f5f9;
+  padding: 12px 18px;
+  border: 1px solid #405567;
+  border-radius: 8px;
+}
+
+.map-label span {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.map-label small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #ffb477;
+}
+
+@media (max-width: 700px) {
+  .year-comparison {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .comparison-control-panel {
+    padding: 18px;
+  }
+}
+
+/* =====================================
+   MAP LABELS — BOTTOM CORNERS
+===================================== */
+#comparison-container .before-label {
+  position: absolute;
+  top: auto;
+  bottom: 45px;
+  left: 22px;
+  right: auto;
+  z-index: 5;
+}
+
+#comparison-container .after-label {
+  position: absolute;
+  top: auto;
+  bottom: 45px;
+  right: 22px;
+  left: auto;
+  z-index: 5;
+}
+
+#comparison-container .map-label {
+  pointer-events: none;
+}
+
+#map-reset-view {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  background: #1c3040;
+  color: #ffffff;
+  border: 1px solid #496173;
+  border-radius: 8px;
+  padding: 11px 17px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  transition: background 0.2s ease;
+}
+
+#map-reset-view:hover {
+  background: #304c61;
+}
+
+#map-reset-view:focus-visible {
+  outline: 2px solid #ff8c42;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  #comparison-container .before-label {
+    bottom: 35px;
+    left: 10px;
+  }
+  #comparison-container .after-label {
+    bottom: 35px;
+    right: 10px;
+  }
+  #comparison-container .map-label {
+    padding: 8px 10px;
+  }
+  #comparison-container .map-label span {
+    font-size: 18px;
+  }
+  #map-reset-view {
+    top: 12px;
+    left: 12px;
+    padding: 9px 12px;
+  }
+}
+
+.scenario-explanation > p {
+  color: #b8c7d5;
+  line-height: 1.7;
+  max-width: 850px;
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.scenario-type {
+  font-weight: 700;
+}
+
+.scenario-card h4 {
+  margin: 15px 0;
+}
+
+.scenario-card p {
+  line-height: 1.7;
+}
+
+.scenario-explanation .scenario-source {
+  font-size: 12px;
+  color: #91a5b7;
+  margin-top: 15px;
+}
+
+.scenario-source a {
+  color: #ffb477;
+}
+
+@media (max-width: 700px) {
+  .scenario-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================
+   ZIP-CODE TEMPERATURE COMPARISON
+===================================== */
+.zip-temperature-comparison {
+  margin-top: 30px;
+}
+
+.zip-temperature-comparison h4 {
+  font-size: 20px;
+  color: #f1f5f9;
+  margin: 0 0 30px;
+}
+
+.temperature-compare-row {
+  margin-bottom: 28px;
+}
+
+.temperature-compare-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.temperature-compare-header span {
+  color: #b8c7d5;
+  font-size: 15px;
+}
+
+.temperature-compare-header strong {
+  color: #f1f5f9;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.temperature-compare-track {
+  width: 100%;
+  height: 30px;
+  background: #0d1d2c;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.temperature-compare-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 6px;
+  transition: width 0.5s ease;
+}
+
+.before-bar {
+  background: #68a9cf;
+}
+
+.after-bar {
+  background: #ff8c42;
+}
+
+.temperature-compare-scale {
+  display: flex;
+  justify-content: space-between;
+  color: #91a5b7;
+  font-size: 12px;
+  margin-top: -12px;
+}
+
+.temperature-compare-difference {
+  margin-top: 35px;
+  padding: 25px;
+  background: #213c4a;
+  border: 1px solid #ff8c42;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.temperature-compare-difference > span {
+  display: block;
+  color: #b8c7d5;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.temperature-compare-difference strong {
+  display: block;
+  color: #ff8c42;
+  font-size: clamp(42px, 6vw, 68px);
+  font-variant-numeric: tabular-nums;
+}
+
+.temperature-compare-difference strong.cooler {
+  color: #7dc4f5;
+}
+
+.temperature-compare-difference p {
+  color: #b8c7d5;
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .temperature-compare-bar {
+    transition: none;
+  }
+}
+
+.zip-examples p {
+  margin-bottom: 12px;
+}
+
+.zip-example-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.zip-example-buttons button {
+  cursor: pointer;
+}
+
+.zip-example-buttons button:hover {
+  border-color: #ff8c42;
+}
+
+.zip-example-buttons button:focus-visible {
+  outline: 2px solid #ff8c42;
+  outline-offset: 3px;
+}
+
+#zip-story {
+  min-height: auto;
+  padding-top: 70px;
+  padding-bottom: 40px;
+  margin-bottom: 0;
+}
+
+#climate-explorer {
+  margin-top: 0;
+}
+
+#temperature-annotation {
+  color: #f1f5f9;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: -10px 0 30px;
+  max-width: 850px;
+}
+
+.temperature-takeaway {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: #213c4a;
+  border: 1px solid #405567;
+  border-radius: 12px;
+  padding: 20px 25px;
+  margin: 20px 0 30px;
+}
+
+.temperature-takeaway #summary-difference {
+  flex-shrink: 0;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 700;
+  color: #ff8c42;
+  line-height: 1;
+}
+
+.temperature-takeaway #summary-difference.cooler {
+  color: #7dc4f5;
+}
+
+.temperature-takeaway #temperature-annotation {
+  margin: 0;
+  color: #f1f5f9;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .temperature-takeaway {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+.map-scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 20px 0 25px;
+  color: #ffb477;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.map-scroll-arrow {
+  font-size: 26px;
+  animation: scrollBounce 1.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-scroll-arrow {
+    animation: none;
+  }
+}
+
+.map-scroll-cue[hidden] {
+  display: none;
+}
+
+/* =====================================
+   CHAPTER 2: REGIONAL CLIMATE COMPARISON
+===================================== */
+#san-diego-story {
+  min-height: auto;
+  margin-bottom: 0;
+}
+
+.regional-intro {
+  text-align: center;
+  max-width: 900px;
+}
+
+.regional-intro > p:not(.story-label) {
+  color: #b8c7d5;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.regional-heat-stat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  margin: 0 auto 45px;
+  max-width: 850px;
+}
+
+.regional-heat-stat > strong {
+  font-size: clamp(85px, 11vw, 145px);
+  line-height: 1;
+  color: #ff8c42;
+  letter-spacing: -0.06em;
+}
+
+.regional-heat-stat h3 {
+  font-size: clamp(22px, 3vw, 32px);
+  margin: 0 0 10px;
+  color: #f1f5f9;
+}
+
+.regional-heat-stat p {
+  color: #b8c7d5;
+  margin: 0 0 12px;
+}
+
+.regional-heat-stat a, .regional-source a {
+  color: #ffb477;
+  text-underline-offset: 3px;
+}
+
+.regional-subheading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.regional-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.regional-source {
+  max-width: 1250px;
+  margin: 20px auto 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #91a5b7;
+}
+
+.regional-transition {
+  max-width: 800px;
+  margin: 90px auto 0;
+}
+
+.regional-transition p {
+  color: #b8c7d5;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+  .regional-grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+  .regional-heat-stat {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  #san-diego-story {
+    padding: 60px 25px;
+  }
+}
+
+/* =====================================
+   FUTURE TRAJECTORIES AND CONCLUSION
+===================================== */
+#future-trajectories, #climate-conclusion {
+  max-width: 1100px;
+  margin: 90px auto;
+  padding: 30px 20px;
+  color: #f1f5f9;
+}
+
+#future-trajectories h2, #climate-conclusion h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+#future-trajectories > p, #climate-conclusion > p {
+  color: #b8c7d5;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 850px;
+}
+
+.trajectory-chart-panel {
+  background: #162838;
+  border: 1px solid #30485b;
+  border-radius: 16px;
+  padding: 30px;
+  margin-top: 35px;
+}
+
+.trajectory-chart-panel h3 {
+  margin-top: 0;
+}
+
+.trajectory-chart-panel > p {
+  color: #b8c7d5;
+  line-height: 1.6;
+}
+
+#trajectory-chart {
+  width: 100%;
+  min-height: 350px;
+  margin: 25px 0;
+}
+
+.trajectory-source {
+  font-size: 12px !important;
+  color: #91a5b7 !important;
+}
+
+#climate-conclusion {
+  border-top: 1px solid #30485b;
+  padding-top: 70px;
+}
+
+#climate-conclusion h3 {
+  font-size: 28px;
+  margin-top: 45px;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.action-card {
+  background: #162838;
+  border: 1px solid #30485b;
+  border-radius: 14px;
+  padding: 30px;
+}
+
+.action-card h4 {
+  font-size: 22px;
+  margin: 0 0 15px;
+}
+
+.action-card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.action-card p {
+  color: #b8c7d5;
+  line-height: 1.7;
+}
+
+.action-card a {
+  color: #ffb477;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+  .trajectory-chart-panel {
+    padding: 18px;
+  }
+}
+
+#trajectory-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#trajectory-annotation {
+  color: #ffb477;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+/* =========================================
+   HERO — SUNNY SAN DIEGO
+========================================= */
+@media (max-width: 700px) {
+}
+
+/* =====================================
+   TITLE: SOFT SUNLIGHT ATMOSPHERE
+===================================== */
+@keyframes sunlightDrift {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.5;
+  }
+  75% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate(35px, -105vh);
+    opacity: 0;
+  }
+}
+
+@keyframes sunshinePulse {
+  from {
+    opacity: 0.6;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+}
+
+/* =====================================
+   SCROLL-DRIVEN FUTURE TRAJECTORIES
+===================================== */
+#future-trajectories {
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  height: 240vh;
+  margin: 0 0 0 calc(50% - 50vw);
+  padding: 0;
+  background: #0d1d2c;
+}
+
+.trajectory-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+.trajectory-sticky > .story-label {
+  color: #ff995b;
+  margin: 0;
+}
+
+.trajectory-sticky h2 {
+  margin: 12px 0;
+}
+
+.trajectory-intro {
+  color: #b8c7d5;
+  margin: 0;
+}
+
+.trajectory-sticky .trajectory-chart-panel {
+  margin-top: 20px;
+  padding: 20px 26px;
+}
+
+.trajectory-sticky .trajectory-chart-panel h3 {
+  margin: 0 0 8px;
+}
+
+.trajectory-sticky .trajectory-chart-panel > p {
+  margin-top: 6px;
+}
+
+.trajectory-sticky #trajectory-chart {
+  margin: 10px 0;
+  min-height: 0;
+}
+
+.trajectory-sticky .trajectory-source {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #91a5b7;
+}
+
+@media (max-width: 700px) {
+  .trajectory-sticky {
+    padding: 15px;
+  }
+  .trajectory-sticky .trajectory-chart-panel {
+    padding: 15px;
+  }
+  .trajectory-sticky h2 {
+    font-size: 34px;
+  }
+  .trajectory-intro {
+    font-size: 15px;
+  }
+}
+
+#regional-comparison {
+  max-width: 1100px;
+  margin: 100px auto;
+  padding: 40px 20px;
+  color: #f1f5f9;
+}
+
+#regional-comparison h2 {
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.1;
+  margin: 18px 0;
+}
+
+.regional-chart-intro {
+  color: #b8c7d5;
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 750px;
+}
+
+.regional-chart-container {
+  margin-top: 35px;
+  padding: 35px;
+  background: #162838;
+  border: 1px solid #30485b;
+  border-radius: 16px;
+}
+
+#regional-chart {
+  width: 100%;
+}
+
+#regional-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.regional-chart-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.regional-year-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #91a5b7;
+}
+
+#regional-chart-year {
+  display: block;
+  font-size: 46px;
+  color: #f1f5f9;
+}
+
+#regional-replay {
+  background: #ff8c42;
+  color: #0d1d2c;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#regional-replay:hover {
+  background: #ffab73;
+}
+
+.regional-chart-source {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #91a5b7;
+}
+
+@media (max-width: 700px) {
+  .regional-chart-container {
+    padding: 18px;
+  }
+  #regional-chart-year {
+    font-size: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #regional-chart svg * {
+    transition: none;
+  }
+}
+
+.regional-scale-note {
+  font-size: 12px;
+  color: #91a5b7;
+  margin: 8px 0;
+}
+
+.regional-scenario-label {
+  display: inline-block;
+  margin-left: 18px;
+  color: #ffb477;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 700px) {
+  .regional-scenario-label {
+    display: block;
+    margin-left: 0;
+    margin-top: 8px;
+  }
+}
+
+/* =========================================
+   SUNNY SAN DIEGO — DESIGN SYSTEM
+========================================= */
+body {
+  font-family: var(--font-body);
+  line-height: 1.65;
+}
+
+h1, h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+h3, h4 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+p {
+  font-family: var(--font-body);
+  line-height: 1.65;
+}
+
+button, input, select, label {
+  font-family: var(--font-body);
+}
+
+.temperature-tooltip, .mapboxgl-popup-content, .temperature-legend {
+  font-family: var(--font-body);
+}
+
+.story-source, .heat-source {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.story-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   CHAPTER 1 — SUNNY SAN DIEGO
+========================================= */
+@media (max-width: 700px) {
+}
+
+#globe-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+
+#globe-narrative {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 380px;
+  text-wrap: pretty;
+}
+
+#globe-story .story-label {
+  font-size: 0.75rem;
+  color: var(--sunshine);
+  letter-spacing: 0.18em;
+}
+
+#globe-status {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  opacity: 0.65;
+}
+
+#globe-status {
+  display: none;
+}
+
+#globe-era {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgba(255, 249, 239, 0.6);
+  margin-top: 20px;
+}
+
+/* =========================================
+   THREE POSSIBLE FUTURES
+========================================= */
+#future-trajectories .story-label {
+  font-family: var(--font-body);
+  color: var(--sunshine);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+}
+
+#future-trajectories h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--sand);
+  margin-bottom: 16px;
+}
+
+.trajectory-intro {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 650px;
+  margin-inline: auto;
+}
+
+.trajectory-chart-panel h3 {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.trajectory-chart-panel > p {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+.trajectory-source {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  opacity: 0.65;
+}
+
+/* =========================================
+   CLOSER TO HOME
+========================================= */
+#san-diego-story {
+  color: var(--text-main);
+  padding-top: 100px;
+  padding-bottom: 80px;
+}
+
+#san-diego-story .story-label {
+  color: var(--red);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+}
+
+.regional-intro h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 600;
+  color: var(--ocean);
+  line-height: 1.15;
+  text-wrap: balance;
+  max-width: 850px;
+  margin-inline: auto;
+}
+
+.regional-intro p:not(.story-label) {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.regional-heat-stat strong {
+  font-family: var(--font-body);
+  color: var(--red);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.regional-subheading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  color: var(--ocean);
+  font-weight: 600;
+}
+
+.regional-source, .regional-heat-stat a {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   GLOBAL TO LOCAL — SUNRISE TRANSITION
+========================================= */
+@media (max-width: 700px) {
+}
+
+/* Seamless fade into San Diego */
+.regional-transition {
+  text-align: center;
+  padding: 80px 20px 30px;
+}
+
+.regional-transition h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.5vw, 3.8rem);
+  font-weight: 600;
+  color: var(--ocean);
+  max-width: 800px;
+  margin-inline: auto;
+  line-height: 1.2;
+}
+
+.regional-transition em {
+  color: var(--red);
+  font-style: italic;
+}
+
+.regional-transition-arrow {
+  display: block;
+  font-size: 2.5rem;
+  color: var(--ocean);
+  margin-top: 25px;
+}
+
+.global-local-transition, #san-diego-story {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  box-sizing: border-box;
+}
+
+#san-diego-story {
+  background: var(--sand);
+  margin-top: 0;
+}
+
+.regional-intro .story-label {
+  margin: 0 0 20px;
+}
+
+.regional-intro h2 {
+  margin: 0 auto 24px;
+}
+
+.regional-intro p:not(.story-label) {
+  margin: 0 auto;
+}
+
+.regional-intro {
+  margin: 0 auto 50px;
+}
+
+/* =========================================
+   FOOTER — SOURCES AND CREDITS
+========================================= */
+.project-footer {
+  background: #0d1d2c;
+  color: var(--sand);
+  font-family: var(--font-body);
+  padding: 50px 5% 25px;
+  text-align: center;
+  border-top: 1px solid #263b4d;
+}
+
+.project-footer h3 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  margin: 0 0 20px;
+}
+
+.project-footer > p {
+  font-size: 0.85rem;
+  color: #c4cdd3;
+  margin: 8px 0;
+}
+
+.footer-sources {
+  max-width: 1100px;
+  margin: 30px auto 0;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-sources h4 {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin: 0 0 25px;
+}
+
+.footer-source-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 35px;
+  text-align: left;
+}
+
+.footer-source-group h5 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sand);
+  margin: 0 0 15px;
+}
+
+.footer-source-group p {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #aab9c4;
+  margin: 0 0 12px;
+}
+
+.footer-sources a,
+.footer-project-links a {
+  color: #c4cdd3;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-sources a:hover,
+.footer-project-links a:hover {
+  color: var(--sunshine);
+}
+
+.footer-project-links {
+  max-width: 1100px;
+  margin: 25px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 700px) {
+  .footer-source-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* =========================================
+   YOUR NEIGHBORHOOD
+========================================= */
+#zip-story {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  background: var(--sand);
+  color: var(--text-main);
+  text-align: center;
+  margin: 0;
+}
+
+#zip-story h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 600;
+  color: var(--ocean);
+  line-height: 1.15;
+  margin: 0 auto 24px;
+  max-width: 950px;
+}
+
+#zip-story h2 em {
+  color: var(--red);
+  font-style: italic;
+}
+
+#zip-story .zip-intro {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 550px;
+  margin: 0 auto 35px;
+}
+
+.zip-search {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid rgba(23, 59, 74, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(23, 59, 74, 0.06);
+}
+
+.zip-search label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--ocean);
+  font-size: 1rem;
+}
+
+#zip-input {
+  font-family: var(--font-body);
+  background: #ffffff;
+  color: var(--ocean);
+  border: 1px solid #c5cdd0;
+  border-radius: 8px;
+}
+
+#zip-search-button {
+  background: var(--ocean);
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+#zip-search-button:hover {
+  background: #24576b;
+}
+
+#zip-reset-button {
+  background: transparent;
+  color: var(--ocean);
+  border: 1px solid var(--ocean);
+  border-radius: 8px;
+}
+
+.zip-examples {
+  margin-top: 25px;
+}
+
+.zip-examples p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.zip-example-buttons button {
+  font-family: var(--font-body);
+  background: var(--sand);
+  color: var(--ocean);
+  border: 1px solid rgba(23, 59, 74, 0.2);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.zip-example-buttons button:hover {
+  background: var(--ocean);
+  color: #ffffff;
+}
+
+#climate-explorer > h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  color: var(--sand);
+  text-align: center;
+  margin: 0 auto 18px;
+}
+
+#climate-explorer .explorer-intro {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: #b8c7d5;
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 35px;
+}
+
+.scenario-explanation {
+  max-width: 1000px;
+  margin: 60px auto;
+}
+
+.scenario-explanation h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  color: var(--ocean);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.scenario-card {
+  background: #ffffff;
+  border: 1px solid rgba(23, 59, 74, 0.12);
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.scenario-type {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.scenario-card h4 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--ocean);
+}
+
+.scenario-card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.scenario-stat {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  margin-top: 20px;
+}
+
+.scenario-card:first-child .scenario-stat {
+  color: var(--orange);
+}
+
+.scenario-card:last-child .scenario-stat {
+  color: var(--red);
+}
+
+.scenario-note {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  max-width: 650px;
+  margin: 25px auto 0;
+}
+
+.map-data-note {
+  font-size: 0.75rem;
+  color: #b8c7d5;
+  text-align: center;
+  margin: 12px auto;
+}
+
+/* =========================================
+   FULL-WIDTH LOCAL STORY SECTIONS
+========================================= */
+#san-diego-story, #emissions-story, #zip-story {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: 0;
+  margin-bottom: 0;
+  background: var(--sand);
+  color: var(--text-main);
+  box-sizing: border-box;
+}
+
+#san-diego-story {
+  padding: 60px 5% 40px;
+}
+
+#emissions-story {
+  padding: 50px 5%;
+}
+
+#zip-story {
+  padding: 60px 24px;
+}
+
+html {
+  overflow-x: clip;
+}
+
+/* =========================================
+   HISTORICAL HEAT STATISTIC
+========================================= */
+#san-diego-story .regional-heat-stat {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  max-width: 900px;
+  margin: 40px auto 60px;
+  padding: 25px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+}
+
+#san-diego-story .regional-heat-stat > strong {
+  font-family: var(--font-body);
+  font-size: clamp(80px, 10vw, 140px);
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1;
+}
+
+#san-diego-story .regional-heat-stat h3 {
+  font-family: var(--font-body);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 600;
+  color: var(--ocean);
+  margin: 0 0 12px;
+}
+
+#san-diego-story .regional-heat-stat p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin: 0;
+}
+
+#san-diego-story .regional-heat-stat a {
+  color: var(--ocean);
+}
+
+@media (max-width: 800px) {
+  #san-diego-story .regional-heat-stat {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+}
+
+/* =========================================
+   EMISSIONS EXPLANATION — LIGHT THEME
+========================================= */
+#emissions-story .scenario-explanation {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+#emissions-story .scenario-explanation h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--ocean);
+  text-align: center;
+  margin: 0 0 30px;
+}
+
+#emissions-story .scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+#emissions-story .scenario-card {
+  background: #ffffff;
+  border: 1px solid #e2ddd3;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: left;
+}
+
+#emissions-story .scenario-type {
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+}
+
+#emissions-story .scenario-card p {
+  color: var(--text-muted);
+}
+
+#emissions-story .scenario-note {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+  max-width: 700px;
+  margin: 25px auto 0;
+}
+
+#emissions-story .scenario-card:first-child .scenario-stat {
+  color: #B46720;
+}
+
+#emissions-story .scenario-card:last-child .scenario-stat {
+  color: var(--red);
+}
+
+@media (max-width: 700px) {
+  #emissions-story .scenario-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#zip-story .zip-search {
+  background: #ffffff;
+  color: var(--ocean);
+  border: 1px solid #e2ddd3;
+}
+
+#zip-story .zip-search label {
+  color: var(--ocean);
+}
+
+#zip-story .zip-search p {
+  color: var(--text-muted);
+}
+
+#zip-story #zip-input {
+  background: #ffffff;
+  color: var(--ocean);
+  border: 1px solid #b9c2c6;
+}
+
+#zip-story #zip-input::placeholder {
+  color: #737D83;
+}
+
+#zip-story #zip-message {
+  color: var(--red);
+}
+
+#zip-story .zip-example-buttons button {
+  background: var(--sand);
+  color: var(--ocean);
+  border: 1px solid #d8d8cf;
+}
+
+#zip-story .zip-example-buttons button:hover {
+  background: var(--ocean);
+  color: #ffffff;
+}
+
+#zip-story #zip-search-button {
+  background: var(--ocean);
+  color: #ffffff;
+}
+
+#zip-story #zip-reset-button {
+  background: transparent;
+  color: var(--ocean);
+  border: 1px solid var(--ocean);
+}
+
+#san-diego-story .regional-subheading {
+  color: var(--ocean);
+  font-family: var(--font-heading);
+}
+
+#san-diego-story .regional-transition h3 {
+  color: var(--ocean);
+}
+
+#san-diego-story .regional-transition em {
+  color: var(--red);
+}
+
+#san-diego-story .regional-transition {
+  margin-top: 30px;
+  padding: 40px 20px 10px;
+}
+
+/* =========================================
+   IMPROVED EMISSIONS EXPLANATION
+========================================= */
+#emissions-story .story-label {
+  text-align: center;
+  color: var(--red);
+  margin-bottom: 20px;
+}
+
+.scenario-intro {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 35px;
+}
+
+#emissions-story .scenario-card:first-child {
+  border-top: 5px solid var(--orange);
+}
+
+#emissions-story .scenario-card:last-child {
+  border-top: 5px solid var(--red);
+}
+
+#emissions-story .scenario-card h4 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--ocean);
+  margin: 12px 0 18px;
+}
+
+.scenario-impact {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e2ddd3;
+}
+
+.scenario-impact h5 {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.scenario-card:first-child .scenario-impact h5 {
+  color: #B46720;
+}
+
+.scenario-card:last-child .scenario-impact h5 {
+  color: var(--red);
+}
+
+#emissions-story .scenario-impact p {
+  color: var(--text-main);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* =========================================
+   KEY TAKEAWAYS
+========================================= */
+#takeaways-story {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  background: var(--sand);
+  color: var(--text-main);
+  box-sizing: border-box;
+  padding: 90px 24px 70px;
+  text-align: center;
+}
+
+#takeaways-story .story-label {
+  color: var(--red);
+  margin: 0 0 20px;
+}
+
+#takeaways-story h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  color: var(--ocean);
+  max-width: 1000px;
+  margin: 0 auto 25px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.takeaways-intro {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 650px;
+  margin: 0 auto 50px;
+}
+
+.takeaways-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 50px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.takeaway-item {
+  padding: 20px;
+}
+
+.takeaway-icon {
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.takeaway-item h3 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--ocean);
+  margin: 0 0 15px;
+}
+
+.takeaway-item p {
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+@media (max-width: 700px) {
+  .takeaways-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.closing-statement {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--sand);
+  text-align: center;
+  max-width: 900px;
+  margin: 70px auto 30px;
+  line-height: 1.3;
+}
+
+/* Globe progress bar */
+.globe-progress-wrap {
+  margin-top: 28px;
+  max-width: 300px;
+}
+
+.globe-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 249, 239, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#globe-progress-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(to right, #ffd483, #f08d58);
+  border-radius: inherit;
+  transition: width 0.15s linear;
+}
+
+.globe-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 249, 239, 0.7);
+}
+
+/* =========================================
+   PREDICTION SECTION
+========================================= */
+/* ===== Coastal hero: replaces all earlier title styles ===== */
+/* =========================================
+   HERO — GRAPHIC ONLY
+========================================= */
+#title-screen {
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  margin: 0 calc(50% - 50vw);
+  box-sizing: border-box;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px 80px;
+  text-align: center;
+  color: var(--text-light);
+  background: radial-gradient(circle at 78% 18%, rgba(255, 214, 140, 0.22), transparent 18%),
+    linear-gradient(
+      to bottom,
+      #163748 0%,
+      #234b59 38%,
+      #3f6f79 64%,
+      #b8775d 82%,
+      #e7c3a6 100%
+    );
+}
+
+.title-visuals, .hero-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.title-visuals {
+  z-index: -1;
+  overflow: hidden;
+}
+
+.hero-light {
+  background: radial-gradient(ellipse at 84% 13%,rgba(255,203,123,.35),transparent 39%),linear-gradient(115deg,rgba(13,29,44,.47),transparent 70%);
+}
+
+.hero-coastline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(150px,27vh,300px);
+  opacity: .92;
+}
+
+#title-screen::before {
+  content: "";
+  position: absolute;
+  right: 10%;
+  top: 12%;
+  width: clamp(140px, 18vw, 240px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 208, 130, 0.78);
+  box-shadow: 0 0 80px rgba(255, 208, 130, 0.35),
+    0 0 160px rgba(255, 180, 100, 0.18);
+  z-index: 0;
+}
+
+#title-screen::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 34%;
+  background: linear-gradient(to top, rgba(13, 29, 44, 0.3), transparent 60%),
+    linear-gradient(
+      to top,
+      #143645 0%,
+      #1b4655 22%,
+      #285867 45%,
+      #376e79 65%,
+      transparent 100%
+    );
+  clip-path: polygon(
+    0 76%,
+    10% 70%,
+    22% 74%,
+    34% 67%,
+    48% 73%,
+    60% 66%,
+    74% 72%,
+    88% 65%,
+    100% 69%,
+    100% 100%,
+    0 100%
+  );
+  z-index: 0;
+}
+
+.title-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  text-shadow: 0 2px 20px #0d1d2c80;
+}
+
+#title-screen .story-label {
+  color: #ffd483;
+  font-size: .78rem;
+  letter-spacing: .24em;
+  margin: 0 auto 24px;
+}
+
+#title-screen h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(3.2rem,9vw,8rem);
+  color: var(--sand);
+  line-height: 1.08;
+  margin: 0 0 20px;
+}
+
+#title-screen .title-question {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(1.8rem,4vw,3.5rem);
+  line-height: 1.25;
+  color: var(--sand);
+  margin: 0 auto 22px;
+  text-wrap: balance;
+}
+
+.title-question em {
+  color: #ffd483;
+}
+
+#title-screen .title-subtitle {
+  color: var(--sand);
+  font-size: 1.1rem;
+  margin: 0 auto 12px;
+}
+
+#title-screen .title-byline {
+  color: #e5e9e9;
+  font-size: .85rem;
+  margin: 0 auto 30px;
+}
+
+#title-screen .title-scroll-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--sand);
+  font-weight: 600;
+  font-size: .8rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+#title-screen .title-scroll-arrow {
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffd483;
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  color: #ffd483;
+  font-size: 1.9rem;
+  transition: background .2s,color .2s;
+}
+
+#title-screen .title-scroll-link:hover .title-scroll-arrow {
+  background: #ffd483;
+  color: var(--night);
+}
+
+#title-screen .title-bottom-line {
+  position: absolute;
+  z-index: 2;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: .7rem;
+  letter-spacing: .18em;
+  color: #d5dfe4;
+  margin: 0;
+}
+
+/* Sunrise: separate the text from the sun, and blend at the edges. */
+.sunrise-transition {
+  position: relative;
+  isolation: isolate;
+  width: 100vw;
+  max-width: none;
+  margin: 0 calc(50% - 50vw);
+  min-height: 90svh;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(180deg,var(--night) 0%,#183849 29%,#57747a 48%,#d59270 72%,var(--sand) 100%);
+}
+
+.sunrise-copy {
+  position: relative;
+  z-index: 2;
+  padding: clamp(70px,14vh,160px) 24px 0;
+  color: var(--sand);
+}
+
+.sunrise-copy .story-label {
+  color: #ffd483;
+  margin: 0 0 14px;
+}
+
+.sunrise-copy h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.7rem,6vw,5.3rem);
+  color: var(--sand);
+  margin: 0;
+}
+
+.sunrise-copy > p:last-child {
+  color: var(--sand);
+  font-size: 1rem;
+  letter-spacing: .1em;
+}
+
+.sunrise-sun {
+  position: absolute;
+  width: clamp(145px,23vw,310px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: 50%;
+  bottom: 13%;
+  transform: translateX(-50%);
+  background: #ffda97;
+  box-shadow: 0 0 90px #ffc77a80,0 0 170px #ffc77a45;
+  z-index: -1;
+}
+
+.sunrise-transition::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 20%;
+  background: linear-gradient(transparent,var(--sand));
+  pointer-events: none;
+}
+
+/* Regional panels: one consistent image/overlay layout */
+#san-diego-story .regional-card {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(330px,42vw,510px);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #173b4a;
+}
+
+#san-diego-story .regional-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#san-diego-story .regional-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 30%,rgba(13,29,44,.25) 50%,rgba(13,29,44,.95) 100%);
+}
+
+.regional-card-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  padding: 24px;
+  text-align: left;
+}
+
+.regional-direction {
+  color: #ffd483;
+  font-size: .72rem;
+  letter-spacing: .16em;
+}
+
+#san-diego-story .regional-card-overlay h4 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--sand);
+  margin: 8px 0;
+}
+
+#san-diego-story .regional-card-overlay p {
+  color: #f2f0e9;
+  font-size: .95rem;
+  margin: 0;
+}
+
+/* Global-to-personal bridge stays in the cream local chapter. */
+.personal-transition,#prediction-story {
+  width: 100vw;
+  max-width: none;
+  margin: 0 calc(50% - 50vw);
+  background: var(--sand);
+  color: var(--text-main);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.personal-transition {
+  padding: clamp(75px,12vh,145px) 24px 55px;
+}
+
+.personal-transition h2 {
+  font-family: var(--font-heading);
+  color: var(--ocean);
+  font-size: clamp(2.1rem,4.7vw,4rem);
+  line-height: 1.38;
+  margin: 0 auto;
+}
+
+.personal-transition em {
+  color: var(--red);
+}
+
+.personal-transition > span {
+  display: block;
+  margin-top: 22px;
+  color: var(--red);
+  font-size: 2rem;
+}
+
+#prediction-story {
+  padding: 55px 24px 65px;
+}
+
+#prediction-story .story-label,#zip-story > .story-label {
+  width: min(100%,1100px);
+  max-width: none;
+  margin: 0 auto 24px;
+  text-align: left;
+  font-size: .75rem;
+  line-height: 1.5;
+  letter-spacing: .18em;
+  color: var(--red);
+}
+
+#prediction-story h2 {
+  font-family: var(--font-heading);
+  color: var(--ocean);
+  font-size: clamp(2rem,4vw,3.5rem);
+  max-width: 950px;
+  line-height: 1.15;
+  margin: 0 auto 20px;
+}
+
+.prediction-intro {
+  max-width: 630px;
+  color: var(--text-muted);
+  margin: 0 auto 28px;
+}
+
+.prediction-card {
+  max-width: 560px;
+  margin: auto;
+  padding: 30px;
+  border: 1px solid #e2ddd3;
+  border-radius: 12px;
+  background: white;
+}
+
+.prediction-card label {
+  display: block;
+  color: var(--ocean);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+#prediction-slider {
+  width: 100%;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+
+#prediction-output {
+  display: block;
+  font-family: var(--font-heading);
+  color: var(--red);
+  font-size: 3rem;
+  margin: 12px auto;
+}
+
+.prediction-next {
+  display: inline-block;
+  color: var(--ocean);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+#zip-story .zip-example-buttons {
+  justify-content: center;
+}
+
+@media(max-width:700px) {
+  #title-screen {
+    padding: 55px 20px 95px;
+  }
+  .sunrise-transition {
+    min-height: 75svh;
+  }
+  .sunrise-copy {
+    padding-top: 60px;
+  }
+  .hero-coastline {
+    height: 135px;
+  }
+}
+
+.title-visuals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* extra glow behind the sun */
+.sun-glow {
+  position: absolute;
+  right: 9%;
+  top: 10%;
+  width: clamp(220px, 24vw, 360px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 221, 160, 0.42) 0%,
+    rgba(255, 193, 116, 0.18) 40%,
+    rgba(255, 193, 116, 0) 75%
+  );
+}
+
+/* little floating sparkles */
+.spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 239, 210, 0.65);
+  box-shadow: 0 0 8px rgba(255, 239, 210, 0.35);
+}
+
+.spark:nth-child(2) {
+  top: 18%;
+  left: 14%;
+}
+
+.spark:nth-child(3) {
+  top: 24%;
+  left: 56%;
+}
+
+.spark:nth-child(4) {
+  top: 35%;
+  left: 70%;
+}
+
+.spark:nth-child(5) {
+  top: 48%;
+  left: 24%;
+}
+
+.spark:nth-child(6) {
+  top: 62%;
+  left: 77%;
+}
+
+.spark:nth-child(7) {
+  top: 72%;
+  left: 18%;
+}
+
+.spark:nth-child(8) {
+  top: 78%;
+  left: 60%;
+}
+
+.spark:nth-child(9) {
+  top: 54%;
+  left: 88%;
+}
+
+.wave-lines {
+  position: absolute;
+  inset: auto 0 18% 0;
+  height: 120px;
+  opacity: 0.28;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(255,255,255,0.18) 60%, transparent 63%) 0 0 / 220px 40px repeat-x,
+    radial-gradient(ellipse at center, transparent 58%, rgba(255,255,255,0.12) 60%, transparent 63%) 40px 35px / 240px 44px repeat-x,
+    radial-gradient(ellipse at center, transparent 58%, rgba(255,255,255,0.08) 60%, transparent 63%) 15px 70px / 210px 36px repeat-x;
+}
+
+.coast-silhouette {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 32%;
+  background: linear-gradient(to top, #0f2d3a 0%, #173b4a 55%, transparent 100%);
+  clip-path: polygon(
+    0 74%,
+    8% 71%,
+    18% 75%,
+    30% 68%,
+    42% 73%,
+    55% 66%,
+    67% 72%,
+    80% 65%,
+    90% 69%,
+    100% 63%,
+    100% 100%,
+    0 100%
+  );
+  opacity: 0.95;
+}

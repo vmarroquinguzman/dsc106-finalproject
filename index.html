@@ -40,6 +40,7 @@
   <script type="module" src="main.js"></script>
   <script type="module" src="globe.js"></script>
 
+  <script defer src="prediction.js"></script>
 </head>
 
 <body>
@@ -51,115 +52,145 @@
   
 <section id="title-screen">
 
-  <!-- Subtle sunlight and floating particles -->
-  <div class="title-visuals" aria-hidden="true">
-    <div class="sun-glow"></div>
+        <div class="title-visuals" aria-hidden="true">
+          <div class="hero-light"></div>
+          <svg class="hero-coastline" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="coast-layer" x2="0" y2="1">
+                <stop stop-color="#426c73"/>
+                <stop offset="1" stop-color="#0d1d2c"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 182 Q180 130 350 186 T700 178 T1080 166 T1440 180 V300 H0Z" fill="#426c73" opacity=".25"/>
+            <g fill="none" stroke="#f9d6a1" stroke-width="1.4" opacity=".25">
+              <path d="M100 184 Q240 170 390 184 M820 205 Q1020 190 1250 205 M400 230 Q590 215 780 230 M950 250 Q1140 240 1400 250"/>
+            </g>
+            <path d="M0 245 Q150 208 300 248 Q480 280 650 260 Q850 232 1030 267 Q1240 280 1440 235 V300 H0Z" fill="#142c38"/>
+            <g fill="#102733">
+              <path d="M77 270 Q75 194 101 110 L110 111 Q88 200 94 270Z"/>
+              <path d="M105 115 Q44 63 9 111 Q53 89 105 115 Q29 106 18 152 Q66 119 105 115 Q60 146 67 178 Q86 142 105 115 Q112 55 162 48 Q130 74 105 115 Q171 66 202 113 Q153 94 105 115 Q166 116 184 163 Q140 133 105 115Z"/>
+              <path d="M1358 286 Q1370 210 1341 158 L1334 158 Q1354 222 1344 286Z"/>
+              <path d="M1338 160 Q1280 116 1245 150 Q1298 139 1338 160 Q1273 156 1267 195 Q1304 166 1338 160 Q1341 113 1384 101 Q1363 128 1338 160 Q1396 121 1434 163 Q1387 145 1338 160 Q1395 172 1403 211 Q1373 182 1338 160Z"/>
+            </g>
+          </svg>
+          <div class="title-visuals-inner" aria-hidden="true">
+            <div class="sun-glow"></div>
+            <div class="wave-lines"></div>
+            <div class="coast-silhouette"></div>
 
-    <span class="spark"></span>
-    <span class="spark"></span>
-    <span class="spark"></span>
-    <span class="spark"></span>
-    <span class="spark"></span>
-    <span class="spark"></span>
-    <span class="spark"></span>
-    <span class="spark"></span>
-  </div>
+            <span class="spark"></span>
+            <span class="spark"></span>
+            <span class="spark"></span>
+            <span class="spark"></span>
+            <span class="spark"></span>
+            <span class="spark"></span>
+            <span class="spark"></span>
+            <span class="spark"></span>
+          </div>
+        </div>
 
-  <div class="title-content">
-    <p class="story-label">A SAN DIEGO CLIMATE STORY</p>
-    <h1>Sunny San Diego</h1>
-    <h2 class="title-question">
-      How hot will <em>your</em> neighborhood get?
-    </h2>
+        <div class="title-content">
+          <p class="story-label">A SAN DIEGO CLIMATE STORY</p>
+          <h1>Sunny San Diego</h1>
+          <h2 class="title-question">
+            How hot will <em>your</em> neighborhood get?
+          </h2>
 
-    <p class="title-subtitle">
-      One county. Many different climate futures.
-    </p>
+          <p class="title-subtitle">
+            One county. Many different climate futures.
+          </p>
 
-    <p class="title-byline">
-        By: Kate Oberhauser, Vanessa Marroquin Guzman, and Casee Hong
-    </p>
+          <p class="title-byline">
+            By: Kate Oberhauser, Vanessa Marroquin Guzman, and Casee Hong
+          </p>
 
-    <a class="title-scroll-link" href="#globe-story">
-      <span>Scroll to explore</span>
-      <span class="title-scroll-arrow" aria-hidden="true">↓</span>
-    </a>
-    </div>
+          <a class="title-scroll-link" href="#globe-story">
+            <span>Scroll to explore</span>
+            <span class="title-scroll-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
 
-      
+        <div class="title-bottom-line">
+          SAN DIEGO COUNTY · 1950–2100
+        </div>
 
-
-    <div class="title-bottom-line">
-      SAN DIEGO COUNTY · 1950–2100
-    </div>
-
-  </section>
+      </section>
 
 
 <!-- CHAPTER 2: A WARMING PLANET -->
 
 <section id="globe-story">
 
-  <div class="globe-sticky">
+        <div class="globe-sticky">
 
-    <div class="globe-copy">
-      <p class="story-label">A WARMING PLANET</p>
+          <div class="globe-copy">
+            <p class="story-label">A WARMING PLANET</p>
 
-      <h2 id="globe-heading">
-        Our planet is warming.
-      </h2>
+            <h2 id="globe-heading">
+              Our planet is warming.
+            </h2>
 
-      <p id="globe-narrative">
-        As greenhouse gas emissions rise, so do global temperatures.
-      </p>
+            <p id="globe-narrative">
+              As greenhouse gas emissions rise, so do global temperatures.
+            </p>
 
-      <p id="globe-era">
-        Historical CMIP6 simulation
-      </p>
+            <p id="globe-era">
+              Historical CMIP6 simulation
+            </p>
 
-      <p id="globe-status">
-        Loading climate data...
-      </p>
+            <p id="globe-status">
+              Loading climate data...
+            </p>
 
-      <div class="scroll-indicator">
-        <span>Scroll to explore</span>
-        <span class="scroll-arrow">↓</span>
-      </div>
-    </div>
+            <div class="globe-progress-wrap">
+              <div class="globe-progress-bar">
+                <span id="globe-progress-fill"></span>
+              </div>
+              <div class="globe-progress-labels">
+                <span>1950</span>
+                <span>2100</span>
+              </div>
+            </div>
 
-    <div class="globe-visual">
-      <canvas id="globe-canvas"></canvas>
+            <div class="scroll-indicator">
+              <span>Scroll to explore</span>
+              <span class="scroll-arrow">↓</span>
+            </div>
+          </div>
 
-      <div class="globe-year">
-        <span>YEAR</span>
-        <strong id="globe-year">1950</strong>
-      </div>
+          <div class="globe-visual">
+            <canvas id="globe-canvas"></canvas>
 
-      <div class="globe-legend">
-        <p>
-          Temperature anomaly relative to
-          1951–1980 (°C)
-        </p>
+            <div class="globe-year">
+              <span>YEAR</span>
+              <strong id="globe-year">1950</strong>
+            </div>
 
-        <div class="globe-gradient"></div>
+            <div class="globe-legend">
+              <p>
+                Temperature anomaly relative to
+                1951–1980 (°C)
+              </p>
 
-        <div class="globe-legend-labels">
-          <span>-2°</span>
-          <span>0°</span>
-          <span>+2°</span>
-          <span>+4°</span>
-          <span>+6°</span>
-          <span>+8°</span>
+              <div class="globe-gradient"></div>
+
+              <div class="globe-legend-labels">
+                <span>-2°</span>
+                <span>0°</span>
+                <span>+2°</span>
+                <span>+4°</span>
+                <span>+6°</span>
+                <span>+8°</span>
+              </div>
+            </div>
+          </div>
+
         </div>
-      </div>
-    </div>
 
-  </div>
+        <div class="globe-scroll-track"
+          aria-hidden="true"></div>
 
-  <div class="globe-scroll-track"
-       aria-hidden="true"></div>
-
-</section>
+          </section>
 
 
 <!-- CHAPTER 3: THREE POSSIBLE FUTURES -->
@@ -175,7 +206,7 @@
     <h2>But the future isn't fixed.</h2>
 
     <p class="trajectory-intro">
-      Different emissions pathways lead to different futures.
+      Different emissions pathways. Different futures.
     </p>
 
     <div class="trajectory-chart-panel">
@@ -198,105 +229,106 @@
 
 </section>
 
-<div class="global-local-transition"
-     aria-hidden="true"></div>
+<section class="sunrise-transition">
+
+        <div class="sunrise-sun" aria-hidden="true"></div>
+
+        <div class="sunrise-copy">
+          <p class="story-label">FROM GLOBAL TO LOCAL</p>
+          <h2>Closer to home.</h2>
+          <p>San Diego, California</p>
+        </div>
+
+      </section>
 
 <!-- CHAPTER 2: CLOSER TO HOME -->
 
 <section id="san-diego-story" class="story-section">
 
-  <div class="regional-intro">
-    <p class="story-label">CLOSER TO HOME</p>
+        <div class="regional-intro">
+          <p class="story-label">CLOSER TO HOME</p>
 
-    <h2>Same county. Diffferent summers.</h2>
+          <h2>Same county. Different summers.</h2>
 
-    <p>
-      Here in San Diego, where you live matters, too.
-    </p>
-  </div>
+          <p>
+            Here in San Diego, where you live matters, too.
+          </p>
+        </div>
 
-  <!-- HISTORICAL HEAT STATISTIC -->
+        <!-- HISTORICAL HEAT STATISTIC -->
 
-  <div class="regional-heat-stat">
-    <strong>+10</strong>
+        <div class="regional-heat-stat">
+          <strong>+10</strong>
 
-    <div>
-      <h3>more days above 80°F per year</h3>
+          <div>
+            <h3>more days above 80°F per year</h3>
 
-      <p>
-        In the City of San Diego, compared with 1970.
-      </p>
+            <p>
+              In the City of San Diego, compared with 1970.
+            </p>
 
-    </div>
-  </div>
+          </div>
+        </div>
 
-  <!-- REGIONAL COMPARISON -->
+        <!-- REGIONAL COMPARISON -->
 
-  <h3 class="regional-subheading">
-    Just a few miles can make a difference.
-  </h3>
+        <h3 class="regional-subheading">
+          Just a few miles can make a difference.
+        </h3>
 
-  <div class="regional-grid">
+        <div class="regional-grid">
 
-    <article class="regional-card">
-      <img
-        src="images/coast.jpg"
-        alt="Pacific coastline in San Diego County"
-      >
+          <div class="regional-card">
+            <img
+              src="images/coast.jpg"
+              alt="Pacific coastline in San Diego County">
 
-      <div class="regional-card-copy">
-        <h4>Along the coast</h4>
+            <div class="regional-card-overlay">
+              <span class="regional-direction">WEST</span>
+              <h4>Coast</h4>
+              <p>Ocean-cooled summers.</p>
+            </div>
+          </div>
 
-        <p>
-          Cooled by the Pacific Ocean.
-        </p>
-      </div>
-    </article>
+          <article class="regional-card">
+            <img
+              src="images/inland.jpg"
+              alt="Inland valleys of San Diego County"
+              >
 
-    <article class="regional-card">
-      <img
-        src="images/inland.jpg"
-        alt="Inland valleys of San Diego County"
-      >
+            <div class="regional-card-overlay">
+              <span class="regional-direction">CENTRAL</span>
+              <h4>Inland</h4>
+              <p>Warmer valleys, less ocean cooling.</p>
+            </div>
+          </article>
 
-      <div class="regional-card-copy">
-        <h4>Further inland</h4>
+          <article class="regional-card">
+            <img
+              src="images/desert.jpg"
+              alt="Anza-Borrego Desert in eastern San Diego County"
+              >
 
-        <p>
-          Warmer valleys, less ocean cooling.
-        </p>
-      </div>
-    </article>
+            <div class="regional-card-overlay">
+              <span class="regional-direction">EAST</span>
+              <h4>Desert</h4>
+              <p>Arid desert climate, intense heat.</p>
+            </div>
+          </article>
 
-    <article class="regional-card">
-      <img
-        src="images/desert.jpg"
-        alt="Anza-Borrego Desert in eastern San Diego County"
-      >
+        </div>
 
-      <div class="regional-card-copy">
-        <h4>In the desert</h4>
+        <div class="regional-transition">
+          <h3>
+            Where you live matters.<br>
+            <em>So does our emissions pathway.</em>
+          </h3>
 
-        <p>
-          Arid desert climate, intense heat.
-        </p>
-      </div>
-    </article>
+          <span class="regional-transition-arrow"
+            aria-hidden="true">↓</span>
+            </div>
 
-  </div>
-
-
-  <div class="regional-transition">
-    <h3>
-      Where you live matters.<br>
-      <em>So does our emissions pathway.</em>
-    </h3>
-
-    <span class="regional-transition-arrow"
-        aria-hidden="true">↓</span>
-  </div>
-
-</section>
+      </section>
 
 <!-- EMISSIONS EXPLANATION -->
 
@@ -382,6 +414,45 @@
 
 
   <!-- CHAPTER 3: ZIP CODE SEARCH -->
+
+<section class="personal-transition" aria-label="From global to personal">
+        <h2>We've seen the planet.<br>We've seen San Diego.<br><em>Now, let's find you.</em></h2>
+        <span aria-hidden="true">↓</span>
+      </section>
+
+<section id="prediction-story">
+
+        <p class="story-label">IMAGINE THE FUTURE</p>
+
+        <h2>How hot do you think your neighborhood could get?</h2>
+
+        <p class="prediction-intro">
+          Before you explore the map, make a prediction.
+          Guess the average August daily high in your neighborhood
+          in 2100 under high emissions.
+        </p>
+
+        <div class="prediction-card">
+
+          <label for="prediction-slider">Your prediction</label>
+
+          <input
+            type="range"
+            id="prediction-slider"
+            min="70"
+            max="120"
+            step="1"
+            value="85"
+            >
+
+          <div class="prediction-value">
+            <output id="prediction-output" for="prediction-slider" aria-live="polite">85°F</output>
+          </div>
+          <a class="prediction-next" href="#zip-story">Find your neighborhood ↓</a>
+
+        </div>
+
+      </section>
 
 <section id="zip-story" class="story-section">
 

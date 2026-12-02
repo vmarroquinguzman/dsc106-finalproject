@@ -161,6 +161,15 @@ function draw() {
     firstYear + (lastYear - firstYear) * progress
   );
 
+  const progressFill = document.querySelector('#globe-progress-fill');
+
+  if (progressFill && climateData) {
+    const minYear = 1950;
+    const maxYear = 2100;
+    const pct = ((year - minYear) / (maxYear - minYear)) * 100;
+    progressFill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+  }
+
   yearLabel.textContent = climateData ? year : '—';
   updateNarrative(year);
 
@@ -182,7 +191,7 @@ function draw() {
     latitudeRotation
   ]);
 
-  context.fillStyle = '#0c1c2c';
+  context.fillStyle = '#0d1d2c';
   context.fillRect(0, 0, width, height);
 
   // Ocean / sphere
