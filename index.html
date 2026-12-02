@@ -777,55 +777,121 @@
 
 </section>
 
+
 <!-- CHAPTER 5: CONCLUSION -->
 
 <section id="climate-conclusion">
 
-  <p class="story-label">WHAT COMES NEXT?</p>
+  <div class="co2-intro">
+    <p class="story-label">WHAT CAN WE DO?</p>
+    <h2>The future depends on what we do next.</h2>
+    <p>
+      San Diego is known for its sunshine.
+      What if we used more sunny days to make a difference?
+    </p>
+  </div>
 
-  <h2>The future of <em>San Diego</em>
-  </h2>
+  <div class="co2-interactive">
 
-  <p>
-    Reducing greenhouse gas emissions today can limit the warming we experience tomorrow.
-  </p>
+    <!-- LEFT: GUESSING GAME -->
+    <div class="co2-question">
+      <p class="co2-eyebrow">ONE SMALL CHANGE</p>
 
+      <h3>Get outside.<br>Make a difference.</h3>
 
-  <h3>What can you do?</h3>
-
-  <div class="action-grid">
-
-    <div class="action-card">
-      <h4>As an individual</h4>
-      <img src="images/recycling.webp" alt="Recycling bins in a residential neighborhood">
       <p>
-        Use less energy, choose lower-emissions transportation, and reduce waste.
+        What if <strong>100,000 San Diegans</strong>
+        walked or biked instead of driving just
+        <strong>2 miles each month</strong>?
       </p>
 
-      <a href="https://scied.ucar.edu/learning-zone/climate-solutions/reduce-greenhouse-gases"
-        target="_blank" rel="noopener noreferrer">
-        Explore climate solutions from UCAR
-      </a>
+      <p class="co2-prompt">
+        How many metric tons of CO₂ could be
+        avoided in one year?
+      </p>
+
+      <form id="co2-guess-form">
+        <label for="co2-guess">YOUR ESTIMATE</label>
+
+        <div class="co2-input-row">
+          <input
+            id="co2-guess"
+            type="number"
+            min="0"
+            step="any"
+            placeholder="Enter a number"
+            required
+          >
+          <span>metric tons</span>
+        </div>
+
+        <button id="co2-reveal" type="submit">
+          Reveal the impact
+        </button>
+      </form>
+
+      <div id="co2-result" hidden aria-live="polite">
+        <p class="co2-result-label">
+          ESTIMATED ANNUAL CO₂ AVOIDED
+        </p>
+
+        <div class="co2-result-number">
+          <strong id="co2-total">0</strong>
+          <span>metric tons</span>
+        </div>
+
+        <p id="co2-feedback"></p>
+
+        <p class="co2-equivalent">
+          That's approximately the annual CO₂ emissions
+          of <strong>209 gasoline-powered cars</strong>.
+        </p>
+
+        <button id="co2-try-again" type="button">
+          Try another guess
+        </button>
+      </div>
     </div>
 
-    <div class="action-card">
-      <h4>As an organization</h4>
-      <img src="images/solarpanels.jpg" alt="Solar panels on a commercial building roof">
-      <p>
-        Invest in clean energy, improve efficiency,
-        and reduce greenhouse gas emissions.
+    <!-- RIGHT: CO2 EMISSIONS VISUALIZATION -->
+    <div class="co2-visual">
+      <p class="co2-visual-label">
+        12 MONTHS OF AVOIDED EMISSIONS
       </p>
 
-      <a href="https://www.epa.gov/climateleadership/ghg-reduction-programs-strategies"
-        target="_blank" rel="noopener noreferrer">
-        Explore EPA reduction strategies
-      </a>
+      <div
+        id="co2-month-grid"
+        aria-label="Twelve monthly CO2 emission symbols">
+      </div>
+
+      <p class="co2-visual-caption">
+        Each cloud represents 80 metric tons of CO₂.
+      </p>
+
+      <p id="co2-visual-progress">
+        Make a guess to see the impact.
+      </p>
     </div>
 
   </div>
+
+  <p class="co2-source">
+    Illustrative estimate: 100,000 people ×
+    2 miles/month × 12 months × 0.4 kg CO₂/mile
+    = 960 metric tons CO₂.
+    Assumes gasoline-car trips are replaced by
+    walking or biking.
+    <a
+      href="https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle"
+      target="_blank"
+      rel="noopener noreferrer">
+      Source: U.S. EPA
+    </a>
+  </p>
+
   <p class="closing-statement">
-  Our neighborhoods. Our choices. Our future.
-</p>
+    Our neighborhoods. Our choices. Our future.
+  </p>
 
 </section>
 
@@ -957,6 +1023,7 @@
 
 <script type="module" src="trajectory-chart.js"></script>
 <script type="module" src="regional-chart.js"></script>
+<script type="module" src="co2-quiz.js"></script>
 
 </body>
 
