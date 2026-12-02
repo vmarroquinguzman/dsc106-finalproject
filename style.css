@@ -4212,3 +4212,17 @@ html {
   .trajectory-sticky { justify-content: flex-start; }
   #trajectory-chart svg { max-height: 36svh; }
 }
+
+/* Prevent the CO2 estimate input from cutting off its placeholder */
+#co2-guess {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 260px;
+    min-width: 0;
+    padding: 13px 15px;
+    font-size: 20px;
+}
+
+#co2-guess::placeholder {
+    font-size: 16px;
+}
