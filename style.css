@@ -4238,16 +4238,17 @@ html {
    CALL TO ACTION — LOCAL CLIMATE ACTION
 ========================================= */
 
-#climate-conclusion .climate-action {
+.climate-action {
   max-width: 1200px;
-  margin: 100px auto 0;
-  padding: 70px 0 40px;
+  color: var(--sand);
+  margin: 40px auto 0;
+  padding: 50px 24px 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 /* Section introduction */
 
-#climate-conclusion .climate-action .story-label {
+.climate-action .story-label {
   color: var(--sunshine);
   text-align: left;
   max-width: none;
@@ -4256,7 +4257,7 @@ html {
   letter-spacing: 0.18em;
 }
 
-#climate-conclusion .climate-action > h2 {
+.climate-action > h2 {
   font-family: var(--font-heading);
   font-size: clamp(2.8rem, 6vw, 5rem);
   font-weight: 600;
@@ -4266,14 +4267,14 @@ html {
   margin: 0 auto 20px;
 }
 
-#climate-conclusion .climate-action-intro {
+.climate-action .climate-action-intro {
   font-family: var(--font-body);
   font-size: 1.05rem;
   line-height: 1.7;
-  color: #c5d3df;
+  color: var(--sand);
   text-align: center;
   max-width: 650px;
-  margin: 0 auto 60px;
+  margin: 0 auto 36px;
 }
 
 /* =========================================
@@ -4315,7 +4316,7 @@ html {
   margin-bottom: 20px;
 }
 
-#climate-conclusion .local-action-card .local-action-label {
+.climate-action .local-action-card .local-action-label {
   color: var(--sunshine);
   font-family: var(--font-body);
   font-size: 0.7rem;
@@ -4324,7 +4325,7 @@ html {
   margin: 0 0 12px;
 }
 
-#climate-conclusion .local-action-card h3 {
+.climate-action .local-action-card h3 {
   font-family: var(--font-heading);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 500;
@@ -4334,11 +4335,11 @@ html {
   margin: 0 0 15px;
 }
 
-#climate-conclusion .local-action-card p {
+.climate-action .local-action-card p {
   font-family: var(--font-body);
   font-size: 0.95rem;
   line-height: 1.7;
-  color: #c5d3df;
+  color: var(--sand);
   text-align: left;
   margin: 0 0 25px;
 }
@@ -4371,27 +4372,28 @@ html {
 ========================================= */
 
 .final-slogan-section {
-  min-height: 65svh;
+  color: var(--sand);
+  min-height: auto;
 
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 
-  padding: 100px 20px;
+  padding: 65px 20px 45px;
   text-align: center;
 }
 
-#climate-conclusion #final-slogan {
+.final-slogan-section #final-slogan {
   font-family: var(--font-heading);
-  font-size: clamp(3rem, 8vw, 8rem);
+  font-size: clamp(2rem, 5.5vw, 5rem);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.15;
 
   color: var(--sand);
   max-width: 1300px;
-  margin: 0 auto 30px;
+  margin: 0 auto 12px;
 }
 
 /* Match the word YOUR on the title screen */
@@ -4418,18 +4420,18 @@ html {
 
 #final-slogan.is-ready .slogan-letter {
   opacity: 0;
-  transform: translateY(12px);
+  transform: none;
 }
 
 #final-slogan.is-ready.is-visible .slogan-letter {
-  animation: sloganLetterReveal 0.65s ease forwards;
-  animation-delay: calc(var(--letter-index) * 65ms);
+  animation: sloganLetterReveal 0.1s steps(1, end) forwards;
+  animation-delay: calc(var(--letter-index) * 110ms);
 }
 
 @keyframes sloganLetterReveal {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: none;
   }
 
   to {
@@ -4438,11 +4440,11 @@ html {
   }
 }
 
-#climate-conclusion .final-slogan-section > p {
+.final-slogan-section > p {
   font-family: var(--font-body);
   font-size: 0.95rem;
   letter-spacing: 0.08em;
-  color: #aab9c4;
+  color: var(--sand);
   text-align: center;
   margin: 0;
 }
@@ -4461,8 +4463,8 @@ html {
   }
 
   .final-slogan-section {
-    min-height: 50svh;
-    padding: 70px 15px;
+    min-height: auto;
+    padding: 40px 15px 30px;
   }
 
 }

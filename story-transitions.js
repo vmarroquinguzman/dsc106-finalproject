@@ -157,3 +157,96 @@ if (journey && !reducedMotion) {
 
   }
 }
+// =========================================
+// FINAL SLOGAN — LETTER BY LETTER
+// =========================================
+
+const finalSlogan = document.querySelector('#final-slogan');
+
+if (
+  finalSlogan &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+  'IntersectionObserver' in window
+) {
+
+  let letterIndex = 0;
+
+  const sloganWords = [
+    { text: 'You', italic: true },
+    { text: 'make', italic: false },
+    { text: 'a', italic: false },
+    { text: 'difference.', italic: false }
+  ];
+
+  finalSlogan.textContent = '';
+
+  sloganWords.forEach((word, wordIndex) => {
+
+    const wordElement = document.createElement(
+      word.italic ? 'em' : 'span'
+    );
+
+    wordElement.classList.add('slogan-word');
+
+    wordElement.setAttribute('aria-hidden', 'true');
+
+    Array.from(word.text).forEach(letter => {
+
+      const letterElement = document.createElement('span');
+
+      letterElement.classList.add('slogan-letter');
+
+      letterElement.textContent = letter;
+
+      letterElement.style.setProperty(
+        '--letter-index',
+        letterIndex
+      );
+
+      wordElement.appendChild(letterElement);
+
+      letterIndex++;
+
+    });
+
+    finalSlogan.appendChild(wordElement);
+
+    if (wordIndex < sloganWords.length - 1) {
+
+      finalSlogan.appendChild(
+        document.createTextNode(' ')
+      );
+
+    }
+
+  });
+
+  finalSlogan.classList.add('is-ready');
+
+  const sloganObserver = new IntersectionObserver(
+
+    (entries, observer) => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          finalSlogan.classList.add('is-visible');
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+
+    {
+      threshold: 0.35
+    }
+
+  );
+
+  sloganObserver.observe(finalSlogan);
+
+}
