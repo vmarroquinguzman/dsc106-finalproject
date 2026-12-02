@@ -464,7 +464,15 @@
             Select Year
           </label>
 
-          <select id="before-year"></select>
+          <input
+            id="before-year"
+            type="number"
+            min="2015"
+            max="2100"
+            step="1"
+            value="2020"
+            inputmode="numeric"
+          >
 
           <label for="before-scenario">
             Emissions Scenario
@@ -495,7 +503,15 @@
             Select Year
           </label>
 
-          <select id="after-year"></select>
+          <input
+            id="after-year"
+            type="number"
+            min="2015"
+            max="2100"
+            step="1"
+            value="2090"
+            inputmode="numeric"
+          >
 
           <label for="after-scenario">
             Emissions Scenario
@@ -513,20 +529,7 @@
 
         </div>
       </div>
-
-
-      <!-- Month Selector -->
-
-      <label for="month">
-        Select Month
-      </label>
-
-      <select id="month">
-        <option value="6">June</option>
-        <option value="7" selected>July</option>
-        <option value="8">August</option>
-        <option value="9">September</option>
-      </select>
+  
 
     </div>
 
@@ -541,6 +544,18 @@
       <button id="map-reset-view" type="button">
         <span aria-hidden="true">↺ </span>Reset View
       </button>
+
+      <div class="map-month-control">
+        <label for="month">SUMMER MONTH</label>
+
+        <select id="month">
+          <option value="6">June</option>
+          <option value="7" selected>July</option>
+          <option value="8">August</option>
+          <option value="9">September</option>
+        </select>
+      </div>
+
 
       <!-- Map Labels -->
 
@@ -664,14 +679,21 @@
         <span>85°F</span>
         <span>95°F</span>
         <span>105°F</span>
+        <span>115°F</span>
       </div>
 
       <p>
-        Green represents cooler temperatures,
-        while red represents hotter temperatures.
-      </p>
+      Blue represents cooler temperatures;
+      orange and red represent hotter temperatures.
+    </p>
 
     </div>
+
+    <p class="map-coverage-note">
+      Some coastal areas are uncolored because temperature
+      data is unavailable for those climate-model grid cells.
+      Uncolored areas do not indicate zero warming.
+    </p>
 
 
     <!-- MAP DESCRIPTION -->
