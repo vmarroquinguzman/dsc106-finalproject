@@ -1,13 +1,20 @@
+/* Sunny San Diego — consolidated stylesheet.
+   Existing cascade order and responsive/animation rules retained. */
+
+:root {
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", sans-serif;
+  --sand: #FFF9EF;
+  --ocean: #173B4A;
+  --sunshine: #F5BE49;
+  --orange: #E78539;
+  --red: #B83E32;
+  --text-main: #25343B;
+  --text-muted: #626B70;
+}
 
 * {
   box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #faf8f4;
-  color: #252525;
 }
 
 .hero {
@@ -57,8 +64,7 @@ section {
   margin-bottom: 25px;
 }
 
-.controls input,
-.controls select {
+.controls input, .controls select {
   width: 100%;
 }
 
@@ -73,10 +79,6 @@ section {
   color: #555;
   font-size: 0.9rem;
   margin-top: 15px;
-}
-.temperature-legend p {
-  font-size: 12px;
-  color: #666;
 }
 
 .temperature-legend {
@@ -114,7 +116,6 @@ section {
   color: #666;
 }
 
-/* Container holding both maps */
 #comparison-container {
   position: relative;
   width: 100%;
@@ -123,9 +124,7 @@ section {
   overflow: hidden;
 }
 
-/* Both maps must fill the container */
-#before,
-#after {
+#before, #after {
   position: absolute;
   top: 0;
   left: 0;
@@ -133,15 +132,10 @@ section {
   height: 100%;
 }
 
-
-/* Labels on each side */
 .map-label {
   position: absolute;
   top: 15px;
   z-index: 5;
-  padding: 8px 15px;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 6px;
   font-size: 14px;
   font-weight: bold;
   pointer-events: none;
@@ -155,7 +149,6 @@ section {
   right: 15px;
 }
 
-/* Make the comparison handle more visible */
 .compare-swiper-vertical {
   width: 3px;
   background-color: white;
@@ -163,13 +156,6 @@ section {
 
 .mapboxgl-compare .compare-swiper {
   background-color: #213c4a;
-}
-
-.year-comparison {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-  margin-bottom: 20px;
 }
 
 .year-control {
@@ -191,7 +177,6 @@ section {
   }
 }
 
-/* ZIP-code search */
 .zip-search {
   margin-top: 25px;
   margin-bottom: 25px;
@@ -199,7 +184,6 @@ section {
 
 .zip-search label {
   display: block;
-  font-weight: bold;
   margin-bottom: 10px;
 }
 
@@ -219,27 +203,18 @@ section {
   flex: 1;
   min-width: 0;
   padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
   font-size: 15px;
 }
 
 .zip-search-row button {
   padding: 12px 18px;
-  background: #213c4a;
-  color: white;
   border: none;
   border-radius: 6px;
   cursor: pointer;
 }
 
-.zip-search-row button:hover {
-  background: #345c6e;
-}
-
 #zip-message {
   font-size: 13px;
-  color: #555;
 }
 
 @media (max-width: 600px) {
@@ -290,21 +265,15 @@ section {
   font-size: 11px;
 }
 
-/* Override default Mapbox popup styling */
 .mapboxgl-popup-content {
   border-radius: 10px;
   padding: 12px 15px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 
-
 /* =========================================
    SCROLL-BASED INTRODUCTION
 ========================================= */
-
-html {
-  scroll-behavior: smooth;
-}
 
 .story-intro {
   margin: 0 0 90px;
@@ -332,8 +301,7 @@ html {
   margin: 0 0 18px;
 }
 
-.story-copy h2,
-.story-cta h2 {
+.story-copy h2, .story-cta h2 {
   font-size: clamp(2rem, 4vw, 3.4rem);
   line-height: 1.14;
   letter-spacing: -0.035em;
@@ -341,8 +309,7 @@ html {
   color: #213c4a;
 }
 
-.story-copy > p:not(.story-kicker):not(.story-source),
-.story-cta > p:not(.story-kicker):not(.story-caveat) {
+.story-copy > p:not(.story-kicker):not(.story-source), .story-cta > p:not(.story-kicker):not(.story-caveat) {
   font-size: 1.04rem;
   line-height: 1.78;
   color: #424d52;
@@ -355,8 +322,7 @@ html {
   margin-top: 22px;
 }
 
-.story-source a,
-.story-stat-copy a {
+.story-source a, .story-stat-copy a {
   color: #9c432c;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -391,8 +357,7 @@ html {
   animation: planet-float 6s ease-in-out infinite alternate;
 }
 
-.planet-lat,
-.planet-long {
+.planet-lat, .planet-long {
   position: absolute;
   border: 1px solid rgba(230, 247, 237, 0.26);
   pointer-events: none;
@@ -405,8 +370,13 @@ html {
   border-radius: 50%;
 }
 
-.planet-lat-1 { top: 17%; }
-.planet-lat-2 { top: 50%; }
+.planet-lat-1 {
+  top: 17%;
+}
+
+.planet-lat-2 {
+  top: 50%;
+}
 
 .planet-long {
   width: 35%;
@@ -415,8 +385,13 @@ html {
   border-radius: 50%;
 }
 
-.planet-long-1 { left: 19%; }
-.planet-long-2 { right: 19%; }
+.planet-long-1 {
+  left: 19%;
+}
+
+.planet-long-2 {
+  right: 19%;
+}
 
 .planet-caption {
   position: absolute;
@@ -536,8 +511,7 @@ html {
   cursor: pointer;
 }
 
-.story-primary-button:hover,
-.story-primary-button:focus-visible {
+.story-primary-button:hover, .story-primary-button:focus-visible {
   background: #355e70;
 }
 
@@ -548,7 +522,6 @@ html {
   margin-top: 8px;
 }
 
-/* Reveal only after JS has initialized, so content remains visible without JS. */
 .js-reveal [data-reveal] {
   opacity: 0;
   transform: translateY(28px);
@@ -607,20 +580,12 @@ html {
   }
 }
 
-
-/* SCROLL-DRIVEN GLOBE */
-
 #globe-story {
-  height: 350vh;
   margin: 0;
-  background: #0c1c2c;
   color: white;
 }
 
 .globe-sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
   display: grid;
   grid-template-columns: 40% 60%;
   align-items: center;
@@ -634,10 +599,6 @@ html {
 }
 
 .story-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
   color: #c77a55;
 }
 
@@ -652,13 +613,7 @@ html {
   max-width: 480px;
 }
 
-#globe-era {
-  margin-top: 30px;
-  color: #f1bc88;
-}
-
 #globe-status {
-  font-size: 12px;
   color: #b9c9d9;
 }
 
@@ -742,14 +697,6 @@ html {
   line-height: 1.8;
 }
 
-#san-diego-story {
-  background: #f6e9dc;
-}
-
-#zip-story {
-  background: #faf8f4;
-}
-
 .story-note {
   font-size: 13px !important;
   color: #666;
@@ -782,8 +729,6 @@ html {
   }
 }
 
-/* PROTOTYPE WRITEUP */
-
 .prototype-writeup {
   max-width: 900px;
   margin: 100px auto 60px;
@@ -815,9 +760,6 @@ html {
     margin: 60px 10px;
   }
 }
-
-
-/* SAN DIEGO HEAT STATISTIC */
 
 .heat-stat {
   display: flex;
@@ -852,197 +794,12 @@ html {
   margin-top: 35px;
 }
 
-.heat-source a {
-  color: inherit;
-}
-
 @media (max-width: 600px) {
   .heat-stat {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
   }
-}
-
-/* =========================================
-   HOMEPAGE - GITHUB OVERVIEW
-========================================= */
-
-#github-overview {
-  margin-block: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgb(128 128 128 / 25%);
-}
-
-.github-description {
-  color: #888;
-  font-size: 0.95rem;
-}
-
-#github-overview h3 {
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-}
-
-/* Dashboard filters */
-
-.github-filters {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-block: 2rem 0.5rem;
-}
-
-.github-filters label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-}
-
-.github-filters select {
-  width: 100%;
-  padding: 0.65rem;
-  border: 1px solid #888;
-  border-radius: 6px;
-  background: canvas;
-  color: canvastext;
-}
-
-#github-data-status {
-  font-size: 0.8rem;
-  color: #888;
-}
-
-/* Activity cards */
-
-#github-activity-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-block: 1.5rem;
-}
-
-.github-stat-card {
-  padding: 1rem;
-  border: 1px solid rgb(128 128 128 / 30%);
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.github-stat-card span {
-  color: #888;
-  font-size: 0.85rem;
-}
-
-.github-stat-card strong {
-  font-size: 2rem;
-  font-weight: 600;
-  color: var(--color-accent);
-}
-
-.github-stat-card small {
-  color: #888;
-  font-size: 0.75rem;
-}
-
-/* Repository chart */
-
-.repository-row {
-  margin-bottom: 1rem;
-}
-
-.repository-label {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.9rem;
-  margin-bottom: 0.4rem;
-}
-
-.repository-label span {
-  overflow-wrap: anywhere;
-}
-
-.repository-label strong {
-  white-space: nowrap;
-}
-
-.repository-track {
-  height: 14px;
-  border-radius: 4px;
-  background: rgb(128 128 128 / 10%);
-  overflow: hidden;
-}
-
-.repository-bar {
-  height: 100%;
-  background: var(--color-accent);
-  border-radius: 4px;
-}
-
-/* Coding heatmap */
-
-#github-heatmap {
-  width: 100%;
-  margin-top: 1.5rem;
-}
-
-#github-heatmap rect {
-  cursor: pointer;
-  transition: stroke 150ms;
-}
-
-#github-heatmap text {
-  font-family: inherit;
-  font-size: 11px;
-}
-
-#github-heatmap-legend {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  font-size: 0.8rem;
-  color: #888;
-}
-
-.github-heatmap-swatch {
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-}
-
-#github-heatmap-info {
-  padding: 0.8rem 1rem;
-  border-left: 3px solid var(--color-accent);
-  background: color-mix(
-    in oklch,
-    var(--color-accent),
-    canvas 92%
-  );
-  border-radius: 4px;
-  font-size: 0.9rem;
-}
-
-/* Responsive layout */
-
-@media (max-width: 550px) {
-  .github-filters {
-    grid-template-columns: 1fr;
-  }
-
-  #github-activity-stats {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Opening section */
-#globe-story {
-  margin-top: 0;
 }
 
 .globe-copy h1 {
@@ -1068,7 +825,6 @@ html {
 }
 
 .scroll-arrow {
-  font-size: 28px;
   animation: scrollBounce 1.8s infinite;
 }
 
@@ -1088,24 +844,12 @@ html {
   }
 }
 
-.project-footer {
-  background: #101b27;
-  color: #ffffff;
-  text-align: center;
-  padding: 45px 20px;
-}
-
-.project-footer h3 {
-  font-size: 20px;
-  margin-bottom: 15px;
-}
-
 .project-footer p {
   font-size: 14px;
   opacity: 0.75;
   margin: 8px 0;
 }
-/* Full-width globe opening section */
+
 #globe-story {
   width: 100vw;
   max-width: none;
@@ -1115,16 +859,15 @@ html {
   background: #0d1d2c;
 }
 
-/* Remove the white space above the globe */
 main {
   padding-top: 0;
 }
 
-/* Prevent unwanted horizontal scrolling */
 body {
   margin: 0;
   overflow-x: clip;
 }
+
 .globe-sticky {
   width: 100%;
   min-height: 100vh;
@@ -1140,14 +883,12 @@ body {
   height: 500vh;
 }
 
-/* Keep the visualization on screen */
 .globe-sticky {
   position: sticky;
   top: 0;
   height: 100vh;
 }
 
-/* Invisible track used by Scrollama */
 .globe-scroll-track {
   position: absolute;
   top: 50vh;
@@ -1157,21 +898,16 @@ body {
   pointer-events: none;
 }
 
-/* Narrative text transitions */
-#globe-heading,
-#globe-narrative {
-  transition:
-    opacity 0.3s ease,
+#globe-heading, #globe-narrative {
+  transition: opacity 0.3s ease,
     transform 0.3s ease;
 }
 
-.globe-copy.is-changing #globe-heading,
-.globe-copy.is-changing #globe-narrative {
+.globe-copy.is-changing #globe-heading, .globe-copy.is-changing #globe-narrative {
   opacity: 0;
   transform: translateY(10px);
 }
 
-/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   #globe-heading,
   #globe-narrative,
@@ -1179,7 +915,6 @@ body {
     transition: none;
   }
 }
-
 
 /* ========================================
    CHAPTER TRANSITION — RISING HEAT
@@ -1193,15 +928,12 @@ body {
   position: relative;
   width: 100vw;
   max-width: none;
-
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
   margin-top: 0;
   margin-bottom: 0;
-
   height: 180vh;
   background: #0d1d2c;
-
   --heat-progress: 0;
   --heat-text-opacity: 0;
   --heat-text-offset: 30px;
@@ -1213,22 +945,16 @@ body {
   top: 0;
   height: 100vh;
   overflow: hidden;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
   background: #0d1d2c;
 }
-
-/* Animated warm glow */
 
 .heat-glow {
   position: absolute;
   inset: 0;
-
-  background:
-    radial-gradient(
+  background: radial-gradient(
       ellipse at 50% 110%,
       #ffb347 0%,
       #ed632b 25%,
@@ -1240,12 +966,9 @@ body {
       #0d1d2c,
       #481c23
     );
-
   opacity: var(--heat-progress);
   pointer-events: none;
 }
-
-/* Fade into the next chapter */
 
 .heat-sticky::after {
   content: "";
@@ -1257,18 +980,13 @@ body {
   z-index: 4;
 }
 
-/* Transition text */
-
 .heat-transition-copy {
   position: relative;
   z-index: 3;
-
   max-width: 900px;
   padding: 30px;
-
   color: white;
   text-align: center;
-
   opacity: var(--heat-text-opacity);
   transform: translateY(var(--heat-text-offset));
 }
@@ -1295,35 +1013,8 @@ body {
   color: #ffe1c4;
 }
 
-/* Floating fire embers */
-
 #embers {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: var(--heat-progress);
   z-index: 2;
-}
-
-.ember {
-  position: absolute;
-  bottom: -20px;
-
-  width: var(--size);
-  height: var(--size);
-
-  background: #ffbb66;
-  border-radius: 50%;
-
-  box-shadow:
-    0 0 8px #ff8c42,
-    0 0 18px #ff5722;
-
-  animation: riseEmber
-    var(--duration)
-    var(--delay)
-    linear infinite;
 }
 
 @keyframes riseEmber {
@@ -1347,8 +1038,6 @@ body {
   }
 }
 
-/* Scrollama progress track */
-
 .heat-scroll-track {
   position: absolute;
   top: 50vh;
@@ -1358,13 +1047,9 @@ body {
   pointer-events: none;
 }
 
-/* Remove gap before Chapter 2 */
-
 #heat-transition + #san-diego-story {
   margin-top: 0;
 }
-
-/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   .ember {
@@ -1396,6 +1081,7 @@ body {
     opacity: 0;
   }
 }
+
 /* ========================================
    FIRE TRANSITION
 ======================================== */
@@ -1408,10 +1094,8 @@ body {
   margin-right: calc(50% - 50vw);
   margin-top: 0;
   margin-bottom: 0;
-
   height: 180vh;
   background: #0d1d2c;
-
   --fire-progress: 0;
   --fire-fade: 0;
 }
@@ -1424,26 +1108,21 @@ body {
   background: #0d1d2c;
 }
 
-/* dark-to-warm background */
 .fire-background {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(to bottom, #071421 0%, #0d1d2c 35%, #2a1317 70%, #4a1b17 100%);
+  background: linear-gradient(to bottom, #071421 0%, #0d1d2c 35%, #2a1317 70%, #4a1b17 100%);
   opacity: 1;
 }
 
-/* warm glow that grows as you scroll */
 .fire-glow {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 110%, rgba(255, 191, 94, 0.95) 0%, rgba(255, 128, 40, 0.8) 25%, rgba(196, 50, 25, 0.65) 45%, rgba(0, 0, 0, 0) 75%);
+  background: radial-gradient(ellipse at 50% 110%, rgba(255, 191, 94, 0.95) 0%, rgba(255, 128, 40, 0.8) 25%, rgba(196, 50, 25, 0.65) 45%, rgba(0, 0, 0, 0) 75%);
   opacity: calc(var(--fire-progress) * 1.1);
   pointer-events: none;
 }
 
-/* flames */
 .flame {
   position: absolute;
   bottom: -8vh;
@@ -1522,7 +1201,6 @@ body {
   }
 }
 
-/* embers */
 #embers {
   position: absolute;
   inset: 0;
@@ -1538,8 +1216,7 @@ body {
   height: var(--size);
   background: #ffcc73;
   border-radius: 50%;
-  box-shadow:
-    0 0 8px #ff8c42,
+  box-shadow: 0 0 8px #ff8c42,
     0 0 16px #ff5722;
   animation: emberRise var(--duration) var(--delay) linear infinite;
 }
@@ -1561,7 +1238,6 @@ body {
   }
 }
 
-/* fade into chapter 2 background */
 .fire-sticky::after {
   content: "";
   position: absolute;
@@ -1571,7 +1247,6 @@ body {
   pointer-events: none;
 }
 
-/* scroll track */
 .fire-scroll-track {
   position: absolute;
   top: 50vh;
@@ -1581,12 +1256,10 @@ body {
   pointer-events: none;
 }
 
-/* no gap before chapter 2 */
 #fire-transition + #san-diego-story {
   margin-top: 0;
 }
 
-/* accessibility */
 @media (prefers-reduced-motion: reduce) {
   #fire-transition {
     height: 120vh;
@@ -1608,8 +1281,6 @@ body {
 
 #san-diego-story {
   max-width: none;
-  margin-top: 0;
-  padding: 80px 0;
 }
 
 .local-intro {
@@ -1622,17 +1293,13 @@ body {
   font-size: clamp(2.5rem, 5vw, 4.5rem);
   line-height: 1.1;
   letter-spacing: -0.04em;
-  color: #213c4a;
   margin: 20px 0;
 }
 
 .local-intro > p:not(.story-label) {
   font-size: 1.2rem;
   line-height: 1.8;
-  color: #555;
 }
-
-/* Scrollytelling layout */
 
 .local-scrolly {
   display: grid;
@@ -1641,22 +1308,18 @@ body {
   align-items: start;
 }
 
-/* Sticky photograph */
-
 .local-visual {
   position: sticky;
   top: 12vh;
   height: 76vh;
   border-radius: 16px;
   overflow: hidden;
-  background: #213c4a;
 }
 
 .local-visual img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-
   transition: opacity 0.35s ease;
 }
 
@@ -1669,40 +1332,26 @@ body {
   bottom: 0;
   left: 0;
   right: 0;
-
   padding: 35px 25px 25px;
-
   background: linear-gradient(
     transparent,
     rgba(0, 0, 0, 0.75)
   );
-
-  color: white;
   font-size: 18px;
   font-weight: 600;
 }
 
-/* Storytelling text */
-
 .local-step {
   min-height: 80vh;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
-
-  opacity: 0.3;
   transition: opacity 0.4s ease;
-}
-
-.local-step.is-active {
-  opacity: 1;
 }
 
 .local-step h3 {
   font-size: clamp(2rem, 3vw, 3rem);
   line-height: 1.15;
-  color: #213c4a;
   margin: 0 0 25px;
   letter-spacing: -0.03em;
 }
@@ -1710,13 +1359,11 @@ body {
 .local-step p {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: #555;
 }
 
 .local-stat {
   font-size: clamp(5rem, 10vw, 8rem);
   font-weight: 700;
-  color: #d65a38;
   line-height: 1;
   margin: 10px 0;
 }
@@ -1724,8 +1371,6 @@ body {
 .local-step .heat-source {
   font-size: 0.8rem;
 }
-
-/* Mobile layout */
 
 @media (max-width: 800px) {
 
@@ -1750,8 +1395,6 @@ body {
   }
 
 }
-
-/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -1779,55 +1422,41 @@ main {
   background: #0d1d2c;
 }
 
-#san-diego-story {
-  background: #0d1d2c;
-  color: #f1f5f9;
-}
-
-/* Chapter label */
 .local-intro .story-label {
   color: #ff8c42;
   letter-spacing: 3px;
 }
 
-/* Main chapter heading */
 .local-intro h2 {
   color: #f1f5f9;
 }
 
-/* Introductory paragraph */
 .local-intro > p:not(.story-label) {
   color: #b8c7d5;
 }
 
-/* Scrollama headings */
 .local-step h3 {
   color: #f1f5f9;
 }
 
-/* Scrollama paragraphs */
 .local-step p {
   color: #b8c7d5;
 }
 
-/* Large temperature statistic */
 .local-stat {
   color: #ff8c42;
 }
 
-/* Photograph container */
 .local-visual {
   background: #162838;
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
 }
 
-/* Photograph caption */
 #local-image-caption {
   color: #f1f5f9;
 }
 
-/* Data source */
 .local-step .heat-source {
   color: #91a5b7;
 }
@@ -1836,7 +1465,6 @@ main {
   color: #ffb477;
 }
 
-/* Inactive and active scroll steps */
 .local-step {
   opacity: 0.4;
 }
@@ -1855,33 +1483,24 @@ main {
    DARK THEME — CLIMATE EXPLORER
 ===================================== */
 
-#zip-story,
-.explorer {
+#zip-story, .explorer {
   background: #0d1d2c;
   color: #f1f5f9;
 }
 
-#zip-story h2,
-.explorer h2,
-.explorer h3 {
+#zip-story h2, .explorer h2, .explorer h3 {
   color: #f1f5f9;
 }
 
-#zip-story p,
-.explorer p,
-#map-description,
-.data-source {
+#zip-story p, .explorer p, #map-description, .data-source {
   color: #b8c7d5;
 }
 
-/* Interactive controls */
 .controls label {
   color: #f1f5f9;
 }
 
-.controls select,
-.controls input[type="text"],
-#zip-input {
+.controls select, .controls input[type="text"], #zip-input {
   background: #162838;
   color: #f1f5f9;
   border: 1px solid #405567;
@@ -1893,7 +1512,6 @@ main {
   color: #91a5b7;
 }
 
-/* Search buttons */
 .zip-search-row button {
   background: #ff8c42;
   color: #0d1d2c;
@@ -1904,7 +1522,6 @@ main {
   background: #ffab73;
 }
 
-/* Temperature legend */
 .temperature-legend h3 {
   color: #f1f5f9;
 }
@@ -1917,9 +1534,7 @@ main {
   color: #ffb477;
 }
 
-/* Footer */
 .project-footer {
-  background: #091521;
   border-top: 1px solid #263b4d;
 }
 
@@ -1964,8 +1579,6 @@ main {
   grid-template-columns: 1fr 1fr 1.5fr;
   gap: 20px;
 }
-
-/* EMPHASIZE THE TEMPERATURE DIFFERENCE */
 
 .summary-card:last-child {
   background: #213c4a;
@@ -2053,7 +1666,6 @@ main {
   display: flex;
   flex-direction: column;
   gap: 12px;
-
   background: #162838;
   border: 1px solid #30485b;
   border-radius: 14px;
@@ -2076,13 +1688,10 @@ main {
 .comparison-control-panel select {
   width: 100%;
   padding: 12px;
-
   background: #0d1d2c;
   color: #f1f5f9;
-
   border: 1px solid #405567;
   border-radius: 8px;
-
   font-size: 15px;
   cursor: pointer;
 }
@@ -2090,8 +1699,6 @@ main {
 .comparison-control-panel select:focus {
   outline: 2px solid #ff8c42;
 }
-
-/* Map labels */
 
 .map-label {
   background: rgba(13, 29, 44, 0.92);
@@ -2148,28 +1755,23 @@ main {
   z-index: 5;
 }
 
-/* Keep labels from interfering with map controls */
 #comparison-container .map-label {
   pointer-events: none;
 }
 
-/* Reset view button */
 #map-reset-view {
   position: absolute;
   top: 20px;
   left: 20px;
   z-index: 10;
-
   background: #1c3040;
   color: #ffffff;
   border: 1px solid #496173;
   border-radius: 8px;
-
   padding: 11px 17px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
   transition: background 0.2s ease;
 }
@@ -2183,7 +1785,6 @@ main {
   outline-offset: 3px;
 }
 
-/* Mobile adjustments */
 @media (max-width: 700px) {
   #comparison-container .before-label {
     bottom: 35px;
@@ -2210,18 +1811,6 @@ main {
   }
 }
 
-
-/* EMISSIONS SCENARIO EXPLANATIONS */
-
-.scenario-explanation {
-  margin: 35px 0;
-}
-
-.scenario-explanation h3 {
-  font-size: 22px;
-  margin-bottom: 15px;
-}
-
 .scenario-explanation > p {
   color: #b8c7d5;
   line-height: 1.7;
@@ -2235,29 +1824,15 @@ main {
   margin-top: 25px;
 }
 
-.scenario-card {
-  background: #162838;
-  border: 1px solid #30485b;
-  border-radius: 12px;
-  padding: 25px;
-}
-
 .scenario-type {
-  color: #ffb477;
-  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 2px;
 }
 
 .scenario-card h4 {
-  color: #f1f5f9;
-  font-size: 20px;
   margin: 15px 0;
 }
 
 .scenario-card p {
-  color: #b8c7d5;
-  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -2277,7 +1852,6 @@ main {
   }
 }
 
-
 /* =====================================
    ZIP-CODE TEMPERATURE COMPARISON
 ===================================== */
@@ -2291,8 +1865,6 @@ main {
   color: #f1f5f9;
   margin: 0 0 30px;
 }
-
-/* Two temperature bars */
 
 .temperature-compare-row {
   margin-bottom: 28px;
@@ -2340,8 +1912,6 @@ main {
   background: #ff8c42;
 }
 
-/* Temperature scale */
-
 .temperature-compare-scale {
   display: flex;
   justify-content: space-between;
@@ -2349,8 +1919,6 @@ main {
   font-size: 12px;
   margin-top: -12px;
 }
-
-/* Highlight projected difference */
 
 .temperature-compare-difference {
   margin-top: 35px;
@@ -2391,16 +1959,7 @@ main {
   }
 }
 
-
-/* EXAMPLE ZIP CODES */
-
-.zip-examples {
-  margin-top: 25px;
-}
-
 .zip-examples p {
-  color: #b8c7d5;
-  font-size: 14px;
   margin-bottom: 12px;
 }
 
@@ -2411,18 +1970,10 @@ main {
 }
 
 .zip-example-buttons button {
-  background: #162838;
-  color: #f1f5f9;
-  border: 1px solid #405567;
-  border-radius: 20px;
-  padding: 10px 16px;
-  font-size: 13px;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
 }
 
 .zip-example-buttons button:hover {
-  background: #213c4a;
   border-color: #ff8c42;
 }
 
@@ -2430,7 +1981,6 @@ main {
   outline: 2px solid #ff8c42;
   outline-offset: 3px;
 }
-/* Make ZIP-code search more compact */
 
 #zip-story {
   min-height: auto;
@@ -2443,8 +1993,6 @@ main {
   margin-top: 0;
 }
 
-/* Dynamic temperature annotation */
-
 #temperature-annotation {
   color: #f1f5f9;
   font-size: 16px;
@@ -2452,8 +2000,6 @@ main {
   margin: -10px 0 30px;
   max-width: 850px;
 }
-
-/* Compact temperature takeaway */
 
 .temperature-takeaway {
   display: flex;
@@ -2493,7 +2039,6 @@ main {
   }
 }
 
-/* Scroll cue below Mapbox visualization */
 .map-scroll-cue {
   display: flex;
   flex-direction: column;
@@ -2522,28 +2067,18 @@ main {
   display: none;
 }
 
-
 /* =====================================
    CHAPTER 2: REGIONAL CLIMATE COMPARISON
 ===================================== */
 
 #san-diego-story {
-  padding: 85px 5%;
   min-height: auto;
   margin-bottom: 0;
-  background: #0d1d2c;
 }
 
 .regional-intro {
   text-align: center;
   max-width: 900px;
-  margin: 0 auto 55px;
-}
-
-.regional-intro h2 {
-  font-size: clamp(36px, 5vw, 64px);
-  line-height: 1.1;
-  color: #f1f5f9;
 }
 
 .regional-intro > p:not(.story-label) {
@@ -2551,8 +2086,6 @@ main {
   font-size: 18px;
   line-height: 1.7;
 }
-
-/* Historical statistic */
 
 .regional-heat-stat {
   display: flex;
@@ -2581,18 +2114,13 @@ main {
   margin: 0 0 12px;
 }
 
-.regional-heat-stat a,
-.regional-source a {
+.regional-heat-stat a, .regional-source a {
   color: #ffb477;
   text-underline-offset: 3px;
 }
 
-/* Regional photographs */
-
 .regional-subheading {
   text-align: center;
-  color: #f1f5f9;
-  font-size: clamp(25px, 3vw, 36px);
   margin-bottom: 30px;
 }
 
@@ -2605,10 +2133,7 @@ main {
 }
 
 .regional-card {
-  background: #162838;
   border: 1px solid #30485b;
-  border-radius: 14px;
-  overflow: hidden;
 }
 
 .regional-card img {
@@ -2616,10 +2141,6 @@ main {
   width: 100%;
   height: 240px;
   object-fit: cover;
-}
-
-.regional-card-copy {
-  padding: 22px;
 }
 
 .regional-card h4 {
@@ -2643,18 +2164,9 @@ main {
   color: #91a5b7;
 }
 
-/* Transition to ZIP-code search */
-
 .regional-transition {
   max-width: 800px;
   margin: 90px auto 0;
-  text-align: center;
-}
-
-.regional-transition h3 {
-  font-size: clamp(28px, 4vw, 42px);
-  color: #f1f5f9;
-  line-height: 1.2;
 }
 
 .regional-transition p {
@@ -2662,8 +2174,6 @@ main {
   font-size: 17px;
   line-height: 1.7;
 }
-
-/* Responsive layout */
 
 @media (max-width: 800px) {
   .regional-grid {
@@ -2686,28 +2196,24 @@ main {
   }
 }
 
-
 /* =====================================
    FUTURE TRAJECTORIES AND CONCLUSION
 ===================================== */
 
-#future-trajectories,
-#climate-conclusion {
+#future-trajectories, #climate-conclusion {
   max-width: 1100px;
   margin: 90px auto;
   padding: 30px 20px;
   color: #f1f5f9;
 }
 
-#future-trajectories h2,
-#climate-conclusion h2 {
+#future-trajectories h2, #climate-conclusion h2 {
   font-size: clamp(36px, 5vw, 64px);
   line-height: 1.1;
   margin: 20px 0;
 }
 
-#future-trajectories > p,
-#climate-conclusion > p {
+#future-trajectories > p, #climate-conclusion > p {
   color: #b8c7d5;
   font-size: 18px;
   line-height: 1.7;
@@ -2723,7 +2229,6 @@ main {
 }
 
 .trajectory-chart-panel h3 {
-  font-size: 24px;
   margin-top: 0;
 }
 
@@ -2814,85 +2319,14 @@ main {
   margin-top: 20px;
 }
 
-
 /* =====================================
    CHAPTER 1: FULL-SCREEN TITLE
 ===================================== */
 
 #title-screen {
-  position: relative;
   width: 100vw;
-  min-height: 100vh;
-  min-height: 100svh;
   margin: 0 0 0 calc(50% - 50vw);
-  padding: 70px 7% 60px;
-  overflow: hidden;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background:
-    radial-gradient(
-      ellipse at 75% 85%,
-      rgba(230, 103, 52, 0.18),
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse at 20% 20%,
-      rgba(70, 128, 163, 0.12),
-      transparent 55%
-    ),
-    #081724;
-
-  color: #f1f5f9;
   text-align: center;
-}
-
-.title-content {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 1200px;
-}
-
-#title-screen .story-label {
-  color: #ff9b60;
-  letter-spacing: 0.28em;
-  font-size: 13px;
-  margin-bottom: 28px;
-}
-
-#title-screen h1 {
-  font-size: clamp(42px, 6vw, 88px);
-  line-height: 1.08;
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  margin: 0 0 28px;
-  color: #f1f5f9;
-}
-
-.title-subtitle {
-  max-width: 650px;
-  margin: 0 auto;
-  font-size: clamp(16px, 1.8vw, 21px);
-  line-height: 1.7;
-  color: #b8c7d5;
-}
-
-.title-scroll-link {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin-top: 30px;
-
-  color: #ffb477;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-decoration: none;
 }
 
 .title-scroll-arrow {
@@ -2930,33 +2364,19 @@ main {
     animation: none;
   }
 }
-.title-source {
-  margin-top: 18px;
-  font-size: 12px;
-  color: #91a5b7;
-}
 
 .title-source a {
-  color: #a8bac8;
   text-underline-offset: 3px;
 }
 
 #title-screen {
-  position: relative;
-  min-height: 100vh;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 24px;
 }
 
 .title-content {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1100px;
-  text-align: center;
 }
 
 .title-kicker {
@@ -2966,15 +2386,6 @@ main {
   text-transform: uppercase;
   font-weight: 700;
   color: #f4a261;
-}
-
-#title-screen h1 {
-  font-size: clamp(46px, 7vw, 92px);
-  line-height: 1.06;
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  margin: 0 0 28px;
-  color: #f1f5f9;
 }
 
 .title-subtitle {
@@ -3030,7 +2441,6 @@ main {
   color: rgba(191, 219, 254, 0.7);
 }
 
-/* visual effects */
 .title-visuals {
   position: absolute;
   inset: 0;
@@ -3045,8 +2455,7 @@ main {
   right: 8%;
   bottom: -12%;
   border-radius: 50%;
-  background:
-    radial-gradient(circle,
+  background: radial-gradient(circle,
       rgba(255, 153, 72, 0.28) 0%,
       rgba(255, 140, 66, 0.18) 22%,
       rgba(255, 140, 66, 0.08) 40%,
@@ -3054,7 +2463,6 @@ main {
   filter: blur(24px);
 }
 
-/* floating warm particles */
 .spark {
   position: absolute;
   bottom: -40px;
@@ -3067,7 +2475,6 @@ main {
   animation-iteration-count: infinite, infinite;
 }
 
-/* individual particle positions/sizes/timings */
 .spark:nth-of-type(1) {
   left: 10%;
   width: 5px;
@@ -3075,6 +2482,7 @@ main {
   animation-duration: 11s, 2.8s;
   animation-delay: 0s, 0s;
 }
+
 .spark:nth-of-type(2) {
   left: 22%;
   width: 7px;
@@ -3082,6 +2490,7 @@ main {
   animation-duration: 13s, 2.1s;
   animation-delay: 2s, 0.5s;
 }
+
 .spark:nth-of-type(3) {
   left: 34%;
   width: 4px;
@@ -3089,6 +2498,7 @@ main {
   animation-duration: 9s, 2.4s;
   animation-delay: 1s, 0.3s;
 }
+
 .spark:nth-of-type(4) {
   left: 48%;
   width: 6px;
@@ -3096,6 +2506,7 @@ main {
   animation-duration: 12s, 2.6s;
   animation-delay: 4s, 0.2s;
 }
+
 .spark:nth-of-type(5) {
   left: 61%;
   width: 8px;
@@ -3103,6 +2514,7 @@ main {
   animation-duration: 14s, 3s;
   animation-delay: 3s, 0.9s;
 }
+
 .spark:nth-of-type(6) {
   left: 73%;
   width: 5px;
@@ -3110,6 +2522,7 @@ main {
   animation-duration: 10s, 2.2s;
   animation-delay: 5s, 0.4s;
 }
+
 .spark:nth-of-type(7) {
   left: 82%;
   width: 6px;
@@ -3117,6 +2530,7 @@ main {
   animation-duration: 12s, 2.5s;
   animation-delay: 1.5s, 0.6s;
 }
+
 .spark:nth-of-type(8) {
   left: 90%;
   width: 4px;
@@ -3206,7 +2620,6 @@ main {
   animation-iteration-count: infinite;
 }
 
-/* Gentle upward movement */
 @keyframes sunlightDrift {
   0% {
     transform: translate(0, 0);
@@ -3227,7 +2640,6 @@ main {
   }
 }
 
-/* Very subtle changing sunlight */
 @keyframes sunshinePulse {
   from {
     opacity: 0.6;
@@ -3250,7 +2662,6 @@ main {
   }
 }
 
-
 /* =====================================
    SCROLL-DRIVEN FUTURE TRAJECTORIES
 ===================================== */
@@ -3260,24 +2671,19 @@ main {
   width: 100vw;
   max-width: none;
   height: 240vh;
-
   margin: 0 0 0 calc(50% - 50vw);
   padding: 0;
-
   background: #0d1d2c;
 }
 
 .trajectory-sticky {
   position: sticky;
   top: 0;
-
   height: 100vh;
   height: 100svh;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
-
   max-width: 1140px;
   margin: 0 auto;
   padding: 20px 24px;
@@ -3294,9 +2700,6 @@ main {
 
 .trajectory-intro {
   color: #b8c7d5;
-  font-size: 17px;
-  line-height: 1.6;
-  max-width: 850px;
   margin: 0;
 }
 
@@ -3342,9 +2745,6 @@ main {
     font-size: 15px;
   }
 }
-
-
-/* REGIONAL TEMPERATURE ANIMATION */
 
 #regional-comparison {
   max-width: 1100px;
@@ -3441,19 +2841,18 @@ main {
 }
 
 .regional-scale-note {
-    font-size: 12px;
-    color: #91a5b7;
-    margin: 8px 0;
+  font-size: 12px;
+  color: #91a5b7;
+  margin: 8px 0;
 }
 
-
 .regional-scenario-label {
-    display: inline-block;
-    margin-left: 18px;
-    color: #ffb477;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+  display: inline-block;
+  margin-left: 18px;
+  color: #ffb477;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 @media (max-width: 700px) {
@@ -3463,34 +2862,17 @@ main {
         margin-top: 8px;
     }
 }
+
 /* =========================================
    SUNNY SAN DIEGO — DESIGN SYSTEM
 ========================================= */
-
-:root {
-  --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body: 'Inter', sans-serif;
-
-  --sand: #FFF9EF;
-  --ocean: #173B4A;
-  --sunshine: #F5BE49;
-  --orange: #E78539;
-  --red: #B83E32;
-
-  --text-main: #25343B;
-  --text-muted: #626B70;
-}
-/* General typography */
 
 body {
   font-family: var(--font-body);
   line-height: 1.65;
 }
 
-/* Main headings */
-
-h1,
-h2 {
+h1, h2 {
   font-family: var(--font-heading);
   font-weight: 600;
   line-height: 1.15;
@@ -3501,48 +2883,30 @@ h2 {
   font-size: clamp(2rem, 4vw, 3.25rem);
 }
 
-/* Smaller headings */
-
-h3,
-h4 {
+h3, h4 {
   font-family: var(--font-body);
   font-weight: 600;
   line-height: 1.3;
 }
-
-/* Body text */
 
 p {
   font-family: var(--font-body);
   line-height: 1.65;
 }
 
-/* Interactive controls */
-
-button,
-input,
-select,
-label {
+button, input, select, label {
   font-family: var(--font-body);
 }
 
-/* Visualization typography */
-
-.temperature-tooltip,
-.mapboxgl-popup-content,
-.temperature-legend {
+.temperature-tooltip, .mapboxgl-popup-content, .temperature-legend {
   font-family: var(--font-body);
 }
 
-/* Sources */
-
-.story-source,
-.heat-source {
+.story-source, .heat-source {
   font-size: 0.75rem;
   line-height: 1.5;
   font-weight: 400;
 }
-/* Storytelling chapter labels */
 
 .story-label {
   font-family: var(--font-body);
@@ -3551,13 +2915,13 @@ label {
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
+
 /* =========================================
    CHAPTER 1 — SUNNY SAN DIEGO
 ========================================= */
 
 #title-screen {
-  background:
-    radial-gradient(
+  background: radial-gradient(
       ellipse at 85% 15%,
       rgba(245, 190, 73, 0.22),
       transparent 50%
@@ -3568,7 +2932,6 @@ label {
       transparent 50%
     ),
     var(--ocean);
-
   padding: 70px 24px 90px;
   color: var(--sand);
 }
@@ -3577,8 +2940,6 @@ label {
   max-width: 1200px;
   text-align: center;
 }
-
-/* Small introductory label */
 
 #title-screen .story-label {
   font-family: var(--font-body);
@@ -3589,8 +2950,6 @@ label {
   margin-bottom: 28px;
 }
 
-/* Main title */
-
 #title-screen h1 {
   font-family: var(--font-heading);
   font-size: clamp(3.5rem, 9vw, 8rem);
@@ -3600,8 +2959,6 @@ label {
   color: var(--sand);
   margin: 0 0 24px;
 }
-
-/* Main question */
 
 #title-screen .title-question {
   font-family: var(--font-heading);
@@ -3614,15 +2971,11 @@ label {
   text-wrap: balance;
 }
 
-/* Emphasize YOUR */
-
 .title-question em {
   color: var(--sunshine);
   font-weight: 600;
   font-style: italic;
 }
-
-/* Supporting sentence */
 
 #title-screen .title-subtitle {
   font-family: var(--font-body);
@@ -3632,7 +2985,6 @@ label {
   max-width: 600px;
   margin: 0 auto;
 }
-/* Opening scroll indicator */
 
 #title-screen .title-scroll-link {
   display: inline-flex;
@@ -3640,12 +2992,10 @@ label {
   align-items: center;
   gap: 18px;
   margin-top: 50px;
-
   font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.15em;
-
   color: var(--sand);
   text-decoration: none;
 }
@@ -3654,16 +3004,12 @@ label {
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 58px;
   height: 58px;
-
   border: 1.5px solid var(--sunshine);
   border-radius: 50%;
-
   color: var(--sunshine);
   font-size: 32px;
-
   transition: background 0.3s, color 0.3s;
 }
 
@@ -3672,16 +3018,12 @@ label {
   color: var(--ocean);
 }
 
-/* Bottom caption */
-
 #title-screen .title-bottom-line {
   font-family: var(--font-body);
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   color: rgba(255, 249, 239, 0.65);
 }
-
-/* Mobile adjustments */
 
 @media (max-width: 700px) {
 
@@ -3697,7 +3039,6 @@ label {
     margin-top: 35px;
   }
 }
-/* Globe storytelling typography */
 
 #globe-heading {
   font-family: var(--font-heading);
@@ -3723,32 +3064,22 @@ label {
   letter-spacing: 0.18em;
 }
 
-#globe-era {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-}
-
 #globe-status {
   font-family: var(--font-body);
   font-size: 0.7rem;
   opacity: 0.65;
 }
-/* Hide technical data description */
 
 #globe-status {
   display: none;
 }
+
 #globe-era {
   font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 400;
   color: rgba(255, 249, 239, 0.6);
   margin-top: 20px;
-}
-/* Smooth transition from opening to globe */
-
-#title-screen {
-  position: relative;
 }
 
 #title-screen::after {
@@ -3758,24 +3089,20 @@ label {
   left: 0;
   width: 100%;
   height: 180px;
-
   background: linear-gradient(
     to bottom,
     transparent 0%,
     #0f1e2c 100%
   );
-
   pointer-events: none;
   z-index: 1;
 }
 
-/* Keep text above the gradient */
-
-#title-screen .title-content,
-#title-screen .title-bottom-line {
+#title-screen .title-content, #title-screen .title-bottom-line {
   position: relative;
   z-index: 2;
 }
+
 /* =========================================
    THREE POSSIBLE FUTURES
 ========================================= */
@@ -3820,12 +3147,12 @@ label {
   font-size: 0.7rem;
   opacity: 0.65;
 }
+
 /* =========================================
    CLOSER TO HOME
 ========================================= */
 
 #san-diego-story {
-  background: var(--sand);
   color: var(--text-main);
   padding-top: 100px;
   padding-bottom: 80px;
@@ -3893,26 +3220,22 @@ label {
   line-height: 1.5;
 }
 
-.regional-source,
-.regional-heat-stat a {
+.regional-source, .regional-heat-stat a {
   font-size: 0.7rem;
   color: var(--text-muted);
 }
-/* Full-width global to local transition */
 
 .global-local-transition {
   width: 100%;
   max-width: none;
   height: 90px;
   margin: 0;
-
   background: linear-gradient(
     to bottom,
     #0d1d2c,
     var(--sand)
   );
 }
-/* Personalized storytelling transition */
 
 .regional-transition {
   text-align: center;
@@ -3940,7 +3263,6 @@ label {
   color: var(--ocean);
   margin-top: 25px;
 }
-/* Fix opening section alignment */
 
 #title-screen {
   position: relative;
@@ -3961,8 +3283,6 @@ label {
   z-index: 2;
 }
 
-/* Position the caption at the bottom */
-
 #title-screen .title-bottom-line {
   position: absolute;
   bottom: 25px;
@@ -3973,10 +3293,8 @@ label {
   text-align: center;
   z-index: 2;
 }
-/* Extend section backgrounds across the screen */
 
-.global-local-transition,
-#san-diego-story {
+.global-local-transition, #san-diego-story {
   width: 100vw;
   max-width: none;
   margin-left: calc(50% - 50vw);
@@ -3986,12 +3304,9 @@ label {
 
 #san-diego-story {
   background: var(--sand);
-  padding: 60px 5% 80px;
   margin-top: 0;
 }
-html {
-  overflow-x: clip;
-}
+
 .regional-intro .story-label {
   margin: 0 0 20px;
 }
@@ -4007,63 +3322,96 @@ html {
 .regional-intro {
   margin: 0 auto 50px;
 }
+
 /* =========================================
-   FOOTER AND DATA SOURCES
+   FOOTER — SOURCES AND CREDITS
 ========================================= */
 
 .project-footer {
   background: #0d1d2c;
   color: var(--sand);
-  padding: 60px 24px 40px;
-  text-align: center;
   font-family: var(--font-body);
+  padding: 50px 5% 25px;
+  text-align: center;
+  border-top: 1px solid #263b4d;
 }
 
 .project-footer h3 {
   font-family: var(--font-heading);
   font-size: 2rem;
-  margin-bottom: 20px;
+  margin: 0 0 20px;
 }
 
 .project-footer > p {
   font-size: 0.85rem;
   color: #c4cdd3;
+  margin: 8px 0;
 }
 
 .footer-sources {
-  max-width: 850px;
-  margin: 35px auto 0;
+  max-width: 1100px;
+  margin: 30px auto 0;
   padding-top: 25px;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .footer-sources h4 {
+  font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.15em;
+  margin: 0 0 25px;
 }
 
-.footer-sources p {
+.footer-source-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 35px;
+  text-align: left;
+}
+
+.footer-source-group h5 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sand);
+  margin: 0 0 15px;
+}
+
+.footer-source-group p {
   font-size: 0.75rem;
   line-height: 1.6;
   color: #aab9c4;
-  margin: 10px 0;
+  margin: 0 0 12px;
 }
 
-.footer-sources a {
+.footer-sources a,
+.footer-project-links a {
   color: #c4cdd3;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.footer-sources a:hover {
+.footer-sources a:hover,
+.footer-project-links a:hover {
   color: var(--sunshine);
 }
 
-.chart-measurement-note {
-  font-size: 0.75rem;
-  opacity: 0.8;
+.footer-project-links {
+  max-width: 1100px;
+  margin: 25px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.8rem;
 }
+
+@media (max-width: 700px) {
+  .footer-source-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
 /* =========================================
    YOUR NEIGHBORHOOD
 ========================================= */
@@ -4074,7 +3422,6 @@ html {
   box-sizing: border-box;
   background: var(--sand);
   color: var(--text-main);
-  padding: 70px 24px 60px;
   text-align: center;
   margin: 0;
 }
@@ -4106,8 +3453,6 @@ html {
   max-width: 550px;
   margin: 0 auto 35px;
 }
-
-/* ZIP search card */
 
 .zip-search {
   max-width: 750px;
@@ -4152,8 +3497,6 @@ html {
   border-radius: 8px;
 }
 
-/* Example communities */
-
 .zip-examples {
   margin-top: 25px;
 }
@@ -4178,12 +3521,11 @@ html {
   background: var(--ocean);
   color: #ffffff;
 }
-/* Main interactive map introduction */
 
 #climate-explorer > h2 {
   font-family: var(--font-heading);
   font-size: clamp(2rem, 4vw, 3.5rem);
-  color: var(--ocean);
+  color: var(--sand);
   text-align: center;
   margin: 0 auto 18px;
 }
@@ -4191,12 +3533,11 @@ html {
 #climate-explorer .explorer-intro {
   font-family: var(--font-body);
   font-size: 1rem;
-  color: var(--text-muted);
+  color: #b8c7d5;
   text-align: center;
   max-width: 650px;
   margin: 0 auto 35px;
 }
-/* Simplified emissions explanations */
 
 .scenario-explanation {
   max-width: 1000px;
@@ -4260,30 +3601,27 @@ html {
   max-width: 650px;
   margin: 25px auto 0;
 }
+
 .map-data-note {
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: #b8c7d5;
   text-align: center;
   margin: 12px auto;
 }
+
 /* =========================================
    FULL-WIDTH LOCAL STORY SECTIONS
 ========================================= */
 
-#san-diego-story,
-#emissions-story,
-#zip-story {
+#san-diego-story, #emissions-story, #zip-story {
   width: 100vw;
   max-width: none;
-
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
   margin-top: 0;
   margin-bottom: 0;
-
   background: var(--sand);
   color: var(--text-main);
-
   box-sizing: border-box;
 }
 
@@ -4302,6 +3640,7 @@ html {
 html {
   overflow-x: clip;
 }
+
 /* =========================================
    HISTORICAL HEAT STATISTIC
 ========================================= */
@@ -4310,11 +3649,9 @@ html {
   background: transparent;
   border: none;
   box-shadow: none;
-
   max-width: 900px;
   margin: 40px auto 60px;
   padding: 25px 20px;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4354,6 +3691,7 @@ html {
     gap: 15px;
   }
 }
+
 /* =========================================
    EMISSIONS EXPLANATION — LIGHT THEME
 ========================================= */
@@ -4391,12 +3729,6 @@ html {
   font-size: 0.75rem;
 }
 
-#emissions-story .scenario-card h4 {
-  color: var(--ocean);
-  font-family: var(--font-heading);
-  margin: 12px 0;
-}
-
 #emissions-story .scenario-card p {
   color: var(--text-muted);
 }
@@ -4422,7 +3754,6 @@ html {
     grid-template-columns: 1fr;
   }
 }
-/* ZIP code contrast corrections */
 
 #zip-story .zip-search {
   background: #ffffff;
@@ -4473,7 +3804,6 @@ html {
   color: var(--ocean);
   border: 1px solid var(--ocean);
 }
-/* Regional photograph card corrections */
 
 #san-diego-story .regional-card {
   background: #ffffff;
@@ -4508,6 +3838,7 @@ html {
   margin-top: 30px;
   padding: 40px 20px 10px;
 }
+
 /* =========================================
    IMPROVED EMISSIONS EXPLANATION
 ========================================= */
@@ -4527,8 +3858,6 @@ html {
   margin: 0 auto 35px;
 }
 
-/* Colored accents */
-
 #emissions-story .scenario-card:first-child {
   border-top: 5px solid var(--orange);
 }
@@ -4543,8 +3872,6 @@ html {
   color: var(--ocean);
   margin: 12px 0 18px;
 }
-
-/* Local implications */
 
 .scenario-impact {
   margin-top: 25px;
@@ -4572,6 +3899,7 @@ html {
   font-size: 0.95rem;
   margin: 0;
 }
+
 /* =========================================
    KEY TAKEAWAYS
 ========================================= */
@@ -4581,10 +3909,8 @@ html {
   max-width: none;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
-
   background: var(--sand);
   color: var(--text-main);
-
   box-sizing: border-box;
   padding: 90px 24px 70px;
   text-align: center;
@@ -4652,7 +3978,6 @@ html {
     gap: 20px;
   }
 }
-/* Final storytelling statement */
 
 .closing-statement {
   font-family: var(--font-heading);
@@ -4664,3 +3989,4 @@ html {
   margin: 70px auto 30px;
   line-height: 1.3;
 }
+
