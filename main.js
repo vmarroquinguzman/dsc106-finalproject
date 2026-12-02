@@ -52,9 +52,6 @@ const afterScenarioLabel =
 const monthSelect =
   document.querySelector('#month');
 
-const description =
-  document.querySelector('#map-description');
-
 const scenarioNames = {
   ssp245: 'SSP2-4.5',
   ssp370: 'SSP3-7.0'
@@ -131,6 +128,11 @@ const afterMap = new mapboxgl.Map({
   minZoom: 7
 
 });
+
+// Allow normal page scrolling over the maps.
+// Users can still zoom with the map's +/- buttons.
+beforeMap.scrollZoom.disable();
+afterMap.scrollZoom.disable();
 
 
 // Wait for the initial map load
@@ -844,26 +846,6 @@ function updateComparison() {
 
     .setData(afterData);
 
-
-  // Update description
-
-  const monthName =
-    monthSelect.selectedOptions[0].text;
-
-
-  description.textContent =
-
-    `Comparing ${monthName} ${beforeYear} ` +
-
-    `under ${scenarioNames[beforeScenario]} with ` +
-
-    `${monthName} ${afterYear} ` +
-
-    `under ${scenarioNames[afterScenario]}. ` +
-
-    `Drag the slider to explore the differences.`;
-
-
   // Update personalized statistics
 
   safelyUpdateZipSummary();
@@ -977,8 +959,7 @@ async function initializeComparison() {
     );
 
 
-    description.textContent =
-
+    zipMessage.textContent =
       'Error loading climate data. Check the console.';
 
   }

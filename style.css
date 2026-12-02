@@ -3395,15 +3395,23 @@ html {
   }
 }
 
-.closing-statement {
-  font-family: var(--font-heading);
-  font-size: clamp(1.8rem, 4vw, 3rem);
-  font-weight: 600;
-  color: var(--sand);
-  text-align: center;
-  max-width: 900px;
-  margin: 70px auto 30px;
-  line-height: 1.3;
+#climate-conclusion .closing-statement {
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 3vw, 42px);
+    font-weight: 600;
+    color: #fff9ef;
+    text-align: center;
+    line-height: 1.2;
+    max-width: 100%;
+    margin: 100px auto 70px;
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    #climate-conclusion .closing-statement {
+        font-size: clamp(18px, 3.5vw, 28px);
+        white-space: normal;
+    }
 }
 
 /* Globe progress bar */
