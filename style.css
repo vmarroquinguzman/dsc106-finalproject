@@ -4266,3 +4266,401 @@ html {
   text-align: center;
   margin: 12px auto;
 }
+/* =========================================
+   FULL-WIDTH LOCAL STORY SECTIONS
+========================================= */
+
+#san-diego-story,
+#emissions-story,
+#zip-story {
+  width: 100vw;
+  max-width: none;
+
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: 0;
+  margin-bottom: 0;
+
+  background: var(--sand);
+  color: var(--text-main);
+
+  box-sizing: border-box;
+}
+
+#san-diego-story {
+  padding: 60px 5% 40px;
+}
+
+#emissions-story {
+  padding: 50px 5%;
+}
+
+#zip-story {
+  padding: 60px 24px;
+}
+
+html {
+  overflow-x: clip;
+}
+/* =========================================
+   HISTORICAL HEAT STATISTIC
+========================================= */
+
+#san-diego-story .regional-heat-stat {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  max-width: 900px;
+  margin: 40px auto 60px;
+  padding: 25px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+}
+
+#san-diego-story .regional-heat-stat > strong {
+  font-family: var(--font-body);
+  font-size: clamp(80px, 10vw, 140px);
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1;
+}
+
+#san-diego-story .regional-heat-stat h3 {
+  font-family: var(--font-body);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 600;
+  color: var(--ocean);
+  margin: 0 0 12px;
+}
+
+#san-diego-story .regional-heat-stat p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin: 0;
+}
+
+#san-diego-story .regional-heat-stat a {
+  color: var(--ocean);
+}
+
+@media (max-width: 800px) {
+  #san-diego-story .regional-heat-stat {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+}
+/* =========================================
+   EMISSIONS EXPLANATION — LIGHT THEME
+========================================= */
+
+#emissions-story .scenario-explanation {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+#emissions-story .scenario-explanation h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--ocean);
+  text-align: center;
+  margin: 0 0 30px;
+}
+
+#emissions-story .scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+#emissions-story .scenario-card {
+  background: #ffffff;
+  border: 1px solid #e2ddd3;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: left;
+}
+
+#emissions-story .scenario-type {
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+}
+
+#emissions-story .scenario-card h4 {
+  color: var(--ocean);
+  font-family: var(--font-heading);
+  margin: 12px 0;
+}
+
+#emissions-story .scenario-card p {
+  color: var(--text-muted);
+}
+
+#emissions-story .scenario-note {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+  max-width: 700px;
+  margin: 25px auto 0;
+}
+
+#emissions-story .scenario-card:first-child .scenario-stat {
+  color: #B46720;
+}
+
+#emissions-story .scenario-card:last-child .scenario-stat {
+  color: var(--red);
+}
+
+@media (max-width: 700px) {
+  #emissions-story .scenario-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ZIP code contrast corrections */
+
+#zip-story .zip-search {
+  background: #ffffff;
+  color: var(--ocean);
+  border: 1px solid #e2ddd3;
+}
+
+#zip-story .zip-search label {
+  color: var(--ocean);
+}
+
+#zip-story .zip-search p {
+  color: var(--text-muted);
+}
+
+#zip-story #zip-input {
+  background: #ffffff;
+  color: var(--ocean);
+  border: 1px solid #b9c2c6;
+}
+
+#zip-story #zip-input::placeholder {
+  color: #737D83;
+}
+
+#zip-story #zip-message {
+  color: var(--red);
+}
+
+#zip-story .zip-example-buttons button {
+  background: var(--sand);
+  color: var(--ocean);
+  border: 1px solid #d8d8cf;
+}
+
+#zip-story .zip-example-buttons button:hover {
+  background: var(--ocean);
+  color: #ffffff;
+}
+
+#zip-story #zip-search-button {
+  background: var(--ocean);
+  color: #ffffff;
+}
+
+#zip-story #zip-reset-button {
+  background: transparent;
+  color: var(--ocean);
+  border: 1px solid var(--ocean);
+}
+/* Regional photograph card corrections */
+
+#san-diego-story .regional-card {
+  background: #ffffff;
+  border: 1px solid #e2ddd3;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+#san-diego-story .regional-card h4 {
+  color: var(--ocean);
+  font-family: var(--font-heading);
+}
+
+#san-diego-story .regional-card p {
+  color: var(--text-muted);
+}
+
+#san-diego-story .regional-subheading {
+  color: var(--ocean);
+  font-family: var(--font-heading);
+}
+
+#san-diego-story .regional-transition h3 {
+  color: var(--ocean);
+}
+
+#san-diego-story .regional-transition em {
+  color: var(--red);
+}
+
+#san-diego-story .regional-transition {
+  margin-top: 30px;
+  padding: 40px 20px 10px;
+}
+/* =========================================
+   IMPROVED EMISSIONS EXPLANATION
+========================================= */
+
+#emissions-story .story-label {
+  text-align: center;
+  color: var(--red);
+  margin-bottom: 20px;
+}
+
+.scenario-intro {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 35px;
+}
+
+/* Colored accents */
+
+#emissions-story .scenario-card:first-child {
+  border-top: 5px solid var(--orange);
+}
+
+#emissions-story .scenario-card:last-child {
+  border-top: 5px solid var(--red);
+}
+
+#emissions-story .scenario-card h4 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--ocean);
+  margin: 12px 0 18px;
+}
+
+/* Local implications */
+
+.scenario-impact {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e2ddd3;
+}
+
+.scenario-impact h5 {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.scenario-card:first-child .scenario-impact h5 {
+  color: #B46720;
+}
+
+.scenario-card:last-child .scenario-impact h5 {
+  color: var(--red);
+}
+
+#emissions-story .scenario-impact p {
+  color: var(--text-main);
+  font-size: 0.95rem;
+  margin: 0;
+}
+/* =========================================
+   KEY TAKEAWAYS
+========================================= */
+
+#takeaways-story {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+
+  background: var(--sand);
+  color: var(--text-main);
+
+  box-sizing: border-box;
+  padding: 90px 24px 70px;
+  text-align: center;
+}
+
+#takeaways-story .story-label {
+  color: var(--red);
+  margin: 0 0 20px;
+}
+
+#takeaways-story h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  color: var(--ocean);
+  max-width: 1000px;
+  margin: 0 auto 25px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.takeaways-intro {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 650px;
+  margin: 0 auto 50px;
+}
+
+.takeaways-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 50px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.takeaway-item {
+  padding: 20px;
+}
+
+.takeaway-icon {
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.takeaway-item h3 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--ocean);
+  margin: 0 0 15px;
+}
+
+.takeaway-item p {
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+@media (max-width: 700px) {
+  .takeaways-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+/* Final storytelling statement */
+
+.closing-statement {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--sand);
+  text-align: center;
+  max-width: 900px;
+  margin: 70px auto 30px;
+  line-height: 1.3;
+}
