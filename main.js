@@ -129,6 +129,11 @@ const afterMap = new mapboxgl.Map({
 
 });
 
+// Allow normal page scrolling over the maps.
+// Users can still zoom with the map's +/- buttons.
+beforeMap.scrollZoom.disable();
+afterMap.scrollZoom.disable();
+
 
 // Wait for the initial map load
 
