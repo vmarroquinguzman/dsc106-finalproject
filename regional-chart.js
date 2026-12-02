@@ -186,17 +186,25 @@ async function loadRegionalData() {
         .attr("fill", "#f1f5f9")
         .attr("font-size", 17)
         .attr("font-weight", 600);
-
     
     // Label the projected temperature increase
     warmingHeading = svg.append("text")
-        .attr("x", width - margin.right + 10)
-        .attr("y", margin.top - 15)
+        .attr("x", width - margin.right + 25)
+        .attr("y", margin.top - 30)
         .attr("fill", "#ffb477")
         .attr("font-size", 12)
         .attr("font-weight", 700)
-        .attr("opacity", 0)
-        .text("TEMP INCREASE, 2026–2100");
+        .attr("opacity", 0);
+
+    warmingHeading.append("tspan")
+        .attr("x", width - margin.right + 25)
+        .text("TEMP INCREASE");
+
+    warmingHeading.append("tspan")
+        .attr("x", width - margin.right + 25)
+        .attr("dy", 16)
+        .text("2026–2100");
+
 
 
     differenceLabels = svg.selectAll(".region-difference")
