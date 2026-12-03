@@ -4489,3 +4489,46 @@ html {
   }
 
 }
+/* CO2 car equivalency reveal */
+
+#climate-conclusion .co2-cars-stat {
+    display: block;
+    margin-top: 8px;
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #ffb477;
+
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+}
+
+#climate-conclusion .co2-cars-stat.is-revealed {
+    animation: carsStatReveal 0.8s ease-out forwards;
+}
+
+@keyframes carsStatReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.95);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(0) scale(1.04);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #climate-conclusion .co2-cars-stat.is-revealed {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
