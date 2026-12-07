@@ -4824,3 +4824,26 @@ html {
     color: #fff9ef;
 }
 
+
+/* Prevent emissions trajectory content from being clipped */
+
+#future-trajectories {
+    height: 260vh;
+}
+
+#future-trajectories .trajectory-sticky {
+    box-sizing: border-box;
+    height: auto;
+    min-height: 100svh;
+    justify-content: flex-start;
+    overflow: visible;
+}
+
+#future-trajectories .trajectory-chart-panel {
+    flex-shrink: 0;
+}
+
+#future-trajectories #trajectory-annotation {
+    margin: 10px 0 4px;
+    padding-bottom: 12px;
+}
