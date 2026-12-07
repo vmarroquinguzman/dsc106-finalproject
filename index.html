@@ -413,25 +413,37 @@
           in 2100 under high emissions.
         </p>
 
-        <div class="prediction-card">
+        
+      <div class="prediction-card">
 
-          <label for="prediction-slider">Your prediction</label>
+        <label for="prediction-slider">Your prediction</label>
 
-          <input
-            type="range"
-            id="prediction-slider"
-            min="70"
-            max="120"
-            step="1"
-            value="85"
-            >
+        <input
+          type="range"
+          id="prediction-slider"
+          min="70"
+          max="120"
+          step="1"
+          value="70"
+        >
 
-          <div class="prediction-value">
-            <output id="prediction-output" for="prediction-slider" aria-live="polite">85°F</output>
-          </div>
-          <a class="prediction-next" href="#zip-story">Find your neighborhood ↓</a>
-
+        <div class="prediction-scale">
+          <span>70°F</span>
+          <span>120°F</span>
         </div>
+
+        <div class="prediction-value">
+          <output
+            id="prediction-output"
+            for="prediction-slider"
+            aria-live="polite">70°F</output>
+        </div>
+
+        <a class="prediction-next" href="#zip-story">
+          Find your neighborhood ↓
+        </a>
+
+      </div>
 
       </section>
 
@@ -523,7 +535,7 @@
     <h2>Explore your possible futures.</h2>
 
     <p class="explorer-intro">
-      Choose two years and emissions scenarios. Drag the slider to see the difference.
+      Choose two years, emissions scenarios, and a summer month. Drag the slider to see the difference.
     </p>
 
 
@@ -660,6 +672,41 @@
 
     </div>
 
+
+    <!-- TEMPERATURE LEGEND AND COVERAGE NOTE -->
+    <div class="map-legend-section">
+
+      <div class="temperature-legend">
+        <h3>Average Daily High Temperature (°F)</h3>
+
+        <div class="legend-gradient"></div>
+    
+        
+        <div class="legend-labels">
+          <span>65°F</span>
+          <span>75°F</span>
+          <span>85°F</span>
+          <span>95°F</span>
+          <span>105°F</span>
+          <span>115°F</span>
+        </div>
+
+
+        <p>
+          Blue represents cooler temperatures;
+          orange and red represent hotter temperatures.
+        </p>
+      </div>
+
+      <p class="map-coverage-note">
+        Some coastal areas are uncolored because temperature
+        data is unavailable for those climate-model grid cells.
+        Uncolored areas do not indicate zero warming.
+      </p>
+
+    </div>
+
+
     <div class="map-scroll-cue" id="map-scroll-cue" hidden>
       <span>Scroll to see how much temperatures change</span>
       <span class="map-scroll-arrow" aria-hidden="true">↓</span>
@@ -766,39 +813,6 @@
       </p>
 
     </div>
-
-
-    <!-- TEMPERATURE LEGEND -->
-
-    <div class="temperature-legend">
-
-      <h3>
-        Average Daily High Temperature (°F)
-      </h3>
-
-      <div class="legend-gradient"></div>
-
-      <div class="legend-labels">
-        <span>65°F</span>
-        <span>75°F</span>
-        <span>85°F</span>
-        <span>95°F</span>
-        <span>105°F</span>
-        <span>115°F</span>
-      </div>
-
-      <p>
-      Blue represents cooler temperatures;
-      orange and red represent hotter temperatures.
-    </p>
-
-    </div>
-
-    <p class="map-coverage-note">
-      Some coastal areas are uncolored because temperature
-      data is unavailable for those climate-model grid cells.
-      Uncolored areas do not indicate zero warming.
-    </p>
 
 
 <!-- REGIONAL TEMPERATURE COMPARISON -->

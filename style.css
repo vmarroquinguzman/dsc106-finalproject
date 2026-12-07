@@ -100,7 +100,16 @@ section {
 .legend-gradient {
   height: 18px;
   border-radius: 5px;
-  background: linear-gradient(to right, #256fa5 0%, #69b6db 20%, #f0c66d 40%, #eb8454 60%, #c8433e 80%, #741d38 100%);
+  background: linear-gradient(
+    to right,
+    #256fa5 0%,
+    #69b6db 20%,
+    #f0c66d 40%,
+    #eb8454 60%,
+    #c8433e 70%,
+    #741d38 90%,
+    #741d38 100%
+  );
 }
 
 .legend-labels {
@@ -4861,3 +4870,45 @@ html {
     background: #ffffff;
     box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
 }
+
+
+.prediction-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    color: #626b70;
+    font-size: 12px;
+}
+
+#climate-explorer .legend-labels {
+  position: relative;
+  display: block;
+  height: 24px;
+  margin-top: 6px;
+}
+
+#climate-explorer .legend-labels span {
+  position: absolute;
+  font-size: 11px;
+  transform: translateX(-50%);
+}
+
+#climate-explorer .legend-labels span:nth-child(1) {
+  left: 0%;
+  transform: none;
+}
+
+#climate-explorer .legend-labels {
+    display: flex;
+    justify-content: space-between;
+    position: static;
+    height: auto;
+    margin-top: 6px;
+}
+
+#climate-explorer .legend-labels span {
+    position: static;
+    transform: none;
+    font-size: 12px;
+}
+

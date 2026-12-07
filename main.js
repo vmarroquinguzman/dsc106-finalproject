@@ -293,6 +293,7 @@ function locationKey(lat, lon) {
 // ======================================
 
 
+
 const temperatureColor = [
   "case",
   ["==", ["get", "temperature"], null],
@@ -305,11 +306,26 @@ const temperatureColor = [
     75, "#69b6db",
     85, "#f0c66d",
     95, "#eb8454",
-    105, "#c8433e",
+    100, "#c8433e",
+    110, "#741d38",
     115, "#741d38"
   ]
 ];
 
+
+
+const temperatureColorScale = d3.scaleLinear()
+  .domain([65, 75, 85, 95, 100, 110, 115])
+  .range([
+    '#256fa5',
+    '#69b6db',
+    '#f0c66d',
+    '#eb8454',
+    '#c8433e',
+    '#741d38',
+    '#741d38'
+  ])
+  .clamp(true);
 
 
 // ======================================
@@ -1808,6 +1824,30 @@ function updateZipSummary() {
 
     document.querySelector('#summary-after-bar')
       .style.width = `${getBarWidth(afterTemp)}%`;
+
+    
+    // Match temperature values and bars to the Mapbox color scale.
+
+    function applyTemperatureColor(temperature, valueId, barId) {
+      const color = Number.isFinite(temperature)
+        ? temperatureColorScale(temperature)
+        : '#91a5b7';
+
+      document.querySelector(valueId).style.color = color;
+      document.querySelector(barId).style.backgroundColor = color;
+    }
+
+    applyTemperatureColor(
+      beforeTemp,
+      '#summary-before-temp',
+      '#summary-before-bar'
+    );
+
+    applyTemperatureColor(
+      afterTemp,
+      '#summary-after-temp',
+      '#summary-after-bar'
+    );
 
     // TEMPERATURE DIFFERENCE
 
