@@ -487,17 +487,21 @@ function addTemperatureLayer(map, geojsonData) {
 
     `;
 
+      temperaturePopup
+        .setLngLat(event.lngLat)
+        .setHTML(tooltipHTML)
+        .addTo(map);
 
-    temperaturePopup
+      // Display the tooltip above both Mapbox comparison layers.
+      const comparisonContainer =
+        document.querySelector('#comparison-container');
 
-      .setLngLat(event.lngLat)
-
-      .setHTML(tooltipHTML)
-
-      .addTo(map);
-
-  });
-
+      if (comparisonContainer) {
+        comparisonContainer.appendChild(
+          temperaturePopup.getElement()
+        );
+      }
+    });
 
   // Remove tooltip
 
@@ -1017,22 +1021,43 @@ validateComparisonYears("before");
 
 
 
-beforeScenarioSelect.addEventListener(
 
-  'change',
+function validateComparisonScenarios(changedSide) {
+  const before = beforeScenarioSelect.value;
+  const after = afterScenarioSelect.value;
 
-  updateComparison
+  // Prevent high emissions on the left
+  // when intermediate emissions is on the right.
+  if (before === 'ssp370' && after === 'ssp245') {
+    if (changedSide === 'before') {
+      afterScenarioSelect.value = 'ssp370';
+    } else {
+      beforeScenarioSelect.value = 'ssp245';
+    }
+  }
 
-);
+  // Disable invalid choices in the dropdowns.
+  beforeScenarioSelect.querySelector(
+    'option[value="ssp370"]'
+  ).disabled = afterScenarioSelect.value === 'ssp245';
 
+  afterScenarioSelect.querySelector(
+    'option[value="ssp245"]'
+  ).disabled = beforeScenarioSelect.value === 'ssp370';
 
-afterScenarioSelect.addEventListener(
+  updateComparison();
+}
 
-  'change',
+beforeScenarioSelect.addEventListener('change', () => {
+  validateComparisonScenarios('before');
+});
 
-  updateComparison
+afterScenarioSelect.addEventListener('change', () => {
+  validateComparisonScenarios('after');
+});
 
-);
+// Set initial dropdown restrictions.
+validateComparisonScenarios('before');
 
 
 monthSelect.addEventListener(

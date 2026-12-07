@@ -4847,3 +4847,17 @@ html {
     margin: 10px 0 4px;
     padding-bottom: 12px;
 }
+
+
+/* Keep temperature tooltips above the Mapbox comparison divider */
+
+#comparison-container > .mapboxgl-popup {
+    z-index: 30;
+    pointer-events: none;
+}
+
+#comparison-container > .mapboxgl-popup .mapboxgl-popup-content {
+    position: relative;
+    background: #ffffff;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
+}
