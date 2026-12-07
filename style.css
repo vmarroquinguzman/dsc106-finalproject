@@ -2116,16 +2116,35 @@ main {
   color: #91a5b7;
 }
 
-.regional-transition {
-  max-width: 800px;
-  margin: 90px auto 0;
+
+/* Compact takeaway beneath regional journey */
+
+#san-diego-story .regional-transition {
+    min-height: 0;
+    height: auto;
+    max-width: 850px;
+    padding: 12px 0 0;
+    margin: 0 auto;
+    text-align: center;
 }
 
-.regional-transition p {
-  color: #b8c7d5;
-  font-size: 17px;
-  line-height: 1.7;
+#san-diego-story .regional-transition h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.3;
+    font-weight: 600;
+    color: #173b4a;
+    margin: 0;
 }
+
+#san-diego-story .regional-transition h3 em {
+    color: #b83e32;
+}
+
+#san-diego-story .regional-transition-arrow {
+    display: none;
+}
+
 
 @media (max-width: 800px) {
   .regional-grid {
@@ -4530,5 +4549,260 @@ html {
         opacity: 1;
         transform: none;
     }
+}
+
+
+/* ZIP-code prediction comparison */
+
+#climate-explorer #zip-summary .prediction-comparison {
+  background: #fff2df;
+  border: 1px solid #e3c9a8;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 24px 0 32px;
+  text-align: center;
+}
+
+#climate-explorer #zip-summary .prediction-comparison h4 {
+  margin: 0 0 4px;
+  font-size: 21px;
+  color: #173b4a;
+}
+
+#climate-explorer #zip-summary .prediction-comparison-context {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: #626b70;
+}
+
+.prediction-comparison-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.prediction-comparison-values > div {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px 12px;
+}
+
+.prediction-comparison-values span {
+  display: block;
+  color: #626b70;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.prediction-comparison-values strong {
+  display: block;
+  color: #173b4a;
+  font-size: clamp(26px, 3.5vw, 40px);
+  line-height: 1.2;
+}
+
+#prediction-actual-result {
+  color: #b83e32;
+}
+
+#climate-explorer #zip-summary #prediction-accuracy {
+  color: #173b4a;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 18px 0 0;
+}
+
+@media (max-width: 480px) {
+  .prediction-comparison-values {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Regional chart text contrast */
+
+#climate-explorer #regional-comparison .story-label {
+    color: #ffb477;
+}
+
+#climate-explorer #regional-comparison h2 {
+    color: #fff9ef;
+}
+
+#climate-explorer #regional-comparison .regional-chart-measure {
+    color: #d0dee7;
+}
+
+#climate-explorer #regional-comparison .regional-scenario-label {
+    color: #ffb477;
+}
+
+
+/* Three emissions scenarios above the trajectory chart */
+
+#future-trajectories .trajectory-scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+#future-trajectories .trajectory-scenario-card {
+    background: #162838;
+    border: 1px solid #30485b;
+    border-top: 4px solid;
+    border-radius: 9px;
+    padding: 13px 16px;
+    min-width: 0;
+}
+
+#future-trajectories .trajectory-scenario-card.low {
+    border-top-color: #69b6db;
+}
+
+#future-trajectories .trajectory-scenario-card.mid {
+    border-top-color: #f3c17c;
+}
+
+#future-trajectories .trajectory-scenario-card.high {
+    border-top-color: #ff8257;
+}
+
+#future-trajectories .trajectory-scenario-card span {
+    color: #b8c7d5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+#future-trajectories .trajectory-scenario-card h3 {
+    color: #fff9ef;
+    font-family: var(--font-body);
+    font-size: 15px;
+    margin: 5px 0;
+}
+
+#future-trajectories .trajectory-scenario-card p {
+    color: #c5d3df;
+    font-size: 12px;
+    line-height: 1.45;
+    margin: 0;
+}
+
+/* Make room for the cards and chart together */
+
+#future-trajectories .trajectory-sticky {
+    height: 100svh;
+    min-height: 0;
+}
+
+#future-trajectories #trajectory-chart svg {
+    max-height: 34svh;
+}
+
+/* Small screens: allow content to flow normally */
+
+@media (max-width: 700px) {
+    #future-trajectories {
+        height: auto;
+    }
+
+    #future-trajectories .trajectory-sticky {
+        position: relative;
+        height: auto;
+        min-height: 0;
+    }
+
+    #future-trajectories .trajectory-scenario-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #future-trajectories #trajectory-chart svg {
+        max-height: none;
+    }
+}
+
+/* Historical San Diego warming statistic */
+
+#future-trajectories .trajectory-local-stat {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: #162838;
+    border: 1px solid #30485b;
+    border-radius: 12px;
+    padding: 16px 24px;
+    margin: 16px 0;
+}
+
+#future-trajectories .trajectory-local-stat > strong {
+    color: #ff8257;
+    font-size: clamp(48px, 5vw, 70px);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+#future-trajectories .trajectory-local-stat h3 {
+    color: #fff9ef;
+    font-family: var(--font-body);
+    font-size: clamp(16px, 1.6vw, 20px);
+    font-weight: 600;
+    margin: 0 0 5px;
+}
+
+#future-trajectories .trajectory-local-stat p {
+    color: #b8c7d5;
+    font-size: 13px;
+    margin: 0;
+}
+
+#future-trajectories .trajectory-pathway-intro {
+    color: #d0dee7;
+    font-size: 17px;
+    text-align: center;
+    margin: 16px 0 12px;
+}
+
+@media (max-width: 600px) {
+    #future-trajectories .trajectory-local-stat {
+        gap: 15px;
+        padding: 14px;
+    }
+
+    #future-trajectories .trajectory-local-stat > strong {
+        font-size: 48px;
+    }
+}
+
+/* Compact emissions chapter */
+
+#future-trajectories .trajectory-intro {
+    margin: 8px 0 12px;
+    text-align: left;
+}
+
+#future-trajectories .trajectory-local-stat {
+    padding: 12px 20px;
+    margin: 12px 0;
+}
+
+#future-trajectories .trajectory-scenario-grid {
+    margin-top: 12px;
+    gap: 12px;
+}
+
+#future-trajectories .trajectory-chart-panel {
+    margin-top: 12px;
+}
+
+#future-trajectories #trajectory-chart svg {
+    max-height: 38svh;
+}
+
+/* Fix conclusion heading contrast */
+
+#climate-conclusion .co2-intro h2 {
+    color: #fff9ef;
 }
 

@@ -1571,6 +1571,58 @@ function updateZipSummary() {
   const overlaps =
     getZipOverlaps(zipFeature);
 
+  
+  // Compare the prediction to August 2100, high emissions,
+  // regardless of the current Mapbox controls.
+
+  const predictionData = getTemperatureGeoJSON(2100, 8, 'ssp370');
+
+  let predictionWeightedTotal = 0;
+  let predictionCoveredArea = 0;
+
+  overlaps.forEach(({ index, area }) => {
+    const temperature =
+      predictionData.features[index].properties.temperature;
+
+    if (Number.isFinite(temperature)) {
+      predictionWeightedTotal += temperature * area;
+      predictionCoveredArea += area;
+    }
+  });
+
+  const projectedPredictionTemp = predictionCoveredArea > 0
+    ? predictionWeightedTotal / predictionCoveredArea
+    : null;
+
+  const guess = Number(
+    document.querySelector('#prediction-slider').value
+  );
+
+  document.querySelector('#prediction-guess-result').textContent =
+    `${guess}°F`;
+
+  document.querySelector('#prediction-actual-result').textContent =
+    projectedPredictionTemp === null
+      ? 'N/A'
+      : `${projectedPredictionTemp.toFixed(1)}°F`;
+
+  const predictionAccuracy =
+    document.querySelector('#prediction-accuracy');
+
+  if (projectedPredictionTemp === null) {
+    predictionAccuracy.textContent =
+      'No temperature projection is available for this ZIP code.';
+  } else {
+    const difference = guess - projectedPredictionTemp;
+
+    predictionAccuracy.textContent =
+      Math.abs(difference) < 0.05
+        ? 'Your prediction matched the projection!'
+        : `Your prediction was ${Math.abs(difference).toFixed(1)}°F ` +
+          `${difference > 0 ? 'higher' : 'lower'} than the projection.`;
+  }
+
+
 
   let beforeTotal = 0;
 

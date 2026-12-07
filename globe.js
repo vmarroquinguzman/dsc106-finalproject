@@ -52,31 +52,30 @@ let storyProgress = 0;
 let currentStage = -1;
 let textTransition;
 
+
 const storyStages = [
   {
     startYear: 1950,
     heading: "Our planet is warming.",
-    text: "As greenhouse gas emissions rise, so do global temperatures."
+    text: "Global temperatures have risen as greenhouse gases accumulate in the atmosphere."
   },
-
   {
     startYear: 2000,
     heading: "And the heat is building.",
-    text: "But warming is not the same everywhere."
+    text: "What began as gradual warming has become an increasingly noticeable global trend."
   },
-
   {
     startYear: 2015,
     heading: "How much warmer could it get?",
-    text: "Under high emissions, temperatures could continue rising."
+    text: "Under high emissions, warming is projected to continue through the end of the century."
   },
-
   {
     startYear: 2080,
-    heading: "Let's bring it closer to home.",
-    text: "What does a warmer world mean for your neighborhood?"
+    heading: "But warming isn't the same everywhere.",
+    text: "Geography shapes how much temperatures change. So what does this mean for San Diego?"
   }
 ];
+
 
 
 function updateNarrative(year) {

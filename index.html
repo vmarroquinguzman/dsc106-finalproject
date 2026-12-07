@@ -98,7 +98,8 @@
           </h2>
 
           <p class="title-subtitle">
-            One county. Many different climate futures.
+            <p class="title-subtitle">
+            One county. Different climates. A shared future.
           </p>
 
           <p class="title-byline">
@@ -204,11 +205,42 @@
       THREE POSSIBLE FUTURES
     </p>
 
-    <h2>But the future isn't fixed.</h2>
+    <h2>The future isn't fixed.</h2>
 
-    <p class="trajectory-intro">
-      Different emissions pathways. Different futures.
+    <div class="trajectory-local-stat">
+      <strong>+10</strong>
+      <div>
+        <h3>more days above 80°F per year</h3>
+        <p>In the City of San Diego, compared with 1970.</p>
+      </div>
+    </div>
+
+    <p class="trajectory-pathway-intro">
+      San Diego is already warming. How much warmer it gets depends on future greenhouse gas emissions.
     </p>
+
+    <div class="trajectory-scenario-grid">
+
+      <div class="trajectory-scenario-card low">
+        <span>SSP1-2.6</span>
+        <h3>Low emissions</h3>
+        <p>Strong emissions reductions limit long-term warming.</p>
+      </div>
+
+      <div class="trajectory-scenario-card mid">
+        <span>SSP2-4.5</span>
+        <h3>Intermediate emissions</h3>
+        <p>More gradual emissions reductions lead to greater warming.</p>
+      </div>
+
+      <div class="trajectory-scenario-card high">
+        <span>SSP3-7.0</span>
+        <h3>High emissions</h3>
+        <p>Continued high emissions lead to greater long-term warming.</p>
+      </div>
+
+    </div>
+
 
     <div class="trajectory-chart-panel">
 
@@ -217,7 +249,7 @@
       </h3>
 
       <p>
-        Scroll to compare projected summer daily highs under three emissions scenarios.
+        Scroll to see how San Diego's projected summer temperatures diverge under these three pathways.
       </p>
 
       <div id="trajectory-chart"></div>
@@ -245,36 +277,20 @@
 
 <section id="san-diego-story" class="story-section">
 
+        
         <div class="regional-intro">
-          <p class="story-label">CLOSER TO HOME</p>
+          <p class="story-label">SAN DIEGO'S REGIONS</p>
 
-          <h2>Same county. Different summers.</h2>
+          <h2>One county. Three distinct climates.</h2>
 
           <p>
-            Here in San Diego, where you live matters, too.
+            From the ocean-cooled coast to the hot inland
+            valleys and desert, summer temperatures vary
+            dramatically across San Diego County.
           </p>
         </div>
 
-        <!-- HISTORICAL HEAT STATISTIC -->
-
-        <div class="regional-heat-stat">
-          <strong>+10</strong>
-
-          <div>
-            <h3>more days above 80°F per year</h3>
-
-            <p>
-              In the City of San Diego, compared with 1970.
-            </p>
-
-          </div>
-        </div>
-
         <!-- REGIONAL COMPARISON -->
-
-        <h3 class="regional-subheading">
-          Just a few miles can make a difference.
-        </h3>
         <div id="regional-journey">
 
           <div class="regional-journey-sticky">
@@ -355,88 +371,6 @@
             </div>
 
       </section>
-
-<!-- EMISSIONS EXPLANATION -->
-
-<section id="emissions-story">
-
-  <div class="scenario-explanation">
-
-    <p class="story-label">LOOKING AHEAD</p>
-
-    <h3>Two pathways. Two possible futures.</h3>
-
-    <p class="scenario-intro">
-      How much San Diego warms depends in part on
-      future greenhouse gas emissions.
-    </p>
-
-    <div class="scenario-grid">
-
-      <!-- Moderate emissions -->
-
-      <div class="scenario-card">
-
-        <span class="scenario-type">SSP2-4.5</span>
-
-        <h4>Moderate emissions</h4>
-
-        <p>
-          Some climate action is taken. Carbon dioxide
-          emissions remain near current levels until
-          mid-century and then gradually decline.
-        </p>
-
-        <div class="scenario-impact">
-
-          <h5>What this means for San Diego</h5>
-
-          <p>
-            Warmer summers, but less long-term warming
-            than under a high-emissions future.
-          </p>
-
-        </div>
-
-      </div>
-
-      <!-- High emissions -->
-
-      <div class="scenario-card">
-
-        <span class="scenario-type">SSP3-7.0</span>
-
-        <h4>High emissions</h4>
-
-        <p>
-          Climate action remains limited, fossil fuel
-          dependence continues, and greenhouse gas
-          emissions keep rising.
-        </p>
-
-        <div class="scenario-impact">
-
-          <h5>What this means for San Diego</h5>
-
-          <p>
-            Greater long-term warming and potentially
-            more intense summer heat.
-          </p>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <p class="scenario-note">
-      These scenarios represent possible futures,
-      not guaranteed outcomes.
-    </p>
-
-  </div>
-
-</section>
 
 
   <!-- CHAPTER 3: ZIP CODE SEARCH -->
@@ -744,6 +678,32 @@
       </h3>
 
       <p id="summary-context"></p>
+
+
+      <!-- Compare user's prediction with the projection -->
+      <div id="prediction-comparison" class="prediction-comparison" aria-live="polite">
+
+        <h4>How close was your prediction?</h4>
+
+        <p class="prediction-comparison-context">
+          August 2100 · High emissions (SSP3-7.0)
+        </p>
+
+        <div class="prediction-comparison-values">
+          <div>
+            <span>Your prediction</span>
+            <strong id="prediction-guess-result">—</strong>
+          </div>
+
+          <div>
+            <span>Projected temperature</span>
+            <strong id="prediction-actual-result">—</strong>
+          </div>
+        </div>
+
+        <p id="prediction-accuracy"></p>
+
+      </div>
 
       
 <!-- TWO-BAR TEMPERATURE COMPARISON -->
