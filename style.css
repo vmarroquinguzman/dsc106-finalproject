@@ -4696,8 +4696,25 @@ html {
     min-height: 0;
 }
 
+
+/* Keep chart and takeaway visible within the trajectory section */
+
+#future-trajectories #trajectory-chart {
+    min-height: 0;
+    margin: 8px 0;
+}
+
 #future-trajectories #trajectory-chart svg {
-    max-height: 34svh;
+    display: block;
+    max-height: 30svh;
+    width: 100%;
+}
+
+#future-trajectories #trajectory-annotation {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 10px 0 0;
+    padding-bottom: 8px;
 }
 
 /* Small screens: allow content to flow normally */
@@ -4793,6 +4810,7 @@ html {
 }
 
 #future-trajectories .trajectory-chart-panel {
+    padding: 18px 24px;
     margin-top: 12px;
 }
 
