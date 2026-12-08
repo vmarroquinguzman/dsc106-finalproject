@@ -1939,8 +1939,8 @@ function updateZipSummary() {
           `for ${locationName}.`;
       } else {
         const changeDescription =
-          difference > 0 ? 'increase'
-          : difference < 0 ? 'decrease'
+          difference > 0 ? 'increases'
+          : difference < 0 ? 'decreases'
           : 'change';
 
         const scenarioDescription =
@@ -1951,7 +1951,7 @@ function updateZipSummary() {
 
         annotation.textContent =
           `${scenarioDescription}${locationName}'s projected ` +
-          `monthly average daily high temperature shows a ` +
+          `monthly average daily high temperature ` +
           `${changeDescription} between ${beforeYear} and ${afterYear}.`;
       }
     }
